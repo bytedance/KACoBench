@@ -1,0 +1,24 @@
+{
+  "archive": {
+    "path": "flores200_dataset.tar.gz",
+    "url": "https://dl.fbaipublicfiles.com/nllb/flores200_dataset.tar.gz"
+  },
+  "repository": "https://github.com/facebookresearch/flores",
+  "repository_revision": "a6c830c6e1051fb4ac1a44b32358f00463f332bd",
+  "license": {
+    "path": "LICENSE_CC-BY-SA",
+    "url": "https://raw.githubusercontent.com/facebookresearch/flores/a6c830c6e1051fb4ac1a44b32358f00463f332bd/LICENSE_CC-BY-SA"
+  },
+  "readme": {
+    "path": "README.md",
+    "url": "https://raw.githubusercontent.com/facebookresearch/flores/a6c830c6e1051fb4ac1a44b32358f00463f332bd/flores200/README.md"
+  },
+  "members": {
+    "eng_Latn": {
+      "path": "flores200_dataset/dev/eng_Latn.dev"
+    },
+    "zho_Hans": {
+      "path": "flores200_dataset/dev/zho_Hans.dev"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "case_id": "cross_attention_decoder_layer",
+  "family": "composite_blocks",
+  "input_id": "batched_decode",
+  "internal_depth_scoring_input_count": 3,
+  "packages": [
+    {
+      "activations_file_sha256": "1711923bb373da75ab113c89c1de129b5acb6c99164cb4267d22ebb666d80e5b",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "cross_attention_decoder_layer",
+      "input_id": "batched_decode",
+      "manifest_sha256": "36c04ee01fb15b52fcdb4b5e86c42f20444392b86332090648b5df73af70f2f1",
+      "package_id": "seamless_a3_cross_attention_decoder_layer_batched_decode_fp32_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "A3:seamless-m4t-v2-large:cross_attention_decoder_layer:batched_decode",
+      "states_file_sha256": "31985c84bfe55be5c48d210bec50d4863b68cb761b0f8fe2297bfe13355d239d",
+      "weights_file_sha256": "609f8fa94af36077f4d1d6e87be5cd0bc96ee2b504b1b0c1b3b8b66676d51602"
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 1
+}

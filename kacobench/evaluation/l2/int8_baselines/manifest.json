@@ -1,0 +1,1313 @@
+{
+  "baseline": "frozen_per_tensor_symmetric_int8",
+  "cases": {
+    "cases/l2/composite_blocks/cross_attention_decoder_layer/batched_decode": {
+      "public_self_check_deviation": {
+        "max_abs_error": 2.482333183288574,
+        "output_cosine": 0.9973597526550293,
+        "relative_l2": 0.07266464084386826
+      },
+      "public_self_check_effective_relative_l2": 0.07266464084386826,
+      "public_self_check_raw_relative_l2": 0.07266464084386826,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/composite_blocks/cross_attention_decoder_layer/batched_decode/solution.py"
+    },
+    "cases/l2/composite_blocks/decoder_layer_decode/long_context_decode": {
+      "public_self_check_deviation": {
+        "max_abs_error": 0.1015625,
+        "output_cosine": 0.999851644039154,
+        "relative_l2": 0.01722675748169422
+      },
+      "public_self_check_effective_relative_l2": 0.01722675748169422,
+      "public_self_check_raw_relative_l2": 0.01722675748169422,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/composite_blocks/decoder_layer_decode/long_context_decode/solution.py"
+    },
+    "cases/l2/composite_blocks/decoder_layer_decode/medium_context_decode": {
+      "public_self_check_deviation": {
+        "max_abs_error": 0.0625,
+        "output_cosine": 0.9998534917831421,
+        "relative_l2": 0.017124412581324577
+      },
+      "public_self_check_effective_relative_l2": 0.017124412581324577,
+      "public_self_check_raw_relative_l2": 0.017124412581324577,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/composite_blocks/decoder_layer_decode/medium_context_decode/solution.py"
+    },
+    "cases/l2/composite_blocks/decoder_layer_decode/short_context_decode": {
+      "public_self_check_deviation": {
+        "max_abs_error": 0.109375,
+        "output_cosine": 0.9998478293418884,
+        "relative_l2": 0.017448285594582558
+      },
+      "public_self_check_effective_relative_l2": 0.017448285594582558,
+      "public_self_check_raw_relative_l2": 0.017448285594582558,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/composite_blocks/decoder_layer_decode/short_context_decode/solution.py"
+    },
+    "cases/l2/composite_blocks/decoder_layer_prefill/long_prefill_geometry": {
+      "public_self_check_deviation": {
+        "max_abs_error": 29.625,
+        "output_cosine": 0.8176335692405701,
+        "relative_l2": 0.5875610113143921
+      },
+      "public_self_check_effective_relative_l2": 0.28739018086344004,
+      "public_self_check_raw_relative_l2": 0.5875610113143921,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/composite_blocks/decoder_layer_prefill/long_prefill_geometry/solution.py"
+    },
+    "cases/l2/composite_blocks/decoder_layer_prefill/medium_prefill_geometry": {
+      "public_self_check_deviation": {
+        "max_abs_error": 32.90625,
+        "output_cosine": 0.8457807302474976,
+        "relative_l2": 0.5446423292160034
+      },
+      "public_self_check_effective_relative_l2": 0.28739018086344004,
+      "public_self_check_raw_relative_l2": 0.5446423292160034,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/composite_blocks/decoder_layer_prefill/medium_prefill_geometry/solution.py"
+    },
+    "cases/l2/composite_blocks/decoder_layer_prefill/short_prefill_geometry": {
+      "public_self_check_deviation": {
+        "max_abs_error": 25.25,
+        "output_cosine": 0.8430730104446411,
+        "relative_l2": 0.5555226802825928
+      },
+      "public_self_check_effective_relative_l2": 0.28739018086344004,
+      "public_self_check_raw_relative_l2": 0.5555226802825928,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/composite_blocks/decoder_layer_prefill/short_prefill_geometry/solution.py"
+    },
+    "cases/l2/composite_blocks/duration_sequence_expansion/length_cropped_after_expansion": {
+      "public_self_check_deviation": {
+        "max_abs_error": 0.006173372268676758,
+        "output_cosine": 0.9999405741691589,
+        "relative_l2": 0.010909764096140862
+      },
+      "public_self_check_effective_relative_l2": 0.010909764096140862,
+      "public_self_check_raw_relative_l2": 0.010909764096140862,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/composite_blocks/duration_sequence_expansion/length_cropped_after_expansion/solution.py"
+    },
+    "cases/l2/composite_blocks/duration_sequence_expansion/masked_zero_duration": {
+      "public_self_check_deviation": {
+        "max_abs_error": 0.09385184943675995,
+        "output_cosine": 0.9993619322776794,
+        "relative_l2": 0.035736218094825745
+      },
+      "public_self_check_effective_relative_l2": 0.035736218094825745,
+      "public_self_check_raw_relative_l2": 0.035736218094825745,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/composite_blocks/duration_sequence_expansion/masked_zero_duration/solution.py"
+    },
+    "cases/l2/composite_blocks/ffn_attention_conv_ffn_block/speech_sequence": {
+      "public_self_check_deviation": {
+        "max_abs_error": 0.5217428207397461,
+        "output_cosine": 0.9993452429771423,
+        "relative_l2": 0.03621165454387665
+      },
+      "public_self_check_effective_relative_l2": 0.03621165454387665,
+      "public_self_check_raw_relative_l2": 0.03621165454387665,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/composite_blocks/ffn_attention_conv_ffn_block/speech_sequence/solution.py"
+    },
+    "cases/l2/composite_blocks/layerscale_swiglu_encoder_block/vision_sequence": {
+      "public_self_check_deviation": {
+        "max_abs_error": 0.033701300621032715,
+        "output_cosine": 0.9967943429946899,
+        "relative_l2": 0.08052324503660202
+      },
+      "public_self_check_effective_relative_l2": 0.08052324503660202,
+      "public_self_check_raw_relative_l2": 0.08052324503660202,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/composite_blocks/layerscale_swiglu_encoder_block/vision_sequence/solution.py"
+    },
+    "cases/l2/composite_blocks/multiscale_skip_feature_fusion/two_scale_features": {
+      "public_self_check_deviation": {
+        "max_abs_error": 0.791717529296875,
+        "output_cosine": 0.998672604560852,
+        "relative_l2": 0.051534030586481094
+      },
+      "public_self_check_effective_relative_l2": 0.051534030586481094,
+      "public_self_check_raw_relative_l2": 0.051534030586481094,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/composite_blocks/multiscale_skip_feature_fusion/two_scale_features/solution.py"
+    },
+    "cases/l2/composite_blocks/postnorm_gelu_encoder_layer/graph_biased_separate_qkv": {
+      "public_self_check_deviation": {
+        "max_abs_error": 0.09874618053436279,
+        "output_cosine": 0.9994398355484009,
+        "relative_l2": 0.033575162291526794
+      },
+      "public_self_check_effective_relative_l2": 0.033575162291526794,
+      "public_self_check_raw_relative_l2": 0.033575162291526794,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/composite_blocks/postnorm_gelu_encoder_layer/graph_biased_separate_qkv/solution.py"
+    },
+    "cases/l2/composite_blocks/postnorm_gelu_encoder_layer/masked_batched_separate_qkv": {
+      "public_self_check_deviation": {
+        "max_abs_error": 0.6158714294433594,
+        "output_cosine": 0.9981343150138855,
+        "relative_l2": 0.06120379641652107
+      },
+      "public_self_check_effective_relative_l2": 0.06120379641652107,
+      "public_self_check_raw_relative_l2": 0.06120379641652107,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/composite_blocks/postnorm_gelu_encoder_layer/masked_batched_separate_qkv/solution.py"
+    },
+    "cases/l2/composite_blocks/postnorm_gelu_encoder_layer/single_sequence_separate_qkv": {
+      "public_self_check_deviation": {
+        "max_abs_error": 0.1742563247680664,
+        "output_cosine": 0.9996544122695923,
+        "relative_l2": 0.02630073018372059
+      },
+      "public_self_check_effective_relative_l2": 0.02630073018372059,
+      "public_self_check_raw_relative_l2": 0.02630073018372059,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/composite_blocks/postnorm_gelu_encoder_layer/single_sequence_separate_qkv/solution.py"
+    },
+    "cases/l2/composite_blocks/prenorm_gelu_encoder_layer/fused_qkv_bias_aware": {
+      "public_self_check_deviation": {
+        "max_abs_error": 0.42402029037475586,
+        "output_cosine": 0.9983437061309814,
+        "relative_l2": 0.05753369629383087
+      },
+      "public_self_check_effective_relative_l2": 0.05753369629383087,
+      "public_self_check_raw_relative_l2": 0.05753369629383087,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/composite_blocks/prenorm_gelu_encoder_layer/fused_qkv_bias_aware/solution.py"
+    },
+    "cases/l2/composite_blocks/prenorm_gelu_encoder_layer/fused_qkv_bias_free_global_axis": {
+      "public_self_check_deviation": {
+        "max_abs_error": 9.4649658203125,
+        "output_cosine": 0.998959481716156,
+        "relative_l2": 0.04565638676285744
+      },
+      "public_self_check_effective_relative_l2": 0.04565638676285744,
+      "public_self_check_raw_relative_l2": 0.04565638676285744,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/composite_blocks/prenorm_gelu_encoder_layer/fused_qkv_bias_free_global_axis/solution.py"
+    },
+    "cases/l2/composite_blocks/prenorm_gelu_encoder_layer/fused_qkv_bias_free_local_axis": {
+      "public_self_check_deviation": {
+        "max_abs_error": 1.1891365051269531,
+        "output_cosine": 0.9972816109657288,
+        "relative_l2": 0.07392488420009613
+      },
+      "public_self_check_effective_relative_l2": 0.07392488420009613,
+      "public_self_check_raw_relative_l2": 0.07392488420009613,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/composite_blocks/prenorm_gelu_encoder_layer/fused_qkv_bias_free_local_axis/solution.py"
+    },
+    "cases/l2/composite_blocks/prenorm_gelu_encoder_layer/separate_qkv_all_bias": {
+      "public_self_check_deviation": {
+        "max_abs_error": 27.3060302734375,
+        "output_cosine": 0.9920946359634399,
+        "relative_l2": 0.129188671708107
+      },
+      "public_self_check_effective_relative_l2": 0.129188671708107,
+      "public_self_check_raw_relative_l2": 0.129188671708107,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/composite_blocks/prenorm_gelu_encoder_layer/separate_qkv_all_bias/solution.py"
+    },
+    "cases/l2/composite_blocks/prenorm_gelu_encoder_layer/separate_qkv_key_bias_free": {
+      "public_self_check_deviation": {
+        "max_abs_error": 0.0584564208984375,
+        "output_cosine": 0.9996663331985474,
+        "relative_l2": 0.025866039097309113
+      },
+      "public_self_check_effective_relative_l2": 0.025866039097309113,
+      "public_self_check_raw_relative_l2": 0.025866039097309113,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/composite_blocks/prenorm_gelu_encoder_layer/separate_qkv_key_bias_free/solution.py"
+    },
+    "cases/l2/composite_blocks/pyramid_pooling_fusion/compact_multiscale": {
+      "public_self_check_deviation": {
+        "max_abs_error": 0.08486008644104004,
+        "output_cosine": 0.9997950196266174,
+        "relative_l2": 0.0203503780066967
+      },
+      "public_self_check_effective_relative_l2": 0.0203503780066967,
+      "public_self_check_raw_relative_l2": 0.0203503780066967,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/composite_blocks/pyramid_pooling_fusion/compact_multiscale/solution.py"
+    },
+    "cases/l2/composite_blocks/split_transform_merge_block/four_bottleneck_stage": {
+      "public_self_check_deviation": {
+        "max_abs_error": 2.139749050140381,
+        "output_cosine": 0.9824905395507812,
+        "relative_l2": 0.1873244047164917
+      },
+      "public_self_check_effective_relative_l2": 0.1873244047164917,
+      "public_self_check_raw_relative_l2": 0.1873244047164917,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/composite_blocks/split_transform_merge_block/four_bottleneck_stage/solution.py"
+    },
+    "cases/l2/composite_blocks/split_transform_merge_block/twelve_bottleneck_stage": {
+      "public_self_check_deviation": {
+        "max_abs_error": 0.39324235916137695,
+        "output_cosine": 0.9977901577949524,
+        "relative_l2": 0.06650621443986893
+      },
+      "public_self_check_effective_relative_l2": 0.06650621443986893,
+      "public_self_check_raw_relative_l2": 0.06650621443986893,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/composite_blocks/split_transform_merge_block/twelve_bottleneck_stage/solution.py"
+    },
+    "cases/l2/composite_blocks/strided_attention_adapter/subsampled_sequence": {
+      "public_self_check_deviation": {
+        "max_abs_error": 48.321075439453125,
+        "output_cosine": 0.9967907667160034,
+        "relative_l2": 0.09075053781270981
+      },
+      "public_self_check_effective_relative_l2": 0.09075053781270981,
+      "public_self_check_raw_relative_l2": 0.09075053781270981,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/composite_blocks/strided_attention_adapter/subsampled_sequence/solution.py"
+    },
+    "cases/l2/composite_blocks/time_conditioned_residual_conv/latent_feature_map": {
+      "public_self_check_deviation": {
+        "max_abs_error": 0.12646484375,
+        "output_cosine": 0.999396800994873,
+        "relative_l2": 0.03476131707429886
+      },
+      "public_self_check_effective_relative_l2": 0.03476131707429886,
+      "public_self_check_raw_relative_l2": 0.03476131707429886,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/composite_blocks/time_conditioned_residual_conv/latent_feature_map/solution.py"
+    },
+    "cases/l2/composite_blocks/upsample_concat_fusion/four_bottleneck_pyramid": {
+      "public_self_check_deviation": {
+        "max_abs_error": 1.1053807735443115,
+        "output_cosine": 0.9950157999992371,
+        "relative_l2": 0.10069753974676132
+      },
+      "public_self_check_effective_relative_l2": 0.10069753974676132,
+      "public_self_check_raw_relative_l2": 0.10069753974676132,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/composite_blocks/upsample_concat_fusion/four_bottleneck_pyramid/solution.py"
+    },
+    "cases/l2/conditional_routing/routed_expert_mixture/top6_nonrenormalized": {
+      "public_self_check_deviation": {
+        "max_abs_error": 0.125,
+        "output_cosine": 0.9992826581001282,
+        "relative_l2": 0.03818098455667496
+      },
+      "public_self_check_effective_relative_l2": 0.03818098455667496,
+      "public_self_check_raw_relative_l2": 0.03818098455667496,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/conditional_routing/routed_expert_mixture/top6_nonrenormalized/solution.py"
+    },
+    "cases/l2/conditional_routing/routed_expert_mixture_with_shared_branch/top6_nonrenormalized_packed_shared": {
+      "public_self_check_deviation": {
+        "max_abs_error": 0.125,
+        "output_cosine": 0.998951256275177,
+        "relative_l2": 0.04608646407723427
+      },
+      "public_self_check_effective_relative_l2": 0.04608646407723427,
+      "public_self_check_raw_relative_l2": 0.04608646407723427,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/conditional_routing/routed_expert_mixture_with_shared_branch/top6_nonrenormalized_packed_shared/solution.py"
+    },
+    "cases/l2/irregular_neighborhood_aggregation/periodic_neighbor_triplet_topology_construction/periodic_crystal_graph": {
+      "public_self_check_deviation": {
+        "max_abs_error": 0.19653034210205078,
+        "output_cosine": 1.0,
+        "relative_l2": 0.000001773575945662742
+      },
+      "public_self_check_effective_relative_l2": 0.000001773575945662742,
+      "public_self_check_raw_relative_l2": 0.000001773575945662742,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/irregular_neighborhood_aggregation/periodic_neighbor_triplet_topology_construction/periodic_crystal_graph/solution.py"
+    },
+    "cases/l2/irregular_neighborhood_aggregation/radial_edge_modulated_neighbor_sum/periodic_crystal_graph": {
+      "public_self_check_deviation": {
+        "max_abs_error": 0.7920642495155334,
+        "output_cosine": 0.7069565057754517,
+        "relative_l2": 0.725464403629303
+      },
+      "public_self_check_effective_relative_l2": 0.28739018086344004,
+      "public_self_check_raw_relative_l2": 0.725464403629303,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/irregular_neighborhood_aggregation/radial_edge_modulated_neighbor_sum/periodic_crystal_graph/solution.py"
+    },
+    "cases/l2/irregular_neighborhood_aggregation/triplet_basis_conditioned_edge_interaction/periodic_crystal_graph": {
+      "public_self_check_deviation": {
+        "max_abs_error": 1.7597978115081787,
+        "output_cosine": 0.9983692169189453,
+        "relative_l2": 0.057108741253614426
+      },
+      "public_self_check_effective_relative_l2": 0.057108741253614426,
+      "public_self_check_raw_relative_l2": 0.057108741253614426,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/irregular_neighborhood_aggregation/triplet_basis_conditioned_edge_interaction/periodic_crystal_graph/solution.py"
+    },
+    "cases/l2/pairwise_interaction/bidirectional_mha/postnorm_source": {
+      "public_self_check_deviation": {
+        "max_abs_error": 1.4238276481628418,
+        "output_cosine": 0.9913679957389832,
+        "relative_l2": 0.13214121758937836
+      },
+      "public_self_check_effective_relative_l2": 0.13214121758937836,
+      "public_self_check_raw_relative_l2": 0.13214121758937836,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/pairwise_interaction/bidirectional_mha/postnorm_source/solution.py"
+    },
+    "cases/l2/pairwise_interaction/bidirectional_self_attention/graph_structural_bias": {
+      "public_self_check_deviation": {
+        "max_abs_error": 0.04810011386871338,
+        "output_cosine": 0.9997431635856628,
+        "relative_l2": 0.02268660068511963
+      },
+      "public_self_check_effective_relative_l2": 0.02268660068511963,
+      "public_self_check_raw_relative_l2": 0.02268660068511963,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/pairwise_interaction/bidirectional_self_attention/graph_structural_bias/solution.py"
+    },
+    "cases/l2/pairwise_interaction/bidirectional_self_attention/plain_encode": {
+      "public_self_check_deviation": {
+        "max_abs_error": 0.4356681704521179,
+        "output_cosine": 0.9992375373840332,
+        "relative_l2": 0.03906318172812462
+      },
+      "public_self_check_effective_relative_l2": 0.03906318172812462,
+      "public_self_check_raw_relative_l2": 0.03906318172812462,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/pairwise_interaction/bidirectional_self_attention/plain_encode/solution.py"
+    },
+    "cases/l2/pairwise_interaction/cross_attention_fixed_kv_reuse/encoder_memory": {
+      "public_self_check_deviation": {
+        "max_abs_error": 0.00726318359375,
+        "output_cosine": 0.9965009093284607,
+        "relative_l2": 0.0835932195186615
+      },
+      "public_self_check_effective_relative_l2": 0.0835932195186615,
+      "public_self_check_raw_relative_l2": 0.0835932195186615,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/pairwise_interaction/cross_attention_fixed_kv_reuse/encoder_memory/solution.py"
+    },
+    "cases/l2/pairwise_interaction/decomposed_2d_relative_position_attention/compact_grid": {
+      "public_self_check_deviation": {
+        "max_abs_error": 0.078125,
+        "output_cosine": 0.9969483613967896,
+        "relative_l2": 0.07868751883506775
+      },
+      "public_self_check_effective_relative_l2": 0.07868751883506775,
+      "public_self_check_raw_relative_l2": 0.07868751883506775,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/pairwise_interaction/decomposed_2d_relative_position_attention/compact_grid/solution.py"
+    },
+    "cases/l2/pairwise_interaction/decomposed_2d_relative_position_attention/windowed_nondivisible_grid": {
+      "public_self_check_deviation": {
+        "max_abs_error": 0.15625,
+        "output_cosine": 0.9938710331916809,
+        "relative_l2": 0.1122383177280426
+      },
+      "public_self_check_effective_relative_l2": 0.1122383177280426,
+      "public_self_check_raw_relative_l2": 0.1122383177280426,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/pairwise_interaction/decomposed_2d_relative_position_attention/windowed_nondivisible_grid/solution.py"
+    },
+    "cases/l2/pairwise_interaction/graph_structural_attention_bias/multi_hop_edge_sequence": {
+      "public_self_check_deviation": {
+        "max_abs_error": 0.034000396728515625,
+        "output_cosine": 0.999992847442627,
+        "relative_l2": 0.003825009800493717
+      },
+      "public_self_check_effective_relative_l2": 0.003825009800493717,
+      "public_self_check_raw_relative_l2": 0.003825009800493717,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/pairwise_interaction/graph_structural_attention_bias/multi_hop_edge_sequence/solution.py"
+    },
+    "cases/l2/pairwise_interaction/group_structured_causal_attention/task_observation_action_mask": {
+      "public_self_check_deviation": {
+        "max_abs_error": 0.045322269201278687,
+        "output_cosine": 0.9999358057975769,
+        "relative_l2": 0.011348630301654339
+      },
+      "public_self_check_effective_relative_l2": 0.011348630301654339,
+      "public_self_check_raw_relative_l2": 0.011348630301654339,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/pairwise_interaction/group_structured_causal_attention/task_observation_action_mask/solution.py"
+    },
+    "cases/l2/pairwise_interaction/grouped_query_decode/custom_scale": {
+      "public_self_check_deviation": {
+        "max_abs_error": 0.744140625,
+        "output_cosine": 0.9999204277992249,
+        "relative_l2": 0.012623993679881096
+      },
+      "public_self_check_effective_relative_l2": 0.012623993679881096,
+      "public_self_check_raw_relative_l2": 0.012623993679881096,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/pairwise_interaction/grouped_query_decode/custom_scale/solution.py"
+    },
+    "cases/l2/pairwise_interaction/grouped_query_decode/standard_scale": {
+      "public_self_check_deviation": {
+        "max_abs_error": 0.1875,
+        "output_cosine": 0.9993678331375122,
+        "relative_l2": 0.03557681292295456
+      },
+      "public_self_check_effective_relative_l2": 0.03557681292295456,
+      "public_self_check_raw_relative_l2": 0.03557681292295456,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/pairwise_interaction/grouped_query_decode/standard_scale/solution.py"
+    },
+    "cases/l2/pairwise_interaction/grouped_query_prefill/custom_scale": {
+      "public_self_check_deviation": {
+        "max_abs_error": 2.4765625,
+        "output_cosine": 0.9983362555503845,
+        "relative_l2": 0.0578104667365551
+      },
+      "public_self_check_effective_relative_l2": 0.0578104667365551,
+      "public_self_check_raw_relative_l2": 0.0578104667365551,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/pairwise_interaction/grouped_query_prefill/custom_scale/solution.py"
+    },
+    "cases/l2/pairwise_interaction/grouped_query_prefill/standard_scale": {
+      "public_self_check_deviation": {
+        "max_abs_error": 0.875,
+        "output_cosine": 0.9964133501052856,
+        "relative_l2": 0.08470305800437927
+      },
+      "public_self_check_effective_relative_l2": 0.08470305800437927,
+      "public_self_check_raw_relative_l2": 0.08470305800437927,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/pairwise_interaction/grouped_query_prefill/standard_scale/solution.py"
+    },
+    "cases/l2/pairwise_interaction/latent_query_cross_attention_resampler/fixed_latents": {
+      "public_self_check_deviation": {
+        "max_abs_error": 0.01874566078186035,
+        "output_cosine": 0.9998698234558105,
+        "relative_l2": 0.016158808022737503
+      },
+      "public_self_check_effective_relative_l2": 0.016158808022737503,
+      "public_self_check_raw_relative_l2": 0.016158808022737503,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/pairwise_interaction/latent_query_cross_attention_resampler/fixed_latents/solution.py"
+    },
+    "cases/l2/pairwise_interaction/multi_head_decode/long_kv": {
+      "public_self_check_deviation": {
+        "max_abs_error": 0.01171875,
+        "output_cosine": 0.9977940320968628,
+        "relative_l2": 0.06731336563825607
+      },
+      "public_self_check_effective_relative_l2": 0.06731336563825607,
+      "public_self_check_raw_relative_l2": 0.06731336563825607,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/pairwise_interaction/multi_head_decode/long_kv/solution.py"
+    },
+    "cases/l2/pairwise_interaction/multi_head_decode/short_kv": {
+      "public_self_check_deviation": {
+        "max_abs_error": 0.013671875,
+        "output_cosine": 0.9980201125144958,
+        "relative_l2": 0.06350685656070709
+      },
+      "public_self_check_effective_relative_l2": 0.06350685656070709,
+      "public_self_check_raw_relative_l2": 0.06350685656070709,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/pairwise_interaction/multi_head_decode/short_kv/solution.py"
+    },
+    "cases/l2/pairwise_interaction/multi_head_prefill/causal_sequence": {
+      "public_self_check_deviation": {
+        "max_abs_error": 0.0703125,
+        "output_cosine": 0.9985131025314331,
+        "relative_l2": 0.05455252528190613
+      },
+      "public_self_check_effective_relative_l2": 0.05455252528190613,
+      "public_self_check_raw_relative_l2": 0.05455252528190613,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/pairwise_interaction/multi_head_prefill/causal_sequence/solution.py"
+    },
+    "cases/l2/pairwise_interaction/output_gated_projected_gqa_decode/single_token": {
+      "public_self_check_deviation": {
+        "max_abs_error": 0.109375,
+        "output_cosine": 0.999379575252533,
+        "relative_l2": 0.035243064165115356
+      },
+      "public_self_check_effective_relative_l2": 0.035243064165115356,
+      "public_self_check_raw_relative_l2": 0.035243064165115356,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/pairwise_interaction/output_gated_projected_gqa_decode/single_token/solution.py"
+    },
+    "cases/l2/pairwise_interaction/output_gated_projected_gqa_prefill/causal_sequence": {
+      "public_self_check_deviation": {
+        "max_abs_error": 0.0224609375,
+        "output_cosine": 0.9953791499137878,
+        "relative_l2": 0.09622085839509964
+      },
+      "public_self_check_effective_relative_l2": 0.09622085839509964,
+      "public_self_check_raw_relative_l2": 0.09622085839509964,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/pairwise_interaction/output_gated_projected_gqa_prefill/causal_sequence/solution.py"
+    },
+    "cases/l2/pairwise_interaction/prenorm_bidirectional_mha/fused_qkv_bias_aware": {
+      "public_self_check_deviation": {
+        "max_abs_error": 0.29296875,
+        "output_cosine": 0.9883301854133606,
+        "relative_l2": 0.15250124037265778
+      },
+      "public_self_check_effective_relative_l2": 0.15250124037265778,
+      "public_self_check_raw_relative_l2": 0.15250124037265778,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/pairwise_interaction/prenorm_bidirectional_mha/fused_qkv_bias_aware/solution.py"
+    },
+    "cases/l2/pairwise_interaction/prenorm_bidirectional_mha/fused_qkv_bias_free_global_axis": {
+      "public_self_check_deviation": {
+        "max_abs_error": 0.2789573669433594,
+        "output_cosine": 0.9999422430992126,
+        "relative_l2": 0.010813716799020767
+      },
+      "public_self_check_effective_relative_l2": 0.010813716799020767,
+      "public_self_check_raw_relative_l2": 0.010813716799020767,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/pairwise_interaction/prenorm_bidirectional_mha/fused_qkv_bias_free_global_axis/solution.py"
+    },
+    "cases/l2/pairwise_interaction/prenorm_bidirectional_mha/fused_qkv_bias_free_local_axis": {
+      "public_self_check_deviation": {
+        "max_abs_error": 0.09161853790283203,
+        "output_cosine": 0.99974125623703,
+        "relative_l2": 0.023292070254683495
+      },
+      "public_self_check_effective_relative_l2": 0.023292070254683495,
+      "public_self_check_raw_relative_l2": 0.023292070254683495,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/pairwise_interaction/prenorm_bidirectional_mha/fused_qkv_bias_free_local_axis/solution.py"
+    },
+    "cases/l2/pairwise_interaction/prenorm_bidirectional_mha/separate_qkv_all_bias": {
+      "public_self_check_deviation": {
+        "max_abs_error": 9.374144554138184,
+        "output_cosine": 0.41610875725746155,
+        "relative_l2": 0.9424939155578613
+      },
+      "public_self_check_effective_relative_l2": 0.28739018086344004,
+      "public_self_check_raw_relative_l2": 0.9424939155578613,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/pairwise_interaction/prenorm_bidirectional_mha/separate_qkv_all_bias/solution.py"
+    },
+    "cases/l2/pairwise_interaction/prenorm_bidirectional_mha/separate_qkv_key_bias_free": {
+      "public_self_check_deviation": {
+        "max_abs_error": 0.01251220703125,
+        "output_cosine": 0.9997720718383789,
+        "relative_l2": 0.02135320194065571
+      },
+      "public_self_check_effective_relative_l2": 0.02135320194065571,
+      "public_self_check_raw_relative_l2": 0.02135320194065571,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/pairwise_interaction/prenorm_bidirectional_mha/separate_qkv_key_bias_free/solution.py"
+    },
+    "cases/l2/pairwise_interaction/prenorm_bidirectional_mha_layerscale/vision_encoder_hidden": {
+      "public_self_check_deviation": {
+        "max_abs_error": 0.0428389310836792,
+        "output_cosine": 0.9957720637321472,
+        "relative_l2": 0.0922003760933876
+      },
+      "public_self_check_effective_relative_l2": 0.0922003760933876,
+      "public_self_check_raw_relative_l2": 0.0922003760933876,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/pairwise_interaction/prenorm_bidirectional_mha_layerscale/vision_encoder_hidden/solution.py"
+    },
+    "cases/l2/pairwise_interaction/prenorm_projected_cross_attention/encoder_decoder_branch": {
+      "public_self_check_deviation": {
+        "max_abs_error": 73.30645751953125,
+        "output_cosine": 0.9336326718330383,
+        "relative_l2": 0.35837459564208984
+      },
+      "public_self_check_effective_relative_l2": 0.28739018086344004,
+      "public_self_check_raw_relative_l2": 0.35837459564208984,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/pairwise_interaction/prenorm_projected_cross_attention/encoder_decoder_branch/solution.py"
+    },
+    "cases/l2/pairwise_interaction/projected_innernorm_causal_mha_decode/cache_update": {
+      "public_self_check_deviation": {
+        "max_abs_error": 0.537505030632019,
+        "output_cosine": 0.999349057674408,
+        "relative_l2": 0.036094989627599716
+      },
+      "public_self_check_effective_relative_l2": 0.036094989627599716,
+      "public_self_check_raw_relative_l2": 0.036094989627599716,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/pairwise_interaction/projected_innernorm_causal_mha_decode/cache_update/solution.py"
+    },
+    "cases/l2/pairwise_interaction/projected_innernorm_causal_mha_prefill/causal_sequence": {
+      "public_self_check_deviation": {
+        "max_abs_error": 3.9683456420898438,
+        "output_cosine": 0.9979715943336487,
+        "relative_l2": 0.0637059211730957
+      },
+      "public_self_check_effective_relative_l2": 0.0637059211730957,
+      "public_self_check_raw_relative_l2": 0.0637059211730957,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/pairwise_interaction/projected_innernorm_causal_mha_prefill/causal_sequence/solution.py"
+    },
+    "cases/l2/pairwise_interaction/projected_mha_decode_cache_update/separate_qkv_all_bias": {
+      "public_self_check_deviation": {
+        "max_abs_error": 0.068359375,
+        "output_cosine": 0.9999125599861145,
+        "relative_l2": 0.013230675831437111
+      },
+      "public_self_check_effective_relative_l2": 0.013230675831437111,
+      "public_self_check_raw_relative_l2": 0.013230675831437111,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/pairwise_interaction/projected_mha_decode_cache_update/separate_qkv_all_bias/solution.py"
+    },
+    "cases/l2/pairwise_interaction/projected_mha_decode_cache_update/separate_qkv_key_bias_free": {
+      "public_self_check_deviation": {
+        "max_abs_error": 0.009765625,
+        "output_cosine": 0.9999552369117737,
+        "relative_l2": 0.009481517598032951
+      },
+      "public_self_check_effective_relative_l2": 0.009481517598032951,
+      "public_self_check_raw_relative_l2": 0.009481517598032951,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/pairwise_interaction/projected_mha_decode_cache_update/separate_qkv_key_bias_free/solution.py"
+    },
+    "cases/l2/pairwise_interaction/projected_mha_prefill/causal_sequence": {
+      "public_self_check_deviation": {
+        "max_abs_error": 0.484130859375,
+        "output_cosine": -0.036893125623464584,
+        "relative_l2": 1.144243597984314
+      },
+      "public_self_check_effective_relative_l2": 0.28739018086344004,
+      "public_self_check_raw_relative_l2": 1.144243597984314,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/pairwise_interaction/projected_mha_prefill/causal_sequence/solution.py"
+    },
+    "cases/l2/pairwise_interaction/projected_mha_prefill/packed_qkv_causal_sequence": {
+      "public_self_check_deviation": {
+        "max_abs_error": 126.65355682373047,
+        "output_cosine": 0.7778564095497131,
+        "relative_l2": 0.6688143610954285
+      },
+      "public_self_check_effective_relative_l2": 0.28739018086344004,
+      "public_self_check_raw_relative_l2": 0.6688143610954285,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/pairwise_interaction/projected_mha_prefill/packed_qkv_causal_sequence/solution.py"
+    },
+    "cases/l2/pairwise_interaction/projected_nope_gqa_decode/single_token_custom_scale": {
+      "public_self_check_deviation": {
+        "max_abs_error": 0.78125,
+        "output_cosine": 0.9999199509620667,
+        "relative_l2": 0.012649169191718102
+      },
+      "public_self_check_effective_relative_l2": 0.012649169191718102,
+      "public_self_check_raw_relative_l2": 0.012649169191718102,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/pairwise_interaction/projected_nope_gqa_decode/single_token_custom_scale/solution.py"
+    },
+    "cases/l2/pairwise_interaction/projected_nope_gqa_prefill/custom_scale_sequence": {
+      "public_self_check_deviation": {
+        "max_abs_error": 21.4375,
+        "output_cosine": -0.004063825123012066,
+        "relative_l2": 2.1471993923187256
+      },
+      "public_self_check_effective_relative_l2": 0.28739018086344004,
+      "public_self_check_raw_relative_l2": 2.1471993923187256,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/pairwise_interaction/projected_nope_gqa_prefill/custom_scale_sequence/solution.py"
+    },
+    "cases/l2/pairwise_interaction/projected_qknorm_gqa_decode/single_token_normalized_heads": {
+      "public_self_check_deviation": {
+        "max_abs_error": 0.0703125,
+        "output_cosine": 0.9998621344566345,
+        "relative_l2": 0.0166009571403265
+      },
+      "public_self_check_effective_relative_l2": 0.0166009571403265,
+      "public_self_check_raw_relative_l2": 0.0166009571403265,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/pairwise_interaction/projected_qknorm_gqa_decode/single_token_normalized_heads/solution.py"
+    },
+    "cases/l2/pairwise_interaction/projected_qknorm_gqa_prefill/normalized_heads": {
+      "public_self_check_deviation": {
+        "max_abs_error": 0.015625,
+        "output_cosine": 0.9981831312179565,
+        "relative_l2": 0.06026770919561386
+      },
+      "public_self_check_effective_relative_l2": 0.06026770919561386,
+      "public_self_check_raw_relative_l2": 0.06026770919561386,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/pairwise_interaction/projected_qknorm_gqa_prefill/normalized_heads/solution.py"
+    },
+    "cases/l2/pairwise_interaction/projected_rope_gqa_decode_cache_update/packed_qkv_mha": {
+      "public_self_check_deviation": {
+        "max_abs_error": 0.0625,
+        "output_cosine": 0.9998534321784973,
+        "relative_l2": 0.017123140394687653
+      },
+      "public_self_check_effective_relative_l2": 0.017123140394687653,
+      "public_self_check_raw_relative_l2": 0.017123140394687653,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/pairwise_interaction/projected_rope_gqa_decode_cache_update/packed_qkv_mha/solution.py"
+    },
+    "cases/l2/pairwise_interaction/projected_rope_gqa_decode_cache_update/separate_qkv_gqa": {
+      "public_self_check_deviation": {
+        "max_abs_error": 30.87890625,
+        "output_cosine": 0.9996885061264038,
+        "relative_l2": 0.024959251284599304
+      },
+      "public_self_check_effective_relative_l2": 0.024959251284599304,
+      "public_self_check_raw_relative_l2": 0.024959251284599304,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/pairwise_interaction/projected_rope_gqa_decode_cache_update/separate_qkv_gqa/solution.py"
+    },
+    "cases/l2/pairwise_interaction/projected_rope_gqa_decode_cache_update/separate_qkv_mha": {
+      "public_self_check_deviation": {
+        "max_abs_error": 0.30859375,
+        "output_cosine": 0.9997082352638245,
+        "relative_l2": 0.024197541177272797
+      },
+      "public_self_check_effective_relative_l2": 0.024197541177272797,
+      "public_self_check_raw_relative_l2": 0.024197541177272797,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/pairwise_interaction/projected_rope_gqa_decode_cache_update/separate_qkv_mha/solution.py"
+    },
+    "cases/l2/pairwise_interaction/projected_rope_gqa_prefill/packed_qkv_mha": {
+      "public_self_check_deviation": {
+        "max_abs_error": 0.56689453125,
+        "output_cosine": 0.9660562872886658,
+        "relative_l2": 0.2593816816806793
+      },
+      "public_self_check_effective_relative_l2": 0.2593816816806793,
+      "public_self_check_raw_relative_l2": 0.2593816816806793,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/pairwise_interaction/projected_rope_gqa_prefill/packed_qkv_mha/solution.py"
+    },
+    "cases/l2/pairwise_interaction/projected_rope_gqa_prefill/separate_qkv_gqa": {
+      "public_self_check_deviation": {
+        "max_abs_error": 0.974609375,
+        "output_cosine": 0.4901888072490692,
+        "relative_l2": 0.892505943775177
+      },
+      "public_self_check_effective_relative_l2": 0.28739018086344004,
+      "public_self_check_raw_relative_l2": 0.892505943775177,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/pairwise_interaction/projected_rope_gqa_prefill/separate_qkv_gqa/solution.py"
+    },
+    "cases/l2/pairwise_interaction/projected_rope_gqa_prefill/separate_qkv_mha": {
+      "public_self_check_deviation": {
+        "max_abs_error": 4.650390625,
+        "output_cosine": 0.9866958856582642,
+        "relative_l2": 0.1667785346508026
+      },
+      "public_self_check_effective_relative_l2": 0.1667785346508026,
+      "public_self_check_raw_relative_l2": 0.1667785346508026,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/pairwise_interaction/projected_rope_gqa_prefill/separate_qkv_mha/solution.py"
+    },
+    "cases/l2/persistent_state_update/channelwise_state_mixer_prefill/sequence_prefill": {
+      "public_self_check_deviation": {
+        "max_abs_error": 3.3849973678588867,
+        "output_cosine": 0.9371185898780823,
+        "relative_l2": 0.37293487787246704
+      },
+      "public_self_check_effective_relative_l2": 0.28739018086344004,
+      "public_self_check_raw_relative_l2": 0.37293487787246704,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/persistent_state_update/channelwise_state_mixer_prefill/sequence_prefill/solution.py"
+    },
+    "cases/l2/persistent_state_update/channelwise_state_scan/input_dependent_channel_scan": {
+      "public_self_check_deviation": {
+        "max_abs_error": 3.20654296875,
+        "output_cosine": 0.7896148562431335,
+        "relative_l2": 3.1541316509246826
+      },
+      "public_self_check_effective_relative_l2": 0.28739018086344004,
+      "public_self_check_raw_relative_l2": 3.1541316509246826,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/persistent_state_update/channelwise_state_scan/input_dependent_channel_scan/solution.py"
+    },
+    "cases/l2/persistent_state_update/headwise_state_mixer_decode/single_token_state_update": {
+      "public_self_check_deviation": {
+        "max_abs_error": 2.3330276012420654,
+        "output_cosine": 0.9991416335105896,
+        "relative_l2": 0.04144776612520218
+      },
+      "public_self_check_effective_relative_l2": 0.04144776612520218,
+      "public_self_check_raw_relative_l2": 0.04144776612520218,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/persistent_state_update/headwise_state_mixer_decode/single_token_state_update/solution.py"
+    },
+    "cases/l2/persistent_state_update/headwise_state_mixer_prefill/sequence_prefill": {
+      "public_self_check_deviation": {
+        "max_abs_error": 2.596416473388672,
+        "output_cosine": 0.9668053388595581,
+        "relative_l2": 0.25565919280052185
+      },
+      "public_self_check_effective_relative_l2": 0.25565919280052185,
+      "public_self_check_raw_relative_l2": 0.25565919280052185,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/persistent_state_update/headwise_state_mixer_prefill/sequence_prefill/solution.py"
+    },
+    "cases/l2/persistent_state_update/headwise_state_scan/head_organized_chunk": {
+      "public_self_check_deviation": {
+        "max_abs_error": 0.06181364506483078,
+        "output_cosine": 0.9958148002624512,
+        "relative_l2": 0.091434545814991
+      },
+      "public_self_check_effective_relative_l2": 0.091434545814991,
+      "public_self_check_raw_relative_l2": 0.091434545814991,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/persistent_state_update/headwise_state_scan/head_organized_chunk/solution.py"
+    },
+    "cases/l2/persistent_state_update/matrix_state_mixer_decode/single_token_state_update": {
+      "public_self_check_deviation": {
+        "max_abs_error": 0.22246885299682617,
+        "output_cosine": 0.9994107484817505,
+        "relative_l2": 0.03432641550898552
+      },
+      "public_self_check_effective_relative_l2": 0.03432641550898552,
+      "public_self_check_raw_relative_l2": 0.03432641550898552,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/persistent_state_update/matrix_state_mixer_decode/single_token_state_update/solution.py"
+    },
+    "cases/l2/persistent_state_update/matrix_state_mixer_prefill/sequence_prefill": {
+      "public_self_check_deviation": {
+        "max_abs_error": 0.4242832660675049,
+        "output_cosine": 0.9979584217071533,
+        "relative_l2": 0.06386584788560867
+      },
+      "public_self_check_effective_relative_l2": 0.06386584788560867,
+      "public_self_check_raw_relative_l2": 0.06386584788560867,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/persistent_state_update/matrix_state_mixer_prefill/sequence_prefill/solution.py"
+    },
+    "cases/l2/persistent_state_update/matrix_state_update/matrix_memory_sequence": {
+      "public_self_check_deviation": {
+        "max_abs_error": 0.4372321367263794,
+        "output_cosine": 0.9733390808105469,
+        "relative_l2": 0.23006363213062286
+      },
+      "public_self_check_effective_relative_l2": 0.23006363213062286,
+      "public_self_check_raw_relative_l2": 0.23006363213062286,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/persistent_state_update/matrix_state_update/matrix_memory_sequence/solution.py"
+    },
+    "cases/l2/positionwise_channel_transform/gelu_feed_forward/exact_gelu": {
+      "public_self_check_deviation": {
+        "max_abs_error": 2.800617218017578,
+        "output_cosine": 0.9743724465370178,
+        "relative_l2": 0.22773480415344238
+      },
+      "public_self_check_effective_relative_l2": 0.22773480415344238,
+      "public_self_check_raw_relative_l2": 0.22773480415344238,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/positionwise_channel_transform/gelu_feed_forward/exact_gelu/solution.py"
+    },
+    "cases/l2/positionwise_channel_transform/gelu_feed_forward/gelu_new": {
+      "public_self_check_deviation": {
+        "max_abs_error": 7.666496276855469,
+        "output_cosine": 0.9997256994247437,
+        "relative_l2": 0.023431768640875816
+      },
+      "public_self_check_effective_relative_l2": 0.023431768640875816,
+      "public_self_check_raw_relative_l2": 0.023431768640875816,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/positionwise_channel_transform/gelu_feed_forward/gelu_new/solution.py"
+    },
+    "cases/l2/positionwise_channel_transform/gelu_feed_forward_with_layernorm/compact_sequence": {
+      "public_self_check_deviation": {
+        "max_abs_error": 8.26156997680664,
+        "output_cosine": 0.9738383293151855,
+        "relative_l2": 0.23056268692016602
+      },
+      "public_self_check_effective_relative_l2": 0.23056268692016602,
+      "public_self_check_raw_relative_l2": 0.23056268692016602,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/positionwise_channel_transform/gelu_feed_forward_with_layernorm/compact_sequence/solution.py"
+    },
+    "cases/l2/positionwise_channel_transform/relu_feed_forward/long_prefill": {
+      "public_self_check_deviation": {
+        "max_abs_error": 1.15625,
+        "output_cosine": 0.9991067051887512,
+        "relative_l2": 0.04805763065814972
+      },
+      "public_self_check_effective_relative_l2": 0.04805763065814972,
+      "public_self_check_raw_relative_l2": 0.04805763065814972,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/positionwise_channel_transform/relu_feed_forward/long_prefill/solution.py"
+    },
+    "cases/l2/positionwise_channel_transform/swiglu_feed_forward/fused_biased": {
+      "public_self_check_deviation": {
+        "max_abs_error": 0.11070641875267029,
+        "output_cosine": 0.9939394593238831,
+        "relative_l2": 0.11051687598228455
+      },
+      "public_self_check_effective_relative_l2": 0.11051687598228455,
+      "public_self_check_raw_relative_l2": 0.11051687598228455,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/positionwise_channel_transform/swiglu_feed_forward/fused_biased/solution.py"
+    },
+    "cases/l2/positionwise_channel_transform/swiglu_feed_forward/separate_gate_up": {
+      "public_self_check_deviation": {
+        "max_abs_error": 16.438720703125,
+        "output_cosine": 0.9914287328720093,
+        "relative_l2": 0.1317034512758255
+      },
+      "public_self_check_effective_relative_l2": 0.1317034512758255,
+      "public_self_check_raw_relative_l2": 0.1317034512758255,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/positionwise_channel_transform/swiglu_feed_forward/separate_gate_up/solution.py"
+    },
+    "cases/l2/regular_neighborhood_mixing/projected_deformable_sampling_module/dynamic_offset_grid": {
+      "public_self_check_deviation": {
+        "max_abs_error": 0.03546468913555145,
+        "output_cosine": 0.9998341202735901,
+        "relative_l2": 0.018214892596006393
+      },
+      "public_self_check_effective_relative_l2": 0.018214892596006393,
+      "public_self_check_raw_relative_l2": 0.018214892596006393,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/regular_neighborhood_mixing/projected_deformable_sampling_module/dynamic_offset_grid/solution.py"
+    },
+    "cases/l2/regular_neighborhood_mixing/spatial_2x2_token_downsample_projector/odd_edge_grid": {
+      "public_self_check_deviation": {
+        "max_abs_error": 1.3359375,
+        "output_cosine": 0.9921013116836548,
+        "relative_l2": 0.1281299889087677
+      },
+      "public_self_check_effective_relative_l2": 0.1281299889087677,
+      "public_self_check_raw_relative_l2": 0.1281299889087677,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/regular_neighborhood_mixing/spatial_2x2_token_downsample_projector/odd_edge_grid/solution.py"
+    },
+    "cases/l2/regular_neighborhood_mixing/strided_conv_glu_branch/gated_conv_path": {
+      "public_self_check_deviation": {
+        "max_abs_error": 1.4256625175476074,
+        "output_cosine": 0.987118661403656,
+        "relative_l2": 0.16016793251037598
+      },
+      "public_self_check_effective_relative_l2": 0.16016793251037598,
+      "public_self_check_raw_relative_l2": 0.16016793251037598,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/regular_neighborhood_mixing/strided_conv_glu_branch/gated_conv_path/solution.py"
+    },
+    "cases/l2/regular_neighborhood_mixing/temporal_pack_projector/four_step_pack": {
+      "public_self_check_deviation": {
+        "max_abs_error": 0.09375,
+        "output_cosine": 0.9987286925315857,
+        "relative_l2": 0.0504303053021431
+      },
+      "public_self_check_effective_relative_l2": 0.0504303053021431,
+      "public_self_check_raw_relative_l2": 0.0504303053021431,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/regular_neighborhood_mixing/temporal_pack_projector/four_step_pack/solution.py"
+    },
+    "cases/l2/regular_neighborhood_mixing/two_stage_stride2_feature_compression/compact_grid": {
+      "public_self_check_deviation": {
+        "max_abs_error": 0.01171875,
+        "output_cosine": 0.999902069568634,
+        "relative_l2": 0.01399095356464386
+      },
+      "public_self_check_effective_relative_l2": 0.01399095356464386,
+      "public_self_check_raw_relative_l2": 0.01399095356464386,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/regular_neighborhood_mixing/two_stage_stride2_feature_compression/compact_grid/solution.py"
+    },
+    "cases/l2/regular_neighborhood_mixing/weight_standardized_conv_groupnorm_relu/compact_stem": {
+      "public_self_check_deviation": {
+        "max_abs_error": 0.2580709457397461,
+        "output_cosine": 0.9994389414787292,
+        "relative_l2": 0.033500976860523224
+      },
+      "public_self_check_effective_relative_l2": 0.033500976860523224,
+      "public_self_check_raw_relative_l2": 0.033500976860523224,
+      "quality_sanity": {
+        "candidate_all_zero": false,
+        "exact_fp_match": false
+      },
+      "solution": "kacobench/evaluation/l2/int8_baselines/regular_neighborhood_mixing/weight_standardized_conv_groupnorm_relu/compact_stem/solution.py"
+    }
+  },
+  "distribution": {
+    "max": 3.1541316509246826,
+    "median": 0.057672081515192986,
+    "min": 0.000001773575945662742,
+    "p90": 0.5274715840816507,
+    "p95": 0.8006330966949468,
+    "p99": 2.237823295593265
+  },
+  "level": "l2",
+  "metric": "relative_l2",
+  "relative_l2_cap": {
+    "iqr": 0.10504854284226894,
+    "method": "tukey_upper_inner_fence_q3_plus_1.5_iqr",
+    "q1": 0.024768823757767677,
+    "q3": 0.12981736660003662,
+    "quantile_method": "linear_interpolation_at_(n_minus_1)_q",
+    "value": 0.28739018086344004
+  },
+  "sample_count": 92,
+  "schema": "kaco_l2_int8_quality_baselines_v1"
+}

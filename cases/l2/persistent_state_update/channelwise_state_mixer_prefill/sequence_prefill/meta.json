@@ -1,0 +1,162 @@
+{
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "problem_id": "channelwise_state_mixer_prefill",
+  "failure_score": 0.0,
+  "family": "persistent_state_update",
+  "formal_input_panel": {
+    "aggregation_policy": "EQUAL_WEIGHT_DEPTH_THEN_EQUAL_WEIGHT_SOURCE",
+    "depth_selection_policy": "EXPLICIT_SHALLOW_MIDDLE_DEEP_FIRST_MIDDLE_LAST_NO_DUPLICATION",
+    "internal_depth_scoring_input_count": 3,
+    "materialized_source_slots": [
+      "T1-2"
+    ],
+    "panel_schema": "kaco_l2_formal_input_panel_v1",
+    "payload_contract": {
+      "activations.pt": "REQUIRED",
+      "states.pt": "REQUIRED_IFF_BOUNDARY_HAS_STATE",
+      "weights.pt": "REQUIRED_IFF_BOUNDARY_HAS_CHECKPOINT_PARAMETERS"
+    },
+    "schema": "kaco_l2_formal_input_panel_case_declaration_v1",
+    "selected_source_slots": [
+      "T1-2"
+    ],
+    "source_coverage_status": "MATERIALIZED",
+    "source_package_count": 1,
+    "source_packages": [
+      {
+        "asset_package": "mamba1_t1_2_channelwise_state_mixer_prefill_sequence_prefill_fp16_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "5378ff58645dc2a4d540166ab54404791d77fa5f831dc0c14de65ddba8a949f7",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "channelwise_state_mixer_prefill",
+          "input_id": "sequence_prefill",
+          "manifest_sha256": "11baa3e9fdbe595182505722ed2e578541fb722e0a6f27f627fe6ad2299a5fb6",
+          "package_id": "mamba1_t1_2_channelwise_state_mixer_prefill_sequence_prefill_fp16_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "T1-2:state-spaces/mamba-2.8b:channelwise_state_mixer_prefill",
+          "states_file_sha256": null,
+          "weights_file_sha256": "af9ae6d69cd73d670580080a565f126bc5162c376bf0d5bdaa9f3091c2dc605d"
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "ae379d73803538dd6349df4d128bcd977ec0bbfc1d0dd63924e7d3bca5d01b99",
+          "status": "PASS"
+        },
+        "package_id": "mamba1_t1_2_channelwise_state_mixer_prefill_sequence_prefill_fp16_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": true
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": null,
+            "execution_rank": 63,
+            "model_layer_index": 63,
+            "module_path": "backbone.layers.63.mixer",
+            "stack": null
+          },
+          "middle": {
+            "axis_geometry": null,
+            "execution_rank": 32,
+            "model_layer_index": 32,
+            "module_path": "backbone.layers.32.mixer",
+            "stack": null
+          },
+          "shallow": {
+            "axis_geometry": null,
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "backbone.layers.0.mixer",
+            "stack": null
+          }
+        },
+        "source_id": "T1-2:state-spaces/mamba-2.8b:channelwise_state_mixer_prefill"
+      }
+    ]
+  },
+  "formal_input_status": "MATERIALIZED",
+  "generator": "frozen_persistent_state",
+  "case_id": "sequence_prefill",
+  "input_kind": "real_slice",
+  "level": "l2",
+  "operation": "mamba1_mixer_prefill",
+  "parameters": {
+    "operation": "mamba1_mixer_prefill"
+  },
+  "recipe": {
+    "compatibility_instance": {
+      "observation_index": 0,
+      "package_id": "mamba1_channelwise_state_mixer_prefill_layer32_bf16_v1",
+      "source_id": "T1-2:state-spaces-mamba-2.8b:channelwise_state_mixer_prefill"
+    },
+    "expected_observation_indices": [
+      0,
+      1,
+      2
+    ],
+    "fixture_role": "materialized_observation_bundle_v3",
+    "manifest": "manifest.json",
+    "operation": "mamba1_mixer_prefill",
+    "public_proxy": {
+      "dtype": "bfloat16",
+      "formal_scoring_allowed": false,
+      "generator": "frozen_persistent_state",
+      "parameters": {
+        "batch_size": 1,
+        "dt_rank": 2,
+        "hidden_size": 32,
+        "inner_size": 64,
+        "kernel_size": 4,
+        "norm_eps": 1e-05,
+        "operation": "mamba1_mixer_prefill",
+        "seq_len": 12,
+        "state_size": 8
+      },
+      "purpose": "ABI-only debug input; never used for formal baseline or scoring"
+    },
+    "source_packages": [
+      {
+        "asset_package": "mamba1_channelwise_state_mixer_prefill_layer0_bf16_v1",
+        "eligible_layer_rank": 0,
+        "hook_boundary": "residual stream before the selected block RMSNorm through the complete native Mamba-1 mixer output before residual add; empty implicit convolution/recurrent state becomes an explicit final state",
+        "model_layer_index": 0,
+        "module_path": "backbone.layers.0.mixer",
+        "package_id": "mamba1_channelwise_state_mixer_prefill_layer0_bf16_v1",
+        "source_id": "T1-2:state-spaces-mamba-2.8b:channelwise_state_mixer_prefill"
+      },
+      {
+        "asset_package": "mamba1_channelwise_state_mixer_prefill_layer32_bf16_v1",
+        "eligible_layer_rank": 32,
+        "hook_boundary": "residual stream before the selected block RMSNorm through the complete native Mamba-1 mixer output before residual add; empty implicit convolution/recurrent state becomes an explicit final state",
+        "model_layer_index": 32,
+        "module_path": "backbone.layers.32.mixer",
+        "package_id": "mamba1_channelwise_state_mixer_prefill_layer32_bf16_v1",
+        "source_id": "T1-2:state-spaces-mamba-2.8b:channelwise_state_mixer_prefill"
+      },
+      {
+        "asset_package": "mamba1_channelwise_state_mixer_prefill_layer63_bf16_v1",
+        "eligible_layer_rank": 63,
+        "hook_boundary": "residual stream before the selected block RMSNorm through the complete native Mamba-1 mixer output before residual add; empty implicit convolution/recurrent state becomes an explicit final state",
+        "model_layer_index": 63,
+        "module_path": "backbone.layers.63.mixer",
+        "package_id": "mamba1_channelwise_state_mixer_prefill_layer63_bf16_v1",
+        "source_id": "T1-2:state-spaces-mamba-2.8b:channelwise_state_mixer_prefill"
+      }
+    ]
+  },
+  "reference_dtype": "bf16",
+  "runner": "frozen_persistent_state_reference",
+  "score_weight": 1.0,
+  "source": "state-spaces/mamba-2.8b@e886be8192cbb383b01559a3877dfd5e6bfb3e55 T1-2 real five-task prefill forwards",
+  "track": ""
+}

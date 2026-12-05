@@ -1,0 +1,376 @@
+{
+  "schema_version": 3,
+  "artifact_kind": "kaco_l1_case",
+  "level": "l1",
+  "family": "Convolution",
+  "problem_id": "regular_convolution",
+  "case_id": "fpn_bottleneck__upernet_landscape_512x704",
+  "semantic_role": "fpn_bottleneck",
+  "title": "InternImage-T UPerNet FPN bottleneck convolution — upernet_landscape_512x704",
+  "public_operation": "Y[co] = sum_{ci,j} W[co,ci,j] * Xpad[ci, stride*.+j] (regular cross-channel convolution; groups=1)",
+  "tensor_boundary": "for each source-backed orientation, four native InternImage-T stages are independently projected to 512 channels, resized to the orientation's finest stride-4 grid, and concatenated as public X[1,2048,H/4,W/4]; W[512,2048,3,3] retains four 512-column groups. The retained aligned input geometries 512x704 and 704x512 remain distinct convolution shapes.",
+  "dtype": "float32",
+  "shape": {
+    "shape_id": "upernet_landscape_512x704",
+    "batch": 1,
+    "channels": 2048,
+    "height": 128,
+    "width": 176,
+    "aligned_input": [
+      512,
+      704
+    ],
+    "workload_rows": 851,
+    "native_grids": [
+      [
+        128,
+        176
+      ],
+      [
+        64,
+        88
+      ],
+      [
+        32,
+        44
+      ],
+      [
+        16,
+        22
+      ]
+    ]
+  },
+  "numerical_and_structural_contract": {
+    "input": {
+      "generator": {
+        "kind": "upernet_four_level_project_resize_concat_2d",
+        "native_channels": [
+          64,
+          128,
+          256,
+          512
+        ],
+        "projection_channels": [
+          512,
+          512,
+          512,
+          512
+        ],
+        "native_grid_rule": "each shape stores its exact orientation-aware stage grids at strides [4,8,16,32]; all projected levels resize to that shape's stride-4 public grid",
+        "spatial_correlation": 2.0,
+        "level_scale_ratios": [
+          1.0,
+          1.3,
+          1.7,
+          2.2
+        ],
+        "projection_weight_law": "iid_uniform_fan_in_scaled",
+        "numeric_reroll_policy": "each retained orientation receives three evaluator-private numerical rerolls. Shape membership covers geometry, while rerolls measure numerical-generator stability; reroll counts do not encode workload frequency. workload_rows is provenance only. Any future workload-frequency weighting must be expressed as an explicit aggregation weight outside this write-time materialization contract.",
+        "parameter_provenance": "benchmark_materialization_choice",
+        "source_supported_properties": [
+          "four ordered native stage identities",
+          "independent lateral projections",
+          "resize to the finest real grid",
+          "four aligned concatenation/weight-column groups"
+        ],
+        "evidence": [
+          {
+            "paper": "Unified Perceptual Parsing",
+            "url": "https://arxiv.org/abs/1807.10221",
+            "claim": "UPerNet projects and resizes multilevel backbone features before FPN fusion",
+            "qualification": "exact head structure; native dimensions come from pinned InternImage-T config"
+          },
+          {
+            "paper": "Feature Pyramid Networks",
+            "url": "https://arxiv.org/abs/1612.03144",
+            "claim": "pyramid levels preserve distinct semantic/spatial scales",
+            "qualification": "structural support only; scale ratios and lateral-weight law are benchmark choices"
+          },
+          {
+            "paper": "Spatial Correlation and Value Prediction in CNNs",
+            "url": "https://arxiv.org/abs/1807.10598",
+            "claim": "CNN feature maps exhibit local spatial correlation",
+            "qualification": "architecture-class support; no InternImage spike/heavy-tail claim"
+          }
+        ]
+      },
+      "weight": {
+        "kind": "iid_uniform_dense",
+        "half_range": "sqrt(1/(Cin*Kh*Kw))",
+        "fixed_for_operator": true,
+        "properties": [
+          "cross_channel",
+          "zero_centered",
+          "symmetric",
+          "fully_dense",
+          "not_low_rank",
+          "four_level_aligned_column_groups"
+        ],
+        "parameter_provenance": "benchmark_materialization_choice",
+        "evidence": [
+          {
+            "paper": "Unified Perceptual Parsing",
+            "url": "https://arxiv.org/abs/1807.10221",
+            "claim": "the bottleneck kernel consumes concatenated projected pyramid levels with level-aligned input-channel blocks",
+            "qualification": "group alignment is exact; individual dense values use a benchmark-choice fan-in-scaled law"
+          }
+        ]
+      },
+      "convolution": {
+        "kind": "regular_2d",
+        "in_channels": 2048,
+        "out_channels": 512,
+        "groups": 1,
+        "kernel_size": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "padding_mode": "symmetric_zeros",
+        "padding": [
+          1,
+          1
+        ],
+        "bias": false,
+        "weight_column_groups": [
+          512,
+          512,
+          512,
+          512
+        ],
+        "structure_provenance": "exact_source_operator",
+        "source_operator": "UPerNet head laterals project four backbone outputs to hidden_size=512, resize them to the finest stage, concatenate, and fpn_bottleneck applies Conv2d(2048,512,3,pad=1,bias=False)"
+      }
+    },
+    "case": {}
+  },
+  "operand_visibility": {
+    "fixed_build_time": [
+      "weight",
+      "bias",
+      "spatial_rank",
+      "conv_spec"
+    ],
+    "runtime": [
+      "x"
+    ]
+  },
+  "evidence": {
+    "shape": {
+      "l3_case": "cases/l3/vision/internimage_t_ade20k/full/meta.json",
+      "artifact_sha256": "aa14f31f21276bdf23eebb8aa105f3e4f5f9f7f8bba22dd5b661ae6a00c9927e",
+      "checkpoint": "OpenGVLab/InternImage:upernet_internimage_t_512_160k_ade20k.pth",
+      "revision": "code=31c962dc6c1ceb23e580772f7daaa6944694fbe6;weights=e605869a3b119d8a815830455c47b16f64387cd3",
+      "dataset_input_sha256": "8b0e21421f3b1acc094c20bb76ff31b66b6cf16436e66b6b1f4df570f45a02ad",
+      "dataset_rows": 2000,
+      "config_rule": "formal keep-ratio resize to (2048,512), ceil each side to a multiple of 32; InternImage-T channels C=[64,128,256,512] at strides [4,8,16,32]; UPerNet laterals project each level to 512 and fpn_bottleneck maps 2048 to 512",
+      "workload_statistic": "complete 2000-row frozen ADE20K validation panel: aligned 512x704 occurs 851 times and aligned 704x512 occurs 144 times; these two orientation-distinct shapes form the 995-row modal-area pair and are retained separately"
+    },
+    "numerical_and_structural": [
+      {
+        "paper": "Unified Perceptual Parsing",
+        "url": "https://arxiv.org/abs/1807.10221",
+        "claim": "UPerNet projects and resizes multilevel backbone features before FPN fusion",
+        "qualification": "exact head structure; native dimensions come from pinned InternImage-T config"
+      },
+      {
+        "paper": "Feature Pyramid Networks",
+        "url": "https://arxiv.org/abs/1612.03144",
+        "claim": "pyramid levels preserve distinct semantic/spatial scales",
+        "qualification": "structural support only; scale ratios and lateral-weight law are benchmark choices"
+      },
+      {
+        "paper": "Spatial Correlation and Value Prediction in CNNs",
+        "url": "https://arxiv.org/abs/1807.10598",
+        "claim": "CNN feature maps exhibit local spatial correlation",
+        "qualification": "architecture-class support; no InternImage spike/heavy-tail claim"
+      },
+      {
+        "paper": "Unified Perceptual Parsing",
+        "url": "https://arxiv.org/abs/1807.10221",
+        "claim": "the bottleneck kernel consumes concatenated projected pyramid levels with level-aligned input-channel blocks",
+        "qualification": "group alignment is exact; individual dense values use a benchmark-choice fan-in-scaled law"
+      }
+    ]
+  },
+  "generator_binding": {
+    "module": "kacobench.inputs.l1.case_generator",
+    "callable": "materialize_case_input",
+    "implementation_module": "kacobench.inputs.l1.regular_convolution",
+    "contract": "one caller-supplied seed deterministically generates one complete public payload"
+  },
+  "resolved_materialization": {
+    "manifest_header": {
+      "materialization_note": "Case-authoring input materialization only. This artifact defines public X/W(/bias), source-backed shapes, dtypes, distributions, structural relations, and private seed derivation. It intentionally contains no reference, accuracy, candidate, timing, speedup, or aggregation policy. READY inputs are executable; BLOCKED inputs retain property/evidence contracts but have no shape or generator."
+    },
+    "profile": {
+      "input_id": "CV-R09",
+      "label": "InternImage-T UPerNet FPN bottleneck convolution",
+      "materialization_status": "READY",
+      "spatial_rank": 2,
+      "tensor_boundary": "for each source-backed orientation, four native InternImage-T stages are independently projected to 512 channels, resized to the orientation's finest stride-4 grid, and concatenated as public X[1,2048,H/4,W/4]; W[512,2048,3,3] retains four 512-column groups. The retained aligned input geometries 512x704 and 704x512 remain distinct convolution shapes.",
+      "dtype": "float32",
+      "convolution": {
+        "kind": "regular_2d",
+        "in_channels": 2048,
+        "out_channels": 512,
+        "groups": 1,
+        "kernel_size": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "padding_mode": "symmetric_zeros",
+        "padding": [
+          1,
+          1
+        ],
+        "bias": false,
+        "weight_column_groups": [
+          512,
+          512,
+          512,
+          512
+        ],
+        "structure_provenance": "exact_source_operator",
+        "source_operator": "UPerNet head laterals project four backbone outputs to hidden_size=512, resize them to the finest stage, concatenate, and fpn_bottleneck applies Conv2d(2048,512,3,pad=1,bias=False)"
+      },
+      "generator": {
+        "kind": "upernet_four_level_project_resize_concat_2d",
+        "native_channels": [
+          64,
+          128,
+          256,
+          512
+        ],
+        "projection_channels": [
+          512,
+          512,
+          512,
+          512
+        ],
+        "native_grid_rule": "each shape stores its exact orientation-aware stage grids at strides [4,8,16,32]; all projected levels resize to that shape's stride-4 public grid",
+        "spatial_correlation": 2.0,
+        "level_scale_ratios": [
+          1.0,
+          1.3,
+          1.7,
+          2.2
+        ],
+        "projection_weight_law": "iid_uniform_fan_in_scaled",
+        "numeric_reroll_policy": "each retained orientation receives three evaluator-private numerical rerolls. Shape membership covers geometry, while rerolls measure numerical-generator stability; reroll counts do not encode workload frequency. workload_rows is provenance only. Any future workload-frequency weighting must be expressed as an explicit aggregation weight outside this write-time materialization contract.",
+        "parameter_provenance": "benchmark_materialization_choice",
+        "source_supported_properties": [
+          "four ordered native stage identities",
+          "independent lateral projections",
+          "resize to the finest real grid",
+          "four aligned concatenation/weight-column groups"
+        ],
+        "evidence": [
+          {
+            "paper": "Unified Perceptual Parsing",
+            "url": "https://arxiv.org/abs/1807.10221",
+            "claim": "UPerNet projects and resizes multilevel backbone features before FPN fusion",
+            "qualification": "exact head structure; native dimensions come from pinned InternImage-T config"
+          },
+          {
+            "paper": "Feature Pyramid Networks",
+            "url": "https://arxiv.org/abs/1612.03144",
+            "claim": "pyramid levels preserve distinct semantic/spatial scales",
+            "qualification": "structural support only; scale ratios and lateral-weight law are benchmark choices"
+          },
+          {
+            "paper": "Spatial Correlation and Value Prediction in CNNs",
+            "url": "https://arxiv.org/abs/1807.10598",
+            "claim": "CNN feature maps exhibit local spatial correlation",
+            "qualification": "architecture-class support; no InternImage spike/heavy-tail claim"
+          }
+        ]
+      },
+      "weight": {
+        "kind": "iid_uniform_dense",
+        "half_range": "sqrt(1/(Cin*Kh*Kw))",
+        "fixed_for_operator": true,
+        "properties": [
+          "cross_channel",
+          "zero_centered",
+          "symmetric",
+          "fully_dense",
+          "not_low_rank",
+          "four_level_aligned_column_groups"
+        ],
+        "parameter_provenance": "benchmark_materialization_choice",
+        "evidence": [
+          {
+            "paper": "Unified Perceptual Parsing",
+            "url": "https://arxiv.org/abs/1807.10221",
+            "claim": "the bottleneck kernel consumes concatenated projected pyramid levels with level-aligned input-channel blocks",
+            "qualification": "group alignment is exact; individual dense values use a benchmark-choice fan-in-scaled law"
+          }
+        ]
+      },
+      "shape_source": {
+        "l3_case": "cases/l3/vision/internimage_t_ade20k/full/meta.json",
+        "artifact_sha256": "aa14f31f21276bdf23eebb8aa105f3e4f5f9f7f8bba22dd5b661ae6a00c9927e",
+        "checkpoint": "OpenGVLab/InternImage:upernet_internimage_t_512_160k_ade20k.pth",
+        "revision": "code=31c962dc6c1ceb23e580772f7daaa6944694fbe6;weights=e605869a3b119d8a815830455c47b16f64387cd3",
+        "dataset_input_sha256": "8b0e21421f3b1acc094c20bb76ff31b66b6cf16436e66b6b1f4df570f45a02ad",
+        "dataset_rows": 2000,
+        "config_rule": "formal keep-ratio resize to (2048,512), ceil each side to a multiple of 32; InternImage-T channels C=[64,128,256,512] at strides [4,8,16,32]; UPerNet laterals project each level to 512 and fpn_bottleneck maps 2048 to 512",
+        "workload_statistic": "complete 2000-row frozen ADE20K validation panel: aligned 512x704 occurs 851 times and aligned 704x512 occurs 144 times; these two orientation-distinct shapes form the 995-row modal-area pair and are retained separately"
+      },
+      "shapes": [
+        {
+          "shape_id": "upernet_landscape_512x704",
+          "batch": 1,
+          "channels": 2048,
+          "height": 128,
+          "width": 176,
+          "aligned_input": [
+            512,
+            704
+          ],
+          "workload_rows": 851,
+          "native_grids": [
+            [
+              128,
+              176
+            ],
+            [
+              64,
+              88
+            ],
+            [
+              32,
+              44
+            ],
+            [
+              16,
+              22
+            ]
+          ]
+        }
+      ]
+    },
+    "dependencies": []
+  },
+  "provenance": {
+    "source_profile_id": "CV-R09",
+    "source_shape_id": "upernet_landscape_512x704",
+    "source_profile_label": "InternImage-T UPerNet FPN bottleneck convolution"
+  }
+}

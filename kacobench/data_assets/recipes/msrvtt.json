@@ -1,0 +1,18 @@
+{
+  "hf_revision": "c1af215a96934854f42683c19c51391aaee6f962",
+  "sources": {
+    "videos": {
+      "path": "MSRVTT_Videos.zip"
+    },
+    "test": {
+      "path": "msrvtt_test_1k.json"
+    },
+    "train": {
+      "path": "msrvtt_train_7k.json"
+    },
+    "all_annotations": {
+      "path": "raw_data/MSRVTT_data.json"
+    }
+  },
+  "base_url": "https://huggingface.co/datasets/friedrichor/MSR-VTT/resolve/c1af215a96934854f42683c19c51391aaee6f962/"
+}

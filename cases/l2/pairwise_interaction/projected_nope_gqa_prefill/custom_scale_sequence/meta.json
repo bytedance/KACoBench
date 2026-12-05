@@ -1,0 +1,167 @@
+{
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "problem_id": "projected_nope_gqa_prefill",
+  "failure_score": 0.0,
+  "family": "pairwise_interaction",
+  "formal_input_panel": {
+    "aggregation_policy": "EQUAL_WEIGHT_DEPTH_THEN_EQUAL_WEIGHT_SOURCE",
+    "depth_selection_policy": "EXPLICIT_SHALLOW_MIDDLE_DEEP_FIRST_MIDDLE_LAST_NO_DUPLICATION",
+    "internal_depth_scoring_input_count": 3,
+    "materialized_source_slots": [
+      "T2-1"
+    ],
+    "panel_schema": "kaco_l2_formal_input_panel_v1",
+    "payload_contract": {
+      "activations.pt": "REQUIRED",
+      "states.pt": "REQUIRED_IFF_BOUNDARY_HAS_STATE",
+      "weights.pt": "REQUIRED_IFF_BOUNDARY_HAS_CHECKPOINT_PARAMETERS"
+    },
+    "schema": "kaco_l2_formal_input_panel_case_declaration_v1",
+    "selected_source_slots": [
+      "T2-1"
+    ],
+    "source_coverage_status": "MATERIALIZED",
+    "source_package_count": 1,
+    "source_packages": [
+      {
+        "asset_package": "granite4_projected_nope_gqa_prefill_bf16_v1_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "e40fc445555112dfc7fdc87e59cfc86893bbf5ef2c805773a4ca3cea1aeb841d",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "projected_nope_gqa_prefill",
+          "input_id": "custom_scale_sequence",
+          "manifest_sha256": "5e55d7444d73335a7f82f7b2c1d714d57dcfdd8133b65c3d5cbbb98fb416f685",
+          "package_id": "granite4_projected_nope_gqa_prefill_bf16_v1_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "T2-1:ibm-granite-4.0-h-350m:projected_nope_gqa_prefill",
+          "states_file_sha256": null,
+          "weights_file_sha256": "05b8f1ca21a79fa9fd5051f3ff7965ea956acd758a312696c1d17358b4beca1f"
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "087f0be2ffcf48bc83f95d2497252a5fc5c162846b8d5c79e2dcde3561a4d94a",
+          "status": "PASS"
+        },
+        "package_id": "granite4_projected_nope_gqa_prefill_bf16_v1_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": true
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": "full_prompt_sequence",
+            "execution_rank": 3,
+            "model_layer_index": 27,
+            "module_path": "model.layers.27.self_attn",
+            "stack": "decoder"
+          },
+          "middle": {
+            "axis_geometry": "full_prompt_sequence",
+            "execution_rank": 2,
+            "model_layer_index": 17,
+            "module_path": "model.layers.17.self_attn",
+            "stack": "decoder"
+          },
+          "shallow": {
+            "axis_geometry": "full_prompt_sequence",
+            "execution_rank": 0,
+            "model_layer_index": 10,
+            "module_path": "model.layers.10.self_attn",
+            "stack": "decoder"
+          }
+        },
+        "source_id": "T2-1:ibm-granite-4.0-h-350m:projected_nope_gqa_prefill"
+      }
+    ]
+  },
+  "formal_input_status": "MATERIALIZED",
+  "generator": "frozen_pairwise",
+  "case_id": "custom_scale_sequence",
+  "input_kind": "real_slice",
+  "level": "l2",
+  "operation": "projected_nope_gqa_prefill",
+  "parameters": {
+    "operation": "projected_nope_gqa_prefill"
+  },
+  "recipe": {
+    "compatibility_instance": {
+      "observation_index": 0,
+      "package_id": "granite4_projected_nope_gqa_prefill_layer17_bf16_v1",
+      "source_id": "T2-1:ibm-granite-4.0-h-350m:projected_nope_gqa_prefill"
+    },
+    "expected_observation_indices": [
+      0,
+      1,
+      2
+    ],
+    "fixture_role": "materialized_observation_bundle_v3",
+    "manifest": "manifest.json",
+    "operation": "projected_nope_gqa_prefill",
+    "public_proxy": {
+      "dtype": "bfloat16",
+      "formal_scoring_allowed": false,
+      "generator": "frozen_pairwise",
+      "parameters": {
+        "batch_size": 1,
+        "chunk_size": 4,
+        "head_dim": 16,
+        "heads": 4,
+        "hidden_size": 64,
+        "kernel_size": 4,
+        "kv_heads": 2,
+        "kv_len": 16,
+        "norm_eps": 1e-05,
+        "num_groups": 1,
+        "operation": "projected_nope_gqa_prefill",
+        "scale": 0.0625,
+        "seq_len": 16,
+        "state_size": 8
+      },
+      "purpose": "ABI-only debug input; never used for formal baseline or scoring"
+    },
+    "source_packages": [
+      {
+        "asset_package": "granite4_projected_nope_gqa_prefill_layer10_bf16_v1",
+        "eligible_layer_rank": 0,
+        "hook_boundary": "GraniteMoeHybridDecoderLayer input before input_layernorm through selected NoPE GQA output before residual add; checkpoint custom attention scale and implicit causal visibility are preserved",
+        "model_layer_index": 10,
+        "module_path": "model.layers.10.self_attn",
+        "package_id": "granite4_projected_nope_gqa_prefill_layer10_bf16_v1",
+        "source_id": "T2-1:ibm-granite-4.0-h-350m:projected_nope_gqa_prefill"
+      },
+      {
+        "asset_package": "granite4_projected_nope_gqa_prefill_layer17_bf16_v1",
+        "eligible_layer_rank": 2,
+        "hook_boundary": "GraniteMoeHybridDecoderLayer input before input_layernorm through selected NoPE GQA output before residual add; checkpoint custom attention scale and implicit causal visibility are preserved",
+        "model_layer_index": 17,
+        "module_path": "model.layers.17.self_attn",
+        "package_id": "granite4_projected_nope_gqa_prefill_layer17_bf16_v1",
+        "source_id": "T2-1:ibm-granite-4.0-h-350m:projected_nope_gqa_prefill"
+      },
+      {
+        "asset_package": "granite4_projected_nope_gqa_prefill_layer27_bf16_v1",
+        "eligible_layer_rank": 3,
+        "hook_boundary": "GraniteMoeHybridDecoderLayer input before input_layernorm through selected NoPE GQA output before residual add; checkpoint custom attention scale and implicit causal visibility are preserved",
+        "model_layer_index": 27,
+        "module_path": "model.layers.27.self_attn",
+        "package_id": "granite4_projected_nope_gqa_prefill_layer27_bf16_v1",
+        "source_id": "T2-1:ibm-granite-4.0-h-350m:projected_nope_gqa_prefill"
+      }
+    ]
+  },
+  "reference_dtype": "bf16",
+  "runner": "frozen_pairwise_reference",
+  "score_weight": 1.0,
+  "source": "ibm-granite/granite-4.0-h-350m@3b17b717b8f2f5d305b0a92c1491e239aeda19c8 T2-1 real HotpotQA prefill forwards",
+  "track": ""
+}

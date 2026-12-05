@@ -1,0 +1,91 @@
+{
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "problem_id": "two_stage_stride2_feature_compression",
+  "failure_score": 0.0,
+  "family": "regular_neighborhood_mixing",
+  "formal_input_panel": {
+    "aggregation_policy": "EQUAL_WEIGHT_DEPTH_THEN_EQUAL_WEIGHT_SOURCE",
+    "depth_selection_policy": "EXPLICIT_SHALLOW_MIDDLE_DEEP_FIRST_MIDDLE_LAST_NO_DUPLICATION",
+    "internal_depth_scoring_input_count": 1,
+    "materialized_source_slots": [
+      "M1-1"
+    ],
+    "panel_schema": "kaco_l2_formal_input_panel_v1",
+    "payload_contract": {
+      "activations.pt": "REQUIRED",
+      "states.pt": "REQUIRED_IFF_BOUNDARY_HAS_STATE",
+      "weights.pt": "REQUIRED_IFF_BOUNDARY_HAS_CHECKPOINT_PARAMETERS"
+    },
+    "schema": "kaco_l2_formal_input_panel_case_declaration_v1",
+    "selected_source_slots": [
+      "M1-1"
+    ],
+    "source_coverage_status": "MATERIALIZED",
+    "source_package_count": 1,
+    "source_packages": [
+      {
+        "asset_package": "deepseek_ocr_m1_1_two_stage_stride2_feature_compression_compact_grid_bf16_autocast_v1_panel_v1",
+        "available_depth_roles": [
+          "shallow"
+        ],
+        "depth_scoring_input_count": 1,
+        "fingerprint": {
+          "activations_file_sha256": "766040826d5eebce79cbba459b27252c9853eb000836502b711bcecb55130b03",
+          "available_depth_roles": [
+            "shallow"
+          ],
+          "case_id": "two_stage_stride2_feature_compression",
+          "input_id": "compact_grid",
+          "manifest_sha256": "0e32ab85573bc83b1044dc4a3b853345761c8fb4d9b28702842cb406b1af3e4d",
+          "package_id": "deepseek_ocr_m1_1_two_stage_stride2_feature_compression_compact_grid_bf16_autocast_v1_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "M1-1:DeepSeek-OCR:two_stage_stride2_feature_compression:compact_grid",
+          "states_file_sha256": null,
+          "weights_file_sha256": "302857bcf45bf8b499d03fe24371185a6c13f964ded0305249e6e35b615c7c6c"
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "fa56a7d6f5bd3df0d222b8c5308f96a94212bec8c01f5bc062f5d2df8f728b6a",
+          "status": "PASS"
+        },
+        "package_id": "deepseek_ocr_m1_1_two_stage_stride2_feature_compression_compact_grid_bf16_autocast_v1_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": true
+        },
+        "selected_modules": {
+          "shallow": {
+            "axis_geometry": "sam_neck_spatial_feature_grid",
+            "execution_rank": 0,
+            "model_layer_index": null,
+            "module_path": "model.sam_model.net_2 -> model.sam_model.net_3",
+            "stack": "encoder"
+          }
+        },
+        "source_id": "M1-1:DeepSeek-OCR:two_stage_stride2_feature_compression:compact_grid"
+      }
+    ]
+  },
+  "formal_input_status": "MATERIALIZED",
+  "generator": "frozen_structural",
+  "case_id": "compact_grid",
+  "input_kind": "random",
+  "level": "l2",
+  "operation": "two_stage_stride2_feature_compression",
+  "parameters": {
+    "batch_size": 2,
+    "channels": 8,
+    "height": 16,
+    "hidden_size": 8,
+    "intermediate_size": 16,
+    "operation": "two_stage_stride2_feature_compression",
+    "out_channels": 24,
+    "width": 16
+  },
+  "reference_dtype": "bf16",
+  "runner": "frozen_structural_reference",
+  "score_weight": 1.0,
+  "seed": 2856,
+  "source": "DeepSeek OCR compression architecture proxy",
+  "track": ""
+}

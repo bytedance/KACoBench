@@ -1,0 +1,161 @@
+{
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "problem_id": "projected_mha_prefill",
+  "failure_score": 0.0,
+  "family": "pairwise_interaction",
+  "formal_input_panel": {
+    "aggregation_policy": "EQUAL_WEIGHT_DEPTH_THEN_EQUAL_WEIGHT_SOURCE",
+    "depth_selection_policy": "EXPLICIT_SHALLOW_MIDDLE_DEEP_FIRST_MIDDLE_LAST_NO_DUPLICATION",
+    "internal_depth_scoring_input_count": 3,
+    "materialized_source_slots": [
+      "T1-3"
+    ],
+    "panel_schema": "kaco_l2_formal_input_panel_v1",
+    "payload_contract": {
+      "activations.pt": "REQUIRED",
+      "states.pt": "REQUIRED_IFF_BOUNDARY_HAS_STATE",
+      "weights.pt": "REQUIRED_IFF_BOUNDARY_HAS_CHECKPOINT_PARAMETERS"
+    },
+    "schema": "kaco_l2_formal_input_panel_case_declaration_v1",
+    "selected_source_slots": [
+      "T1-3"
+    ],
+    "source_coverage_status": "MATERIALIZED",
+    "source_package_count": 1,
+    "source_packages": [
+      {
+        "asset_package": "opt125m_t1_3_projected_mha_prefill_fp16_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "e0d8aa5e7613b700189faa38186d414a8d596620225a889a66765e913fd7f6c1",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "projected_mha_prefill",
+          "input_id": "causal_sequence",
+          "manifest_sha256": "e4f1ae3667041bc95cceeccdca5a6cc3247cb72647f1c165cccb2c7ff03ee0a0",
+          "package_id": "opt125m_t1_3_projected_mha_prefill_fp16_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "T1-3:facebook-opt-125m:separate-qkv-prefill",
+          "states_file_sha256": null,
+          "weights_file_sha256": "3f20ab7cbe5e1458724a6386f48bbb12efbaf3bf99e2fcbfbedb46bf3d991f69"
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "17516d74c543bcc6ca63802287ed982bda0631e0c02ae1b161fca2015d0b8b51",
+          "status": "PASS"
+        },
+        "package_id": "opt125m_t1_3_projected_mha_prefill_fp16_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": true
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": null,
+            "execution_rank": 11,
+            "model_layer_index": 11,
+            "module_path": "model.model.decoder.layers[11].self_attn",
+            "stack": null
+          },
+          "middle": {
+            "axis_geometry": null,
+            "execution_rank": 6,
+            "model_layer_index": 6,
+            "module_path": "model.model.decoder.layers[6].self_attn",
+            "stack": null
+          },
+          "shallow": {
+            "axis_geometry": null,
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "model.model.decoder.layers[0].self_attn",
+            "stack": null
+          }
+        },
+        "source_id": "T1-3:facebook-opt-125m:separate-qkv-prefill"
+      }
+    ]
+  },
+  "formal_input_status": "MATERIALIZED",
+  "generator": "frozen_pairwise",
+  "case_id": "causal_sequence",
+  "input_kind": "real_slice",
+  "level": "l2",
+  "operation": "projected_mha_prefill",
+  "parameters": {
+    "operation": "projected_mha_prefill"
+  },
+  "recipe": {
+    "compatibility_instance": {
+      "observation_index": 0,
+      "package_id": "opt125m_projected_mha_prefill_layer6_bf16_v3",
+      "source_id": "T1-3:facebook-opt-125m:separate-qkv-prefill"
+    },
+    "expected_observation_indices": [
+      0,
+      1,
+      2
+    ],
+    "fixture_role": "materialized_observation_bundle_v3",
+    "manifest": "manifest.json",
+    "operation": "projected_mha_prefill",
+    "public_proxy": {
+      "dtype": "bfloat16",
+      "formal_scoring_allowed": false,
+      "generator": "frozen_pairwise",
+      "parameters": {
+        "batch_size": 1,
+        "head_dim": 64,
+        "heads": 12,
+        "hidden_size": 768,
+        "kv_heads": 12,
+        "norm_eps": 1e-05,
+        "operation": "projected_mha_prefill",
+        "seq_len": 16
+      },
+      "purpose": "ABI-only debug input; never used for formal baseline or scoring"
+    },
+    "source_packages": [
+      {
+        "asset_package": "opt125m_projected_mha_prefill_layer0_bf16_v3",
+        "eligible_layer_rank": 0,
+        "hook_boundary": "OPTDecoderLayer forward_pre_hook captures hidden before self_attn_layer_norm; q_proj/k_proj/v_proj hooks prove the same teacher-forced forward trajectory",
+        "model_layer_index": 0,
+        "module_path": "model.model.decoder.layers[0].self_attn",
+        "package_id": "opt125m_projected_mha_prefill_layer0_bf16_v3",
+        "source_id": "T1-3:facebook-opt-125m:separate-qkv-prefill"
+      },
+      {
+        "asset_package": "opt125m_projected_mha_prefill_layer6_bf16_v3",
+        "eligible_layer_rank": 6,
+        "hook_boundary": "OPTDecoderLayer forward_pre_hook captures hidden before self_attn_layer_norm; q_proj/k_proj/v_proj hooks prove the same teacher-forced forward trajectory",
+        "model_layer_index": 6,
+        "module_path": "model.model.decoder.layers[6].self_attn",
+        "package_id": "opt125m_projected_mha_prefill_layer6_bf16_v3",
+        "source_id": "T1-3:facebook-opt-125m:separate-qkv-prefill"
+      },
+      {
+        "asset_package": "opt125m_projected_mha_prefill_layer11_bf16_v3",
+        "eligible_layer_rank": 11,
+        "hook_boundary": "OPTDecoderLayer forward_pre_hook captures hidden before self_attn_layer_norm; q_proj/k_proj/v_proj hooks prove the same teacher-forced forward trajectory",
+        "model_layer_index": 11,
+        "module_path": "model.model.decoder.layers[11].self_attn",
+        "package_id": "opt125m_projected_mha_prefill_layer11_bf16_v3",
+        "source_id": "T1-3:facebook-opt-125m:separate-qkv-prefill"
+      }
+    ]
+  },
+  "reference_dtype": "bf16",
+  "runner": "frozen_pairwise_reference",
+  "score_weight": 1.0,
+  "source": "BF16 materialized OPT-125M prompt-prefill trajectories at eligible layers 0, 6, and 11",
+  "track": ""
+}

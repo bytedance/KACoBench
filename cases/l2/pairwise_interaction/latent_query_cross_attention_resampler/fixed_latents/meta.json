@@ -1,0 +1,91 @@
+{
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "problem_id": "latent_query_cross_attention_resampler",
+  "failure_score": 0.0,
+  "family": "pairwise_interaction",
+  "formal_input_panel": {
+    "aggregation_policy": "EQUAL_WEIGHT_DEPTH_THEN_EQUAL_WEIGHT_SOURCE",
+    "depth_selection_policy": "EXPLICIT_SHALLOW_MIDDLE_DEEP_FIRST_MIDDLE_LAST_NO_DUPLICATION",
+    "internal_depth_scoring_input_count": 1,
+    "materialized_source_slots": [
+      "M1-2"
+    ],
+    "panel_schema": "kaco_l2_formal_input_panel_v1",
+    "payload_contract": {
+      "activations.pt": "REQUIRED",
+      "states.pt": "REQUIRED_IFF_BOUNDARY_HAS_STATE",
+      "weights.pt": "REQUIRED_IFF_BOUNDARY_HAS_CHECKPOINT_PARAMETERS"
+    },
+    "schema": "kaco_l2_formal_input_panel_case_declaration_v1",
+    "selected_source_slots": [
+      "M1-2"
+    ],
+    "source_coverage_status": "MATERIALIZED",
+    "source_package_count": 1,
+    "source_packages": [
+      {
+        "asset_package": "kosmos2_latent_query_cross_attention_resampler_fixed_latents_fp32_v1_panel_v1",
+        "available_depth_roles": [
+          "shallow"
+        ],
+        "depth_scoring_input_count": 1,
+        "fingerprint": {
+          "activations_file_sha256": "381a6f7ec0c7f82f2542208d4960f0fd513ac6787b7f7fa3427cc4cec4f2f7d4",
+          "available_depth_roles": [
+            "shallow"
+          ],
+          "case_id": "latent_query_cross_attention_resampler",
+          "input_id": "fixed_latents",
+          "manifest_sha256": "db8f98b51b13ccbcad342310fc51a0af65dd97822ad01bb3da92587ef8687844",
+          "package_id": "kosmos2_latent_query_cross_attention_resampler_fixed_latents_fp32_v1_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "M1-2:Kosmos-2:latent_query_cross_attention_resampler:causal_runtime",
+          "states_file_sha256": null,
+          "weights_file_sha256": "f806c350b86f3b0526fcd1c5048576ea52fd59d5ae982d43785410c9b37e5f08"
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "c095ee2d635f7fe7828f377065dd28e6501002cfcaba8eab525a3ff9c9a5b499",
+          "status": "PASS"
+        },
+        "package_id": "kosmos2_latent_query_cross_attention_resampler_fixed_latents_fp32_v1_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": true
+        },
+        "selected_modules": {
+          "shallow": {
+            "axis_geometry": "queries=64,keys=321,heads=32,head_dim=64",
+            "execution_rank": 0,
+            "model_layer_index": null,
+            "module_path": "image_to_text_projection.x_attn",
+            "stack": null
+          }
+        },
+        "source_id": "M1-2:Kosmos-2:latent_query_cross_attention_resampler:causal_runtime"
+      }
+    ]
+  },
+  "formal_input_status": "MATERIALIZED",
+  "generator": "frozen_pairwise",
+  "case_id": "fixed_latents",
+  "input_kind": "random",
+  "level": "l2",
+  "operation": "latent_query_cross_attention_resampler",
+  "parameters": {
+    "batch_size": 2,
+    "head_dim": 8,
+    "heads": 4,
+    "hidden_size": 32,
+    "kv_len": 24,
+    "operation": "latent_query_cross_attention_resampler",
+    "q_len": 8,
+    "visibility_policy": "causal_no_mask"
+  },
+  "reference_dtype": "fp32",
+  "runner": "frozen_pairwise_reference",
+  "score_weight": 1.0,
+  "seed": 2841,
+  "source": "Kosmos-2 latent resampler architecture proxy",
+  "track": ""
+}

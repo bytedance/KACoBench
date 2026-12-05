@@ -1,0 +1,24 @@
+{
+  "case_id": "two_stage_stride2_feature_compression",
+  "family": "regular_neighborhood_mixing",
+  "input_id": "compact_grid",
+  "internal_depth_scoring_input_count": 1,
+  "packages": [
+    {
+      "activations_file_sha256": "766040826d5eebce79cbba459b27252c9853eb000836502b711bcecb55130b03",
+      "available_depth_roles": [
+        "shallow"
+      ],
+      "case_id": "two_stage_stride2_feature_compression",
+      "input_id": "compact_grid",
+      "manifest_sha256": "0e32ab85573bc83b1044dc4a3b853345761c8fb4d9b28702842cb406b1af3e4d",
+      "package_id": "deepseek_ocr_m1_1_two_stage_stride2_feature_compression_compact_grid_bf16_autocast_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "M1-1:DeepSeek-OCR:two_stage_stride2_feature_compression:compact_grid",
+      "states_file_sha256": null,
+      "weights_file_sha256": "302857bcf45bf8b499d03fe24371185a6c13f964ded0305249e6e35b615c7c6c"
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 1
+}

@@ -1,0 +1,26 @@
+{
+  "case_id": "swiglu_feed_forward",
+  "family": "positionwise_channel_transform",
+  "input_id": "fused_biased",
+  "internal_depth_scoring_input_count": 3,
+  "packages": [
+    {
+      "activations_file_sha256": "e4056b2b493d2901a1584d7b79eb3d08e775ba158dddc12fa8a5f1924f0df4f8",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "swiglu_feed_forward",
+      "input_id": "fused_biased",
+      "manifest_sha256": "b489831cbb08b81be91eba9762a9ecdf14909d44d58b57c52b9c96430cc9fb9a",
+      "package_id": "dinov2_v4_swiglu_feed_forward_fused_biased_fp32_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "V4:DINOv2-Giant:swiglu_feed_forward_fused_biased",
+      "states_file_sha256": null,
+      "weights_file_sha256": "38c97716471506dde736be6b5264db39215701f50b44b4030cc4b9119731bf62"
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 1
+}

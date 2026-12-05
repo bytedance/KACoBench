@@ -1,0 +1,75 @@
+{
+  "problem_id": "deepseek_vl_ocrbench",
+  "case_id": "full",
+  "slot": "V1",
+  "level": "l3",
+  "family": "multimodal",
+  "input_kind": "real_checkpoint",
+  "quality_mode": "task_accuracy",
+  "metric_direction": "higher_is_better",
+  "runner": "frozen_multimodal_generate",
+  "generator": null,
+  "seed": 20260820,
+  "reference_dtype": "bf16",
+  "parameters": {
+    "model_config": {
+      "task": "frozen_multimodal_generate"
+    },
+    "phase": "multimodal_generate",
+    "batch_size": 1,
+    "do_sample": false,
+    "max_new_tokens": 128
+  },
+  "model_recipe": {
+    "model": "deepseek-ai/deepseek-vl-1.3b-base",
+    "revision": "3729510359afff41411fc11fa4f487fd5b5a610c",
+    "loader": "deepseek_vl.models.MultiModalityCausalLM",
+    "processor": "deepseek_vl.models.VLChatProcessor",
+    "dtype": "bfloat16",
+    "trust_remote_code": true
+  },
+  "runtime_source": {
+    "repository": "deepseek-ai/DeepSeek-VL",
+    "revision": "681bffb4519856ad27cc17531aacde31ddf6f1a7",
+    "transformers": "4.38.2"
+  },
+  "eval": {
+    "tasks": [
+      "OCRBench_v1"
+    ],
+    "protocol": {
+      "conversation": "User:<image_placeholder>{official_question};Assistant:empty",
+      "generation": {
+        "do_sample": false,
+        "use_cache": true,
+        "max_new_tokens": 128
+      },
+      "carrier": "strict_json_sample_id_and_generated_text",
+      "metric": "official_OCRBench_total_0_to_1000",
+      "normalization": "case_insensitive_stripped_substring_except_HME100k_remove_all_spaces"
+    },
+    "dataset_asset": {
+      "dataset_key": "ocrbench_v1_full_1000",
+      "input": {
+        "relative_path": "scoring_panel/inputs_200.jsonl",
+        "rows": 200
+      },
+      "reference": {
+        "evaluator_only": true,
+        "relative_path": "scoring_panel/references_200.jsonl",
+        "rows": 200
+      }
+    },
+    "self_check_fixture": {
+      "dataset_key": "synthetic_ocr_6x4_self_check",
+      "scoring_overlap": false
+    },
+    "final_panel": {
+      "final_panel_size": 200,
+      "panel_selection_rule": "source-order prefix within each of the 10 official OCRBench question types at 20% of its original count"
+    }
+  },
+  "failure_score": 0.0,
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "score_weight": 1.0
+}

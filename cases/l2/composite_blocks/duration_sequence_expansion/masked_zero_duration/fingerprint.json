@@ -1,0 +1,24 @@
+{
+  "case_id": "duration_sequence_expansion",
+  "family": "composite_blocks",
+  "input_id": "masked_zero_duration",
+  "internal_depth_scoring_input_count": 1,
+  "packages": [
+    {
+      "activations_file_sha256": "60a94322dbaa1ee32daff0d4c2ae4ad53ff01a27c78aa8f55e569efbd236ec29",
+      "available_depth_roles": [
+        "shallow"
+      ],
+      "case_id": "duration_sequence_expansion",
+      "input_id": "masked_zero_duration",
+      "manifest_sha256": "f9c4ad5f0ed33a62e8918050664b2c049a5fc8b2fc9c3fd7b1d32e1db6ffce97",
+      "package_id": "seamless_a3_duration_sequence_expansion_masked_zero_duration_fp32_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "A3:seamless-m4t-v2-large:duration_sequence_expansion:masked_zero_duration",
+      "states_file_sha256": null,
+      "weights_file_sha256": "9db31bb8acc0c7b59ab4dc3519ac041a2821aa0a9aad341fc339c89f2491039d"
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 1
+}

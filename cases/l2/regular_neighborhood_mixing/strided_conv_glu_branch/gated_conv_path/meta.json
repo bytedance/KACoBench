@@ -1,0 +1,99 @@
+{
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "problem_id": "strided_conv_glu_branch",
+  "failure_score": 0.0,
+  "family": "regular_neighborhood_mixing",
+  "formal_input_panel": {
+    "aggregation_policy": "EQUAL_WEIGHT_DEPTH_THEN_EQUAL_WEIGHT_SOURCE",
+    "depth_selection_policy": "EXPLICIT_SHALLOW_MIDDLE_DEEP_FIRST_MIDDLE_LAST_NO_DUPLICATION",
+    "internal_depth_scoring_input_count": 2,
+    "materialized_source_slots": [
+      "A3"
+    ],
+    "panel_schema": "kaco_l2_formal_input_panel_v1",
+    "payload_contract": {
+      "activations.pt": "REQUIRED",
+      "states.pt": "REQUIRED_IFF_BOUNDARY_HAS_STATE",
+      "weights.pt": "REQUIRED_IFF_BOUNDARY_HAS_CHECKPOINT_PARAMETERS"
+    },
+    "schema": "kaco_l2_formal_input_panel_case_declaration_v1",
+    "selected_source_slots": [
+      "A3"
+    ],
+    "source_coverage_status": "MATERIALIZED",
+    "source_package_count": 1,
+    "source_packages": [
+      {
+        "asset_package": "seamless_a3_strided_conv_glu_branch_gated_conv_path_fp32_v1_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "deep"
+        ],
+        "depth_scoring_input_count": 2,
+        "fingerprint": {
+          "activations_file_sha256": "0319e0e29400092989da65379602ac43955e5280afd6724a0557c9a65823809e",
+          "available_depth_roles": [
+            "shallow",
+            "deep"
+          ],
+          "case_id": "strided_conv_glu_branch",
+          "input_id": "gated_conv_path",
+          "manifest_sha256": "1df9f7ff298544bfb72f7faf7a8086c3880b5adc68839f9e3b0814ddbecefc41",
+          "package_id": "seamless_a3_strided_conv_glu_branch_gated_conv_path_fp32_v1_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "A3:seamless-m4t-v2-large:strided_conv_glu_branch:gated_conv_path",
+          "states_file_sha256": null,
+          "weights_file_sha256": "a5b963f4289f1db259aadbf4ffef8634729eca44fcee36ffdda61ec69045c2d3"
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "0a7d9857a6670b81fd0ba9cdfcba8945e94a6c5495d636c6c079b10b22e297d3",
+          "status": "PASS"
+        },
+        "package_id": "seamless_a3_strided_conv_glu_branch_gated_conv_path_fp32_v1_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": true
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": "final_l3_executed_geometry",
+            "execution_rank": 1,
+            "model_layer_index": 1,
+            "module_path": "speech_encoder.adapter.layers.0.self_attn_conv",
+            "stack": "encoder"
+          },
+          "shallow": {
+            "axis_geometry": "final_l3_executed_geometry",
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "speech_encoder.adapter.layers.0.residual_conv",
+            "stack": "encoder"
+          }
+        },
+        "source_id": "A3:seamless-m4t-v2-large:strided_conv_glu_branch:gated_conv_path"
+      }
+    ]
+  },
+  "formal_input_status": "MATERIALIZED",
+  "generator": "toy_convolution",
+  "case_id": "gated_conv_path",
+  "input_kind": "random",
+  "level": "l2",
+  "operation": "strided_glu_conv1d",
+  "parameters": {
+    "batch_size": 1,
+    "channels": 1024,
+    "kernel_size": 8,
+    "operation": "strided_glu_conv1d",
+    "seq_len": 1292,
+    "stride": 8,
+    "weight_distribution": "normal"
+  },
+  "reference_dtype": "fp32",
+  "runner": "convolution_reference",
+  "score_weight": 1.0,
+  "seed": 2202,
+  "source": "SeamlessM4T v2 adapter Conv-GLU branch",
+  "track": ""
+}

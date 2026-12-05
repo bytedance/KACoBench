@@ -1,0 +1,111 @@
+{
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "problem_id": "cross_attention_decoder_layer",
+  "failure_score": 0.0,
+  "family": "composite_blocks",
+  "formal_input_panel": {
+    "aggregation_policy": "EQUAL_WEIGHT_DEPTH_THEN_EQUAL_WEIGHT_SOURCE",
+    "depth_selection_policy": "EXPLICIT_SHALLOW_MIDDLE_DEEP_FIRST_MIDDLE_LAST_NO_DUPLICATION",
+    "internal_depth_scoring_input_count": 3,
+    "materialized_source_slots": [
+      "A3"
+    ],
+    "panel_schema": "kaco_l2_formal_input_panel_v1",
+    "payload_contract": {
+      "activations.pt": "REQUIRED",
+      "states.pt": "REQUIRED_IFF_BOUNDARY_HAS_STATE",
+      "weights.pt": "REQUIRED_IFF_BOUNDARY_HAS_CHECKPOINT_PARAMETERS"
+    },
+    "schema": "kaco_l2_formal_input_panel_case_declaration_v1",
+    "selected_source_slots": [
+      "A3"
+    ],
+    "source_coverage_status": "MATERIALIZED",
+    "source_package_count": 1,
+    "source_packages": [
+      {
+        "asset_package": "seamless_a3_cross_attention_decoder_layer_batched_decode_fp32_v1_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "1711923bb373da75ab113c89c1de129b5acb6c99164cb4267d22ebb666d80e5b",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "cross_attention_decoder_layer",
+          "input_id": "batched_decode",
+          "manifest_sha256": "36c04ee01fb15b52fcdb4b5e86c42f20444392b86332090648b5df73af70f2f1",
+          "package_id": "seamless_a3_cross_attention_decoder_layer_batched_decode_fp32_v1_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "A3:seamless-m4t-v2-large:cross_attention_decoder_layer:batched_decode",
+          "states_file_sha256": "31985c84bfe55be5c48d210bec50d4863b68cb761b0f8fe2297bfe13355d239d",
+          "weights_file_sha256": "609f8fa94af36077f4d1d6e87be5cd0bc96ee2b504b1b0c1b3b8b66676d51602"
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "396d11f1da140ed5e30965e0ab4dbd035f97c8b7fcdf34d5a9a7ff877943bd97",
+          "status": "PASS"
+        },
+        "package_id": "seamless_a3_cross_attention_decoder_layer_batched_decode_fp32_v1_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": true,
+          "weights.pt": true
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": "final_l3_executed_geometry",
+            "execution_rank": 23,
+            "model_layer_index": 23,
+            "module_path": "text_decoder.layers.23",
+            "stack": "decoder"
+          },
+          "middle": {
+            "axis_geometry": "final_l3_executed_geometry",
+            "execution_rank": 12,
+            "model_layer_index": 12,
+            "module_path": "text_decoder.layers.12",
+            "stack": "decoder"
+          },
+          "shallow": {
+            "axis_geometry": "final_l3_executed_geometry",
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "text_decoder.layers.0",
+            "stack": "decoder"
+          }
+        },
+        "source_id": "A3:seamless-m4t-v2-large:cross_attention_decoder_layer:batched_decode"
+      }
+    ]
+  },
+  "formal_input_status": "MATERIALIZED",
+  "generator": "toy_cross_attention_decoder_block",
+  "case_id": "batched_decode",
+  "input_kind": "random",
+  "level": "l2",
+  "operation": "cross_attention_decoder_block_delta",
+  "parameters": {
+    "attention_scale": 0.125,
+    "batch_size": 1,
+    "d_kv": 64,
+    "heads": 16,
+    "hidden_size": 1024,
+    "intermediate_size": 8192,
+    "memory_len": 162,
+    "norm_eps": 1e-05,
+    "operation": "cross_attention_decoder_block_delta",
+    "query_len": 1
+  },
+  "reference_dtype": "fp32",
+  "runner": "cross_attention_decoder_block_delta_reference",
+  "score_weight": 1.0,
+  "seed": 2531,
+  "source": "SeamlessM4T v2 fixed-KV cross-attention plus ReLU decoder branch",
+  "track": ""
+}

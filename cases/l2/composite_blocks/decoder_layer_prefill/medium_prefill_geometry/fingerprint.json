@@ -1,0 +1,26 @@
+{
+  "case_id": "decoder_layer_prefill",
+  "family": "composite_blocks",
+  "input_id": "medium_prefill_geometry",
+  "internal_depth_scoring_input_count": 3,
+  "packages": [
+    {
+      "activations_file_sha256": "1cd95451f485445e90fee12861062a383b8b5438aef972fbb44d695dced34d0d",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "decoder_layer_prefill",
+      "input_id": "medium_prefill_geometry",
+      "manifest_sha256": "6b2451ba38640da5b6259991b21a4fbfb6bc5b2c8430a7f1a1c6dfe24762924f",
+      "package_id": "qwen18_t3_2_decoder_layer_prefill_medium_bf16_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "T3-2:Qwen-Qwen-1_8B:decoder_layer_prefill:medium_prefill_geometry",
+      "states_file_sha256": null,
+      "weights_file_sha256": "b0e805ee0b30912f5d3d2ee67030cd53c349f5858f87810075947dba48316ddb"
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 1
+}

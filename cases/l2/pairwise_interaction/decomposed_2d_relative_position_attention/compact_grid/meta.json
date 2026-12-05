@@ -1,0 +1,108 @@
+{
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "problem_id": "decomposed_2d_relative_position_attention",
+  "failure_score": 0.0,
+  "family": "pairwise_interaction",
+  "formal_input_panel": {
+    "aggregation_policy": "EQUAL_WEIGHT_DEPTH_THEN_EQUAL_WEIGHT_SOURCE",
+    "depth_selection_policy": "EXPLICIT_SHALLOW_MIDDLE_DEEP_FIRST_MIDDLE_LAST_NO_DUPLICATION",
+    "internal_depth_scoring_input_count": 3,
+    "materialized_source_slots": [
+      "M1-1"
+    ],
+    "panel_schema": "kaco_l2_formal_input_panel_v1",
+    "payload_contract": {
+      "activations.pt": "REQUIRED",
+      "states.pt": "REQUIRED_IFF_BOUNDARY_HAS_STATE",
+      "weights.pt": "REQUIRED_IFF_BOUNDARY_HAS_CHECKPOINT_PARAMETERS"
+    },
+    "schema": "kaco_l2_formal_input_panel_case_declaration_v1",
+    "selected_source_slots": [
+      "M1-1"
+    ],
+    "source_coverage_status": "MATERIALIZED",
+    "source_package_count": 1,
+    "source_packages": [
+      {
+        "asset_package": "deepseek_ocr_m1_1_decomposed_2d_relative_position_attention_compact_grid_bf16_autocast_v1_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "6b58200b7789c4906bb58bd23a1fc8bcc4fd47871047d37ddf386336de6619b3",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "decomposed_2d_relative_position_attention",
+          "input_id": "compact_grid",
+          "manifest_sha256": "3eb5788f8da80d280b346d1d2d165ba6d039d17c17d501b4b38eeb7322f072e4",
+          "package_id": "deepseek_ocr_m1_1_decomposed_2d_relative_position_attention_compact_grid_bf16_autocast_v1_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "M1-1:DeepSeek-OCR:decomposed_2d_relative_position_attention:compact_grid",
+          "states_file_sha256": null,
+          "weights_file_sha256": "66b61c2f167c6eb96cc92d9d53056edd7dfcafea642ecbaebad4b7b83a6e93ac"
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "21b0576cc3bfe51e063c366b25f8fa9cf62d9d4fe72c75750684d9ebb0a392e1",
+          "status": "PASS"
+        },
+        "package_id": "deepseek_ocr_m1_1_decomposed_2d_relative_position_attention_compact_grid_bf16_autocast_v1_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": true
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": "sam_global_grid_32x32",
+            "execution_rank": 3,
+            "model_layer_index": 11,
+            "module_path": "model.sam_model.blocks.11.attn",
+            "stack": "encoder"
+          },
+          "middle": {
+            "axis_geometry": "sam_global_grid_32x32",
+            "execution_rank": 2,
+            "model_layer_index": 8,
+            "module_path": "model.sam_model.blocks.8.attn",
+            "stack": "encoder"
+          },
+          "shallow": {
+            "axis_geometry": "sam_global_grid_32x32",
+            "execution_rank": 0,
+            "model_layer_index": 2,
+            "module_path": "model.sam_model.blocks.2.attn",
+            "stack": "encoder"
+          }
+        },
+        "source_id": "M1-1:DeepSeek-OCR:decomposed_2d_relative_position_attention:compact_grid"
+      }
+    ]
+  },
+  "formal_input_status": "MATERIALIZED",
+  "generator": "frozen_pairwise",
+  "case_id": "compact_grid",
+  "input_kind": "random",
+  "level": "l2",
+  "operation": "decomposed_2d_relative_position_attention",
+  "parameters": {
+    "batch_size": 2,
+    "head_dim": 8,
+    "heads": 4,
+    "height": 4,
+    "hidden_size": 32,
+    "operation": "decomposed_2d_relative_position_attention",
+    "width": 4
+  },
+  "reference_dtype": "bf16",
+  "runner": "frozen_pairwise_reference",
+  "score_weight": 1.0,
+  "seed": 2840,
+  "source": "DeepSeek OCR SAM attention architecture proxy",
+  "track": ""
+}

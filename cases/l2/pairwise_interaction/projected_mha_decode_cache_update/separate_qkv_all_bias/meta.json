@@ -1,0 +1,165 @@
+{
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "problem_id": "projected_mha_decode_cache_update",
+  "failure_score": 0.0,
+  "family": "pairwise_interaction",
+  "formal_input_panel": {
+    "aggregation_policy": "EQUAL_WEIGHT_DEPTH_THEN_EQUAL_WEIGHT_SOURCE",
+    "depth_selection_policy": "EXPLICIT_SHALLOW_MIDDLE_DEEP_FIRST_MIDDLE_LAST_NO_DUPLICATION",
+    "internal_depth_scoring_input_count": 3,
+    "materialized_source_slots": [
+      "T1-3"
+    ],
+    "panel_schema": "kaco_l2_formal_input_panel_v1",
+    "payload_contract": {
+      "activations.pt": "REQUIRED",
+      "states.pt": "REQUIRED_IFF_BOUNDARY_HAS_STATE",
+      "weights.pt": "REQUIRED_IFF_BOUNDARY_HAS_CHECKPOINT_PARAMETERS"
+    },
+    "schema": "kaco_l2_formal_input_panel_case_declaration_v1",
+    "selected_source_slots": [
+      "T1-3"
+    ],
+    "source_coverage_status": "MATERIALIZED",
+    "source_package_count": 1,
+    "source_packages": [
+      {
+        "asset_package": "opt125m_t1_3_projected_mha_decode_fp16_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "d1f8cc171398ea9bc25d7d7c2989b9e508f3839c2c29a93ebecff54d15b21019",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "projected_mha_decode_cache_update",
+          "input_id": "separate_qkv_all_bias",
+          "manifest_sha256": "cda26aedb7700e69a60710d5592c8f9e0f60c4da91b9c1c97c3da98e16374b64",
+          "package_id": "opt125m_t1_3_projected_mha_decode_fp16_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "T1-3:facebook-opt-125m:separate-qkv-decode",
+          "states_file_sha256": "1381889bf0fff324fb5ce077cd14b879d831fd1babdd6aa50fa757196df89a7a",
+          "weights_file_sha256": "3f20ab7cbe5e1458724a6386f48bbb12efbaf3bf99e2fcbfbedb46bf3d991f69"
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "8617c3d4b30a23da26d65d4dfc98fb51daa84c61b8e3949a095f656f9117f2f7",
+          "status": "PASS"
+        },
+        "package_id": "opt125m_t1_3_projected_mha_decode_fp16_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": true,
+          "weights.pt": true
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": null,
+            "execution_rank": 11,
+            "model_layer_index": 11,
+            "module_path": "model.model.decoder.layers[11].self_attn",
+            "stack": null
+          },
+          "middle": {
+            "axis_geometry": null,
+            "execution_rank": 6,
+            "model_layer_index": 6,
+            "module_path": "model.model.decoder.layers[6].self_attn",
+            "stack": null
+          },
+          "shallow": {
+            "axis_geometry": null,
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "model.model.decoder.layers[0].self_attn",
+            "stack": null
+          }
+        },
+        "source_id": "T1-3:facebook-opt-125m:separate-qkv-decode"
+      }
+    ]
+  },
+  "formal_input_status": "MATERIALIZED",
+  "formal_source_slots": [
+    "T1-3"
+  ],
+  "generator": "frozen_pairwise",
+  "case_id": "separate_qkv_all_bias",
+  "input_kind": "real_slice",
+  "level": "l2",
+  "operation": "projected_mha_decode_cache_update",
+  "parameters": {
+    "norm_eps": 1e-05,
+    "operation": "projected_mha_decode_cache_update"
+  },
+  "recipe": {
+    "compatibility_instance": {
+      "observation_index": 0,
+      "package_id": "opt125m_projected_mha_decode_layer6_bf16_v3",
+      "source_id": "T1-3:facebook-opt-125m:separate-qkv-decode"
+    },
+    "expected_observation_indices": [
+      0,
+      1,
+      2
+    ],
+    "fixture_role": "materialized_observation_bundle_v3",
+    "manifest": "manifest.json",
+    "operation": "projected_mha_decode_cache_update",
+    "public_proxy": {
+      "dtype": "bfloat16",
+      "formal_scoring_allowed": false,
+      "generator": "frozen_pairwise",
+      "parameters": {
+        "batch_size": 1,
+        "head_dim": 64,
+        "heads": 12,
+        "hidden_size": 768,
+        "kv_heads": 12,
+        "norm_eps": 1e-05,
+        "operation": "projected_mha_decode_cache_update",
+        "prior_length": 16
+      },
+      "purpose": "ABI-only debug input; never used for formal scoring"
+    },
+    "source_packages": [
+      {
+        "asset_package": "opt125m_projected_mha_decode_layer0_bf16_v3",
+        "eligible_layer_rank": 0,
+        "hook_boundary": "OPTDecoderLayer input before self_attn_layer_norm through biased output projection; current K/V are appended to the coherent 16-token self-attention cache",
+        "model_layer_index": 0,
+        "module_path": "model.model.decoder.layers[0].self_attn",
+        "package_id": "opt125m_projected_mha_decode_layer0_bf16_v3",
+        "source_id": "T1-3:facebook-opt-125m:separate-qkv-decode"
+      },
+      {
+        "asset_package": "opt125m_projected_mha_decode_layer6_bf16_v3",
+        "eligible_layer_rank": 6,
+        "hook_boundary": "OPTDecoderLayer input before self_attn_layer_norm through biased output projection; current K/V are appended to the coherent 16-token self-attention cache",
+        "model_layer_index": 6,
+        "module_path": "model.model.decoder.layers[6].self_attn",
+        "package_id": "opt125m_projected_mha_decode_layer6_bf16_v3",
+        "source_id": "T1-3:facebook-opt-125m:separate-qkv-decode"
+      },
+      {
+        "asset_package": "opt125m_projected_mha_decode_layer11_bf16_v3",
+        "eligible_layer_rank": 11,
+        "hook_boundary": "OPTDecoderLayer input before self_attn_layer_norm through biased output projection; current K/V are appended to the coherent 16-token self-attention cache",
+        "model_layer_index": 11,
+        "module_path": "model.model.decoder.layers[11].self_attn",
+        "package_id": "opt125m_projected_mha_decode_layer11_bf16_v3",
+        "source_id": "T1-3:facebook-opt-125m:separate-qkv-decode"
+      }
+    ]
+  },
+  "reference_dtype": "bf16",
+  "runner": "frozen_pairwise_reference",
+  "score_weight": 1.0,
+  "source": "BF16 materialized OPT-125M decode trajectories at layers 0, 6, and 11",
+  "track": ""
+}

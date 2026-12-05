@@ -1,0 +1,26 @@
+{
+  "case_id": "group_structured_causal_attention",
+  "family": "pairwise_interaction",
+  "input_id": "task_observation_action_mask",
+  "internal_depth_scoring_input_count": 3,
+  "packages": [
+    {
+      "activations_file_sha256": "2bb962ffa82f928f718511490d3b4185ed5b0c9468df4f77db2859e52d80819d",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "group_structured_causal_attention",
+      "input_id": "task_observation_action_mask",
+      "manifest_sha256": "d9b88601ebc8163b1b21750579555d5c42b49cd6e240b3ac8dcaff21c53fb31a",
+      "package_id": "octo_r1_group_structured_causal_attention_task_observation_action_mask_fp32_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "R1:Octo-Base:group_structured_causal_attention:legacy_left",
+      "states_file_sha256": null,
+      "weights_file_sha256": null
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 1
+}

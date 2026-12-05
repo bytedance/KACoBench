@@ -1,0 +1,648 @@
+{
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "problem_id": "bidirectional_self_attention",
+  "failure_score": 0.0,
+  "family": "pairwise_interaction",
+  "formal_input_panel": {
+    "aggregation_policy": "EQUAL_WEIGHT_DEPTH_THEN_EQUAL_WEIGHT_SOURCE",
+    "depth_selection_policy": "EXPLICIT_SHALLOW_MIDDLE_DEEP_FIRST_MIDDLE_LAST_NO_DUPLICATION",
+    "internal_depth_scoring_input_count": 18,
+    "materialized_source_slots": [
+      "A1",
+      "B1",
+      "E1",
+      "H1",
+      "T6",
+      "V4"
+    ],
+    "panel_schema": "kaco_l2_formal_input_panel_v1",
+    "payload_contract": {
+      "activations.pt": "REQUIRED",
+      "states.pt": "REQUIRED_IFF_BOUNDARY_HAS_STATE",
+      "weights.pt": "REQUIRED_IFF_BOUNDARY_HAS_CHECKPOINT_PARAMETERS"
+    },
+    "schema": "kaco_l2_formal_input_panel_case_declaration_v1",
+    "selected_source_slots": [
+      "A1",
+      "B1",
+      "E1",
+      "H1",
+      "T6",
+      "V4"
+    ],
+    "source_coverage_status": "MATERIALIZED",
+    "source_package_count": 6,
+    "source_packages": [
+      {
+        "asset_package": "whisper_a1_bidirectional_self_attention_plain_encode_fp16_v1_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "44b3edf7d8d2768e930da1b976edf85528a7a51d812907837e1069292d06e7f0",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "bidirectional_self_attention",
+          "input_id": "plain_encode",
+          "manifest_sha256": "ec52227e3cbcbaeb7802a5de93c6eb4ab7ae0bfe6c4ebaedf47dd9397318627b",
+          "package_id": "whisper_a1_bidirectional_self_attention_plain_encode_fp16_v1_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "A1:Whisper-large-v3:bidirectional_self_attention:plain_encode",
+          "states_file_sha256": null,
+          "weights_file_sha256": null
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "6ceadce2e039bf9d9837fe9444b2d8a47916532a478f7c1237cee1936255975a",
+          "status": "PASS"
+        },
+        "package_id": "whisper_a1_bidirectional_self_attention_plain_encode_fp16_v1_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": false
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": null,
+            "execution_rank": 31,
+            "model_layer_index": 31,
+            "module_path": "model.model.encoder.layers.31.self_attn",
+            "stack": "encoder"
+          },
+          "middle": {
+            "axis_geometry": null,
+            "execution_rank": 16,
+            "model_layer_index": 16,
+            "module_path": "model.model.encoder.layers.16.self_attn",
+            "stack": "encoder"
+          },
+          "shallow": {
+            "axis_geometry": null,
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "model.model.encoder.layers.0.self_attn",
+            "stack": "encoder"
+          }
+        },
+        "source_id": "A1:Whisper-large-v3:bidirectional_self_attention:plain_encode"
+      },
+      {
+        "asset_package": "dnabert_core_bidirectional_self_attention_plain_encode_fp32_v2_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "4dfb03981abf3328c105c4f9b80747e06f5d3f798e413a14a53bd1a144fe901d",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "bidirectional_self_attention",
+          "input_id": "plain_encode",
+          "manifest_sha256": "0cd942dba4f9d0e3321770868682c919f2cf1fa9b809d75332231c62598c1041",
+          "package_id": "dnabert_core_bidirectional_self_attention_plain_encode_fp32_v2_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "B1:DNA_bert_3:bidirectional_self_attention:plain",
+          "states_file_sha256": null,
+          "weights_file_sha256": null
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "a61befdfe5403c7dc54752686c3517e07e76ffabe132def625230010c1a407d5",
+          "status": "PASS"
+        },
+        "package_id": "dnabert_core_bidirectional_self_attention_plain_encode_fp32_v2_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": false
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": null,
+            "execution_rank": 11,
+            "model_layer_index": 11,
+            "module_path": "bert.encoder.layer.11.attention.self",
+            "stack": null
+          },
+          "middle": {
+            "axis_geometry": null,
+            "execution_rank": 6,
+            "model_layer_index": 6,
+            "module_path": "bert.encoder.layer.6.attention.self",
+            "stack": null
+          },
+          "shallow": {
+            "axis_geometry": null,
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "bert.encoder.layer.0.attention.self",
+            "stack": null
+          }
+        },
+        "source_id": "B1:DNA_bert_3:bidirectional_self_attention:plain"
+      },
+      {
+        "asset_package": "prithvi_wxc_e1_bidirectional_self_attention_plain_encode_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "c8cb49616a5927134dd050e0975aaafc2c473668bf22a37a6a7343a9a7074861",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "bidirectional_self_attention",
+          "input_id": "plain_encode",
+          "manifest_sha256": "9a0042a546794cd5cbebc53586c809d49a492a5720e5b2fc34a26f99399fbed6",
+          "package_id": "prithvi_wxc_e1_bidirectional_self_attention_plain_encode_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "E1:Prithvi-WxC:bidirectional_self_attention:plain_encode",
+          "states_file_sha256": null,
+          "weights_file_sha256": null
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "2357f987df9444166cef560073270d8286efff97a2d57d1efa9b800a27c3962a",
+          "scope": "TENSOR_PAYLOAD_AND_EXECUTION_BEFORE_METADATA_ONLY_AMENDMENT",
+          "status": "PASS",
+          "validated_manifest_sha256": "79380786b03a0b5dbd3b0f052a9a8ef668ddb02b50e233b444243b2ac1689fb2"
+        },
+        "package_id": "prithvi_wxc_e1_bidirectional_self_attention_plain_encode_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": false
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": "local",
+            "execution_rank": 29,
+            "model_layer_index": 4,
+            "module_path": "model.decoder.lgl_block.transformers[4].attention",
+            "stack": "decoder"
+          },
+          "middle": {
+            "axis_geometry": "global",
+            "execution_rank": 15,
+            "model_layer_index": 15,
+            "module_path": "model.encoder.lgl_block.transformers[15].attention",
+            "stack": "encoder"
+          },
+          "shallow": {
+            "axis_geometry": "local",
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "model.encoder.lgl_block.transformers[0].attention",
+            "stack": "encoder"
+          }
+        },
+        "source_id": "E1:Prithvi-WxC:bidirectional_self_attention:plain_encode"
+      },
+      {
+        "asset_package": "exaone_path_bidirectional_core_fp32_v1_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "79faf3df9c6836d997ee9896b0a93c7e9c1a718a8ca61540b1aefb8d2c8b7dfa",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "bidirectional_self_attention",
+          "input_id": "plain_encode",
+          "manifest_sha256": "909a738c6018bd38e21af97171ba5515cf5c6fdcdd2e15bece2c0f85348272f2",
+          "package_id": "exaone_path_bidirectional_core_fp32_v1_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "H1:EXAONE-Path-2.0:bidirectional_self_attention:fused_qkv",
+          "states_file_sha256": null,
+          "weights_file_sha256": null
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "baf85accd4643eef8289e6825838e19db15a7c0d2cf92f49e110346e9e7e240b",
+          "status": "PASS"
+        },
+        "package_id": "exaone_path_bidirectional_core_fp32_v1_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": false
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": null,
+            "execution_rank": 11,
+            "model_layer_index": 11,
+            "module_path": "model_first_stg.blocks.11.attn",
+            "stack": null
+          },
+          "middle": {
+            "axis_geometry": null,
+            "execution_rank": 6,
+            "model_layer_index": 6,
+            "module_path": "model_first_stg.blocks.6.attn",
+            "stack": null
+          },
+          "shallow": {
+            "axis_geometry": null,
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "model_first_stg.blocks.0.attn",
+            "stack": null
+          }
+        },
+        "source_id": "H1:EXAONE-Path-2.0:bidirectional_self_attention:fused_qkv"
+      },
+      {
+        "asset_package": "bge_t6_core_bidirectional_self_attention_plain_encode_fp32_v1_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "323fb2788d23299efead61925d4ca95ebbd6c590c2afcbd7343db8d92178e84b",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "bidirectional_self_attention",
+          "input_id": "plain_encode",
+          "manifest_sha256": "b60e6628690bbe3a5e24d736ddca52a44caccb37e669918f8a183e3aa7a4365d",
+          "package_id": "bge_t6_core_bidirectional_self_attention_plain_encode_fp32_v1_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "T6:BGE-reranker-large:bidirectional_self_attention:plain",
+          "states_file_sha256": null,
+          "weights_file_sha256": null
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "e367cbd5390677c736f67c56280d5e5e2e4c57b5f2e1e9bcadcb9b742e0d2837",
+          "status": "PASS"
+        },
+        "package_id": "bge_t6_core_bidirectional_self_attention_plain_encode_fp32_v1_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": false
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": null,
+            "execution_rank": 23,
+            "model_layer_index": 23,
+            "module_path": "roberta.encoder.layer.23.attention.self",
+            "stack": null
+          },
+          "middle": {
+            "axis_geometry": null,
+            "execution_rank": 12,
+            "model_layer_index": 12,
+            "module_path": "roberta.encoder.layer.12.attention.self",
+            "stack": null
+          },
+          "shallow": {
+            "axis_geometry": null,
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "roberta.encoder.layer.0.attention.self",
+            "stack": null
+          }
+        },
+        "source_id": "T6:BGE-reranker-large:bidirectional_self_attention:plain"
+      },
+      {
+        "asset_package": "dinov2_v4_bidirectional_self_attention_plain_encode_fp32_v1_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "6e95de93f0b84775701f3ecabcfb0e957a8f99a9087bcaba8aaab4f446bfc452",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "bidirectional_self_attention",
+          "input_id": "plain_encode",
+          "manifest_sha256": "173ffa4318c97f69ee10b6057391fd113ed7dc131d89fc7286eb4e5fd3e077c8",
+          "package_id": "dinov2_v4_bidirectional_self_attention_plain_encode_fp32_v1_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "V4:DINOv2-Giant:bidirectional_self_attention:global",
+          "states_file_sha256": null,
+          "weights_file_sha256": null
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "aa424b298dccb14cc0c34c369c6cd8d055e18285e0722c08eece55ab64ceaf09",
+          "status": "PASS"
+        },
+        "package_id": "dinov2_v4_bidirectional_self_attention_plain_encode_fp32_v1_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": false
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": null,
+            "execution_rank": 39,
+            "model_layer_index": 39,
+            "module_path": "encoder.layer.39.attention.attention",
+            "stack": null
+          },
+          "middle": {
+            "axis_geometry": null,
+            "execution_rank": 20,
+            "model_layer_index": 20,
+            "module_path": "encoder.layer.20.attention.attention",
+            "stack": null
+          },
+          "shallow": {
+            "axis_geometry": null,
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "encoder.layer.0.attention.attention",
+            "stack": null
+          }
+        },
+        "source_id": "V4:DINOv2-Giant:bidirectional_self_attention:global"
+      }
+    ]
+  },
+  "formal_input_status": "MATERIALIZED",
+  "generator": "frozen_pairwise",
+  "case_id": "plain_encode",
+  "input_kind": "real_slice",
+  "level": "l2",
+  "operation": "bidirectional_self_attention",
+  "parameters": {
+    "operation": "bidirectional_self_attention"
+  },
+  "public_proxy_only": true,
+  "recipe": {
+    "compatibility_instance": {
+      "observation_index": 0,
+      "package_id": "dnabert_core_bidirectional_self_attention_plain_encode_layer6_fp32_v2",
+      "source_id": "B1:DNA_bert_3:bidirectional_self_attention:plain"
+    },
+    "expected_observation_indices": [
+      0,
+      1,
+      2
+    ],
+    "fixture_role": "materialized_observation_bundle_v3",
+    "manifest": "manifest.json",
+    "operation": "bidirectional_self_attention",
+    "public_proxy": {
+      "dtype": "float32",
+      "formal_scoring_allowed": false,
+      "generator": "frozen_pairwise",
+      "parameters": {
+        "batch_size": 1,
+        "head_dim": 16,
+        "heads": 4,
+        "hidden_size": 64,
+        "input_profile": "plain",
+        "operation": "bidirectional_self_attention",
+        "seq_len": 16
+      },
+      "purpose": "ABI-only debug input; never used for formal baseline or scoring"
+    },
+    "source_packages": [
+      {
+        "asset_package": "dnabert_core_bidirectional_self_attention_plain_encode_layer0_fp32_v2",
+        "eligible_layer_rank": 0,
+        "hook_boundary": "prepared per-head Q/K/V and broadcast additive padding bias at BertSelfAttention; output context immediately before the attention output projection",
+        "model_layer_index": 0,
+        "module_path": "bert.encoder.layer.0.attention.self",
+        "package_id": "dnabert_core_bidirectional_self_attention_plain_encode_layer0_fp32_v2",
+        "source_id": "B1:DNA_bert_3:bidirectional_self_attention:plain"
+      },
+      {
+        "asset_package": "dnabert_core_bidirectional_self_attention_plain_encode_layer6_fp32_v2",
+        "eligible_layer_rank": 6,
+        "hook_boundary": "prepared per-head Q/K/V and broadcast additive padding bias at BertSelfAttention; output context immediately before the attention output projection",
+        "model_layer_index": 6,
+        "module_path": "bert.encoder.layer.6.attention.self",
+        "package_id": "dnabert_core_bidirectional_self_attention_plain_encode_layer6_fp32_v2",
+        "source_id": "B1:DNA_bert_3:bidirectional_self_attention:plain"
+      },
+      {
+        "asset_package": "dnabert_core_bidirectional_self_attention_plain_encode_layer11_fp32_v2",
+        "eligible_layer_rank": 11,
+        "hook_boundary": "prepared per-head Q/K/V and broadcast additive padding bias at BertSelfAttention; output context immediately before the attention output projection",
+        "model_layer_index": 11,
+        "module_path": "bert.encoder.layer.11.attention.self",
+        "package_id": "dnabert_core_bidirectional_self_attention_plain_encode_layer11_fp32_v2",
+        "source_id": "B1:DNA_bert_3:bidirectional_self_attention:plain"
+      },
+      {
+        "asset_package": "exaone_path_bidirectional_core_layer0_fp32_v1",
+        "eligible_layer_rank": 0,
+        "hook_boundary": "prepared per-head Q/K/V from the fused biased QKV projection through global bidirectional scaled dot-product attention; output context immediately before the biased attention output projection",
+        "model_layer_index": 0,
+        "module_path": "model.model_first_stg.blocks[0].attn",
+        "package_id": "exaone_path_bidirectional_core_layer0_fp32_v1",
+        "source_id": "H1:EXAONE-Path-2.0:bidirectional_self_attention:fused_qkv"
+      },
+      {
+        "asset_package": "exaone_path_bidirectional_core_layer6_fp32_v1",
+        "eligible_layer_rank": 6,
+        "hook_boundary": "prepared per-head Q/K/V from the fused biased QKV projection through global bidirectional scaled dot-product attention; output context immediately before the biased attention output projection",
+        "model_layer_index": 6,
+        "module_path": "model.model_first_stg.blocks[6].attn",
+        "package_id": "exaone_path_bidirectional_core_layer6_fp32_v1",
+        "source_id": "H1:EXAONE-Path-2.0:bidirectional_self_attention:fused_qkv"
+      },
+      {
+        "asset_package": "exaone_path_bidirectional_core_layer11_fp32_v1",
+        "eligible_layer_rank": 11,
+        "hook_boundary": "prepared per-head Q/K/V from the fused biased QKV projection through global bidirectional scaled dot-product attention; output context immediately before the biased attention output projection",
+        "model_layer_index": 11,
+        "module_path": "model.model_first_stg.blocks[11].attn",
+        "package_id": "exaone_path_bidirectional_core_layer11_fp32_v1",
+        "source_id": "H1:EXAONE-Path-2.0:bidirectional_self_attention:fused_qkv"
+      },
+      {
+        "asset_package": "bge_t6_core_bidirectional_self_attention_plain_encode_layer0_fp32_v1",
+        "eligible_layer_rank": 0,
+        "hook_boundary": "prepared per-head Q/K/V and broadcast additive padding bias at XLMRobertaSelfAttention; output merged context immediately before attention.output.dense",
+        "model_layer_index": 0,
+        "module_path": "roberta.encoder.layer.0.attention.self",
+        "package_id": "bge_t6_core_bidirectional_self_attention_plain_encode_layer0_fp32_v1",
+        "source_id": "T6:BGE-reranker-large:bidirectional_self_attention:plain"
+      },
+      {
+        "asset_package": "bge_t6_core_bidirectional_self_attention_plain_encode_layer12_fp32_v1",
+        "eligible_layer_rank": 12,
+        "hook_boundary": "prepared per-head Q/K/V and broadcast additive padding bias at XLMRobertaSelfAttention; output merged context immediately before attention.output.dense",
+        "model_layer_index": 12,
+        "module_path": "roberta.encoder.layer.12.attention.self",
+        "package_id": "bge_t6_core_bidirectional_self_attention_plain_encode_layer12_fp32_v1",
+        "source_id": "T6:BGE-reranker-large:bidirectional_self_attention:plain"
+      },
+      {
+        "asset_package": "bge_t6_core_bidirectional_self_attention_plain_encode_layer23_fp32_v1",
+        "eligible_layer_rank": 23,
+        "hook_boundary": "prepared per-head Q/K/V and broadcast additive padding bias at XLMRobertaSelfAttention; output merged context immediately before attention.output.dense",
+        "model_layer_index": 23,
+        "module_path": "roberta.encoder.layer.23.attention.self",
+        "package_id": "bge_t6_core_bidirectional_self_attention_plain_encode_layer23_fp32_v1",
+        "source_id": "T6:BGE-reranker-large:bidirectional_self_attention:plain"
+      },
+      {
+        "asset_package": "dinov2_v4_bidirectional_self_attention_plain_encode_layer0_fp32_v1",
+        "eligible_layer_rank": 0,
+        "hook_boundary": "prepared per-head Q/K/V from the three biased projections through non-causal global attention; output is per-head context before head merge and output projection",
+        "model_layer_index": 0,
+        "module_path": "encoder.layer.0",
+        "package_id": "dinov2_v4_bidirectional_self_attention_plain_encode_layer0_fp32_v1",
+        "source_id": "V4:DINOv2-Giant:bidirectional_self_attention:global"
+      },
+      {
+        "asset_package": "dinov2_v4_bidirectional_self_attention_plain_encode_layer20_fp32_v1",
+        "eligible_layer_rank": 20,
+        "hook_boundary": "prepared per-head Q/K/V from the three biased projections through non-causal global attention; output is per-head context before head merge and output projection",
+        "model_layer_index": 20,
+        "module_path": "encoder.layer.20",
+        "package_id": "dinov2_v4_bidirectional_self_attention_plain_encode_layer20_fp32_v1",
+        "source_id": "V4:DINOv2-Giant:bidirectional_self_attention:global"
+      },
+      {
+        "asset_package": "dinov2_v4_bidirectional_self_attention_plain_encode_layer39_fp32_v1",
+        "eligible_layer_rank": 39,
+        "hook_boundary": "prepared per-head Q/K/V from the three biased projections through non-causal global attention; output is per-head context before head merge and output projection",
+        "model_layer_index": 39,
+        "module_path": "encoder.layer.39",
+        "package_id": "dinov2_v4_bidirectional_self_attention_plain_encode_layer39_fp32_v1",
+        "source_id": "V4:DINOv2-Giant:bidirectional_self_attention:global"
+      },
+      {
+        "asset_package": "prithvi_wxc_e1_bidirectional_self_attention_plain_encode_encoder_block0_fp32_v1",
+        "eligible_layer_rank": 0,
+        "hook_boundary": "prepared per-head Q/K/V and the same-forward additive attention bias from a Prithvi-WxC local/global transformer block; output is per-head attention context before head merge and the output projection",
+        "model_layer_index": 0,
+        "module_path": "model.encoder.lgl_block.transformers[0].attention",
+        "package_id": "prithvi_wxc_e1_bidirectional_self_attention_plain_encode_encoder_block0_fp32_v1",
+        "source_id": "E1:Prithvi-WxC:bidirectional_self_attention:plain_encode"
+      },
+      {
+        "asset_package": "prithvi_wxc_e1_bidirectional_self_attention_plain_encode_encoder_block12_fp32_v1",
+        "eligible_layer_rank": 6,
+        "hook_boundary": "prepared per-head Q/K/V and the same-forward additive attention bias from a Prithvi-WxC local/global transformer block; output is per-head attention context before head merge and the output projection",
+        "model_layer_index": 12,
+        "module_path": "model.encoder.lgl_block.transformers[12].attention",
+        "package_id": "prithvi_wxc_e1_bidirectional_self_attention_plain_encode_encoder_block12_fp32_v1",
+        "source_id": "E1:Prithvi-WxC:bidirectional_self_attention:plain_encode"
+      },
+      {
+        "asset_package": "prithvi_wxc_e1_bidirectional_self_attention_plain_encode_encoder_block24_fp32_v1",
+        "eligible_layer_rank": 12,
+        "hook_boundary": "prepared per-head Q/K/V and the same-forward additive attention bias from a Prithvi-WxC local/global transformer block; output is per-head attention context before head merge and the output projection",
+        "model_layer_index": 24,
+        "module_path": "model.encoder.lgl_block.transformers[24].attention",
+        "package_id": "prithvi_wxc_e1_bidirectional_self_attention_plain_encode_encoder_block24_fp32_v1",
+        "source_id": "E1:Prithvi-WxC:bidirectional_self_attention:plain_encode"
+      },
+      {
+        "asset_package": "prithvi_wxc_e1_bidirectional_self_attention_plain_encode_decoder_block0_fp32_v1",
+        "eligible_layer_rank": 0,
+        "hook_boundary": "prepared per-head Q/K/V and the same-forward additive attention bias from a Prithvi-WxC local/global transformer block; output is per-head attention context before head merge and the output projection",
+        "model_layer_index": 0,
+        "module_path": "model.decoder.lgl_block.transformers[0].attention",
+        "package_id": "prithvi_wxc_e1_bidirectional_self_attention_plain_encode_decoder_block0_fp32_v1",
+        "source_id": "E1:Prithvi-WxC:bidirectional_self_attention:plain_encode"
+      },
+      {
+        "asset_package": "prithvi_wxc_e1_bidirectional_self_attention_plain_encode_decoder_block2_fp32_v1",
+        "eligible_layer_rank": 1,
+        "hook_boundary": "prepared per-head Q/K/V and the same-forward additive attention bias from a Prithvi-WxC local/global transformer block; output is per-head attention context before head merge and the output projection",
+        "model_layer_index": 2,
+        "module_path": "model.decoder.lgl_block.transformers[2].attention",
+        "package_id": "prithvi_wxc_e1_bidirectional_self_attention_plain_encode_decoder_block2_fp32_v1",
+        "source_id": "E1:Prithvi-WxC:bidirectional_self_attention:plain_encode"
+      },
+      {
+        "asset_package": "prithvi_wxc_e1_bidirectional_self_attention_plain_encode_decoder_block4_fp32_v1",
+        "eligible_layer_rank": 2,
+        "hook_boundary": "prepared per-head Q/K/V and the same-forward additive attention bias from a Prithvi-WxC local/global transformer block; output is per-head attention context before head merge and the output projection",
+        "model_layer_index": 4,
+        "module_path": "model.decoder.lgl_block.transformers[4].attention",
+        "package_id": "prithvi_wxc_e1_bidirectional_self_attention_plain_encode_decoder_block4_fp32_v1",
+        "source_id": "E1:Prithvi-WxC:bidirectional_self_attention:plain_encode"
+      },
+      {
+        "asset_package": "prithvi_wxc_e1_bidirectional_self_attention_plain_encode_encoder_block1_fp32_v1",
+        "eligible_layer_rank": 0,
+        "hook_boundary": "prepared per-head Q/K/V and the same-forward additive attention bias from a Prithvi-WxC local/global transformer block; output is per-head attention context before head merge and the output projection",
+        "model_layer_index": 1,
+        "module_path": "model.encoder.lgl_block.transformers[1].attention",
+        "package_id": "prithvi_wxc_e1_bidirectional_self_attention_plain_encode_encoder_block1_fp32_v1",
+        "source_id": "E1:Prithvi-WxC:bidirectional_self_attention:plain_encode"
+      },
+      {
+        "asset_package": "prithvi_wxc_e1_bidirectional_self_attention_plain_encode_encoder_block13_fp32_v1",
+        "eligible_layer_rank": 6,
+        "hook_boundary": "prepared per-head Q/K/V and the same-forward additive attention bias from a Prithvi-WxC local/global transformer block; output is per-head attention context before head merge and the output projection",
+        "model_layer_index": 13,
+        "module_path": "model.encoder.lgl_block.transformers[13].attention",
+        "package_id": "prithvi_wxc_e1_bidirectional_self_attention_plain_encode_encoder_block13_fp32_v1",
+        "source_id": "E1:Prithvi-WxC:bidirectional_self_attention:plain_encode"
+      },
+      {
+        "asset_package": "prithvi_wxc_e1_bidirectional_self_attention_plain_encode_encoder_block23_fp32_v1",
+        "eligible_layer_rank": 11,
+        "hook_boundary": "prepared per-head Q/K/V and the same-forward additive attention bias from a Prithvi-WxC local/global transformer block; output is per-head attention context before head merge and the output projection",
+        "model_layer_index": 23,
+        "module_path": "model.encoder.lgl_block.transformers[23].attention",
+        "package_id": "prithvi_wxc_e1_bidirectional_self_attention_plain_encode_encoder_block23_fp32_v1",
+        "source_id": "E1:Prithvi-WxC:bidirectional_self_attention:plain_encode"
+      },
+      {
+        "asset_package": "prithvi_wxc_e1_bidirectional_self_attention_plain_encode_decoder_block1_fp32_v1",
+        "eligible_layer_rank": 0,
+        "hook_boundary": "prepared per-head Q/K/V and the same-forward additive attention bias from a Prithvi-WxC local/global transformer block; output is per-head attention context before head merge and the output projection",
+        "model_layer_index": 1,
+        "module_path": "model.decoder.lgl_block.transformers[1].attention",
+        "package_id": "prithvi_wxc_e1_bidirectional_self_attention_plain_encode_decoder_block1_fp32_v1",
+        "source_id": "E1:Prithvi-WxC:bidirectional_self_attention:plain_encode"
+      },
+      {
+        "asset_package": "prithvi_wxc_e1_bidirectional_self_attention_plain_encode_decoder_block3_fp32_v1",
+        "eligible_layer_rank": 1,
+        "hook_boundary": "prepared per-head Q/K/V and the same-forward additive attention bias from a Prithvi-WxC local/global transformer block; output is per-head attention context before head merge and the output projection",
+        "model_layer_index": 3,
+        "module_path": "model.decoder.lgl_block.transformers[3].attention",
+        "package_id": "prithvi_wxc_e1_bidirectional_self_attention_plain_encode_decoder_block3_fp32_v1",
+        "source_id": "E1:Prithvi-WxC:bidirectional_self_attention:plain_encode"
+      }
+    ]
+  },
+  "reference_dtype": "fp32",
+  "runner": "frozen_pairwise_reference",
+  "score_weight": 1.0,
+  "source": "declared formal source packages use frozen L3 phase precision and real forward observations; the public proxy is ABI-only",
+  "track": ""
+}

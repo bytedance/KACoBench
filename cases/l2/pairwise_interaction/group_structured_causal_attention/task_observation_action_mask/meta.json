@@ -1,0 +1,110 @@
+{
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "problem_id": "group_structured_causal_attention",
+  "failure_score": 0.0,
+  "family": "pairwise_interaction",
+  "formal_input_panel": {
+    "aggregation_policy": "EQUAL_WEIGHT_DEPTH_THEN_EQUAL_WEIGHT_SOURCE",
+    "depth_selection_policy": "EXPLICIT_SHALLOW_MIDDLE_DEEP_FIRST_MIDDLE_LAST_NO_DUPLICATION",
+    "internal_depth_scoring_input_count": 3,
+    "materialized_source_slots": [
+      "R1"
+    ],
+    "panel_schema": "kaco_l2_formal_input_panel_v1",
+    "payload_contract": {
+      "activations.pt": "REQUIRED",
+      "states.pt": "REQUIRED_IFF_BOUNDARY_HAS_STATE",
+      "weights.pt": "REQUIRED_IFF_BOUNDARY_HAS_CHECKPOINT_PARAMETERS"
+    },
+    "schema": "kaco_l2_formal_input_panel_case_declaration_v1",
+    "selected_source_slots": [
+      "R1"
+    ],
+    "source_coverage_status": "MATERIALIZED",
+    "source_package_count": 1,
+    "source_packages": [
+      {
+        "asset_package": "octo_r1_group_structured_causal_attention_task_observation_action_mask_fp32_v1_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "2bb962ffa82f928f718511490d3b4185ed5b0c9468df4f77db2859e52d80819d",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "group_structured_causal_attention",
+          "input_id": "task_observation_action_mask",
+          "manifest_sha256": "d9b88601ebc8163b1b21750579555d5c42b49cd6e240b3ac8dcaff21c53fb31a",
+          "package_id": "octo_r1_group_structured_causal_attention_task_observation_action_mask_fp32_v1_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "R1:Octo-Base:group_structured_causal_attention:legacy_left",
+          "states_file_sha256": null,
+          "weights_file_sha256": null
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "d16fe2e04093ef6fd48479a8943505b678357a9804a74a9b4a0f590e1d99751f",
+          "status": "PASS"
+        },
+        "package_id": "octo_r1_group_structured_causal_attention_task_observation_action_mask_fp32_v1_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": false
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": "sequence_length=658,heads=12,head_dim=64",
+            "execution_rank": 11,
+            "model_layer_index": 11,
+            "module_path": "/octo_transformer/BlockTransformer_0/Transformer_0/encoderblock_11/MultiHeadDotProductAttention_0",
+            "stack": "encoder"
+          },
+          "middle": {
+            "axis_geometry": "sequence_length=658,heads=12,head_dim=64",
+            "execution_rank": 6,
+            "model_layer_index": 6,
+            "module_path": "/octo_transformer/BlockTransformer_0/Transformer_0/encoderblock_6/MultiHeadDotProductAttention_0",
+            "stack": "encoder"
+          },
+          "shallow": {
+            "axis_geometry": "sequence_length=658,heads=12,head_dim=64",
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "/octo_transformer/BlockTransformer_0/Transformer_0/encoderblock_0/MultiHeadDotProductAttention_0",
+            "stack": "encoder"
+          }
+        },
+        "source_id": "R1:Octo-Base:group_structured_causal_attention:legacy_left"
+      }
+    ]
+  },
+  "formal_input_status": "MATERIALIZED",
+  "generator": "frozen_pairwise",
+  "case_id": "task_observation_action_mask",
+  "input_kind": "random",
+  "level": "l2",
+  "operation": "group_structured_causal_attention",
+  "parameters": {
+    "attention_mask_version": "legacy_left_boundary",
+    "batch_size": 2,
+    "chunk_size": 4,
+    "head_dim": 16,
+    "heads": 4,
+    "hidden_size": 64,
+    "input_profile": "task_observation_action_mask",
+    "operation": "group_structured_causal_attention",
+    "seq_len": 32
+  },
+  "reference_dtype": "fp32",
+  "runner": "frozen_pairwise_reference",
+  "score_weight": 1.0,
+  "seed": 2607,
+  "source": "generated_tensor",
+  "track": ""
+}

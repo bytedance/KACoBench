@@ -1,0 +1,276 @@
+{
+  "schema_version": 3,
+  "artifact_kind": "kaco_l1_case",
+  "level": "l1",
+  "family": "Convolution",
+  "problem_id": "depthwise_convolution",
+  "case_id": "visual_depthwise_preprocessor__internimage_stage2_portrait_704x512",
+  "semantic_role": "visual_depthwise_preprocessor",
+  "title": "InternImage DCNv3 ordinary visual depthwise preprocessor — internimage_stage2_portrait_704x512",
+  "public_operation": "Y[c] = sum_j W[c,0,j] * Xpad[c, ...+j]  (one independent kernel per channel; groups == channels)",
+  "tensor_boundary": "normalized correlated visual feature x[B,C,H,W] into the ordinary depthwise 3x3 spatial conv of the DCNv3 preprocessor; conv weight W[C,1,3,3] with same padding 1 and bias; dynamic deformable sampling that consumes the preprocessor output is excluded (NO_L1)",
+  "dtype": "float32",
+  "shape": {
+    "shape_id": "internimage_stage2_portrait_704x512",
+    "batch": 1,
+    "channels": 256,
+    "height": 44,
+    "width": 32,
+    "aligned_input": [
+      704,
+      512
+    ],
+    "workload_rows": 144
+  },
+  "numerical_and_structural_contract": {
+    "input": {
+      "generator": {
+        "kind": "normalized_correlated_visual_2d",
+        "spatial_correlation": 1.5,
+        "layernorm_eps": 1e-06,
+        "parameter_provenance": "benchmark_materialization_choice",
+        "evidence": [
+          {
+            "paper": "InternImage / DCNv3 (Wang et al. 2022)",
+            "url": "https://arxiv.org/abs/2211.05778",
+            "claim": "the DCNv3 operator applies an ordinary depthwise 3x3 convolution to a LayerNorm-normalized visual feature to produce the offset/mask heads before dynamic sampling",
+            "qualification": "exact operator topology only; this paper is not used as evidence for activation spikes or channel-scale statistics"
+          },
+          {
+            "paper": "Spatial Correlation and Value Prediction in Convolutional Neural Networks",
+            "url": "https://arxiv.org/abs/1807.10598",
+            "claim": "CNN output feature maps exhibit exploitable local spatial correlation",
+            "qualification": "architecture-class support for local spatial correlation; not an InternImage-T checkpoint measurement"
+          }
+        ]
+      },
+      "weight": {
+        "kind": "iid_uniform_depthwise",
+        "half_range": "sqrt(1/(Kh*Kw))",
+        "fixed_for_operator": true,
+        "properties": [
+          "one_independent_kernel_per_channel",
+          "zero_centered",
+          "symmetric",
+          "fully_dense",
+          "small_spatial_support"
+        ],
+        "parameter_provenance": "benchmark_materialization_choice",
+        "evidence": [
+          {
+            "paper": "Kaiming He et al., Delving Deep into Rectifiers",
+            "url": "https://arxiv.org/abs/1502.01852",
+            "claim": "fan-in scaled uniform initialization is the standard ordinary-weight law for convolution kernels",
+            "qualification": "benchmark selects a standard dense conv-weight law; no source establishes a checkpoint kernel histogram"
+          }
+        ]
+      },
+      "convolution": {
+        "kind": "depthwise_2d",
+        "kernel_size": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "padding_mode": "same_zeros",
+        "padding": [
+          1,
+          1
+        ],
+        "bias": true,
+        "groups_rule": "equals_channels",
+        "channels_per_group": 1,
+        "structure_provenance": "exact_source_operator",
+        "source_operator": "OpenGVLab InternImage DCNv3 dw_conv: an ordinary depthwise Conv2d(channels, channels, kernel_size=3, stride=1, padding=1, groups=channels, bias=True) that produces the input to the offset/mask linear heads; verified from upernet_internimage_t_512_160k_ade20k.pth as backbone.levels.{i}.blocks.{j}.dcn.dw_conv.0.weight of shape (Ci,1,3,3) with bias (Ci,). The deformable sampling itself is excluded (NO_L1)."
+      }
+    },
+    "case": {}
+  },
+  "operand_visibility": {
+    "fixed_build_time": [
+      "weight",
+      "bias",
+      "spatial_rank",
+      "conv_spec"
+    ],
+    "runtime": [
+      "x"
+    ]
+  },
+  "evidence": {
+    "shape": {
+      "l3_case": "cases/l3/vision/internimage_t_ade20k/full/meta.json",
+      "checkpoint": "OpenGVLab/InternImage:upernet_internimage_t_512_160k_ade20k.pth",
+      "revision": "code=31c962dc6c1ceb23e580772f7daaa6944694fbe6;weights=e605869a3b119d8a815830455c47b16f64387cd3",
+      "dataset_input_sha256": "8b0e21421f3b1acc094c20bb76ff31b66b6cf16436e66b6b1f4df570f45a02ad",
+      "dataset_rows": 2000,
+      "config_rule": "InternImage-T stage channels [64,128,256,512] with DCNv3 dw_conv 3x3 stride 1 pad 1 groups=channels; formal test preprocessing uses keep-ratio resize to (2048,512) then ceil-to-multiple-of-32 alignment; stage1/stage2 use strides 8/16",
+      "workload_statistic": "complete 2000-row frozen ADE20K validation panel: aligned 512x704 occurs 851 times and aligned 704x512 occurs 144 times; both orientations of the 995-row modal-area pair are retained at stages 1 and 2",
+      "channels_provenance": "stage channels [64,128,256,512] verified from the checkpoint dw_conv weights (backbone.levels.{i}.blocks.{j}.dcn.dw_conv.0.weight shapes (64,1,3,3),(128,1,3,3),(256,1,3,3),(512,1,3,3)); the two materialized stages use the two mid stages C128 and C256"
+    },
+    "numerical_and_structural": [
+      {
+        "paper": "InternImage / DCNv3 (Wang et al. 2022)",
+        "url": "https://arxiv.org/abs/2211.05778",
+        "claim": "the DCNv3 operator applies an ordinary depthwise 3x3 convolution to a LayerNorm-normalized visual feature to produce the offset/mask heads before dynamic sampling",
+        "qualification": "exact operator topology only; this paper is not used as evidence for activation spikes or channel-scale statistics"
+      },
+      {
+        "paper": "Spatial Correlation and Value Prediction in Convolutional Neural Networks",
+        "url": "https://arxiv.org/abs/1807.10598",
+        "claim": "CNN output feature maps exhibit exploitable local spatial correlation",
+        "qualification": "architecture-class support for local spatial correlation; not an InternImage-T checkpoint measurement"
+      },
+      {
+        "paper": "Kaiming He et al., Delving Deep into Rectifiers",
+        "url": "https://arxiv.org/abs/1502.01852",
+        "claim": "fan-in scaled uniform initialization is the standard ordinary-weight law for convolution kernels",
+        "qualification": "benchmark selects a standard dense conv-weight law; no source establishes a checkpoint kernel histogram"
+      }
+    ]
+  },
+  "generator_binding": {
+    "module": "kacobench.inputs.l1.case_generator",
+    "callable": "materialize_case_input",
+    "implementation_module": "kacobench.inputs.l1.depthwise_convolution",
+    "contract": "one caller-supplied seed deterministically generates one complete public payload"
+  },
+  "resolved_materialization": {
+    "manifest_header": {
+      "materialization_note": "Case-authoring input materialization only. This artifact defines the public operands (fixed per-channel kernel W and runtime feature X), their shapes, dtypes, distribution provenance, and per-channel joint structure. Evaluation and scoring policy are intentionally absent. Every input is either READY (materializable, carries shapes) or BLOCKED (non-executable, carries a blocker and no shapes)."
+    },
+    "profile": {
+      "input_id": "CV-D03",
+      "label": "InternImage DCNv3 ordinary visual depthwise preprocessor",
+      "materialization_status": "READY",
+      "spatial_rank": 2,
+      "tensor_boundary": "normalized correlated visual feature x[B,C,H,W] into the ordinary depthwise 3x3 spatial conv of the DCNv3 preprocessor; conv weight W[C,1,3,3] with same padding 1 and bias; dynamic deformable sampling that consumes the preprocessor output is excluded (NO_L1)",
+      "dtype": "float32",
+      "convolution": {
+        "kind": "depthwise_2d",
+        "kernel_size": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "padding_mode": "same_zeros",
+        "padding": [
+          1,
+          1
+        ],
+        "bias": true,
+        "groups_rule": "equals_channels",
+        "channels_per_group": 1,
+        "structure_provenance": "exact_source_operator",
+        "source_operator": "OpenGVLab InternImage DCNv3 dw_conv: an ordinary depthwise Conv2d(channels, channels, kernel_size=3, stride=1, padding=1, groups=channels, bias=True) that produces the input to the offset/mask linear heads; verified from upernet_internimage_t_512_160k_ade20k.pth as backbone.levels.{i}.blocks.{j}.dcn.dw_conv.0.weight of shape (Ci,1,3,3) with bias (Ci,). The deformable sampling itself is excluded (NO_L1)."
+      },
+      "generator": {
+        "kind": "normalized_correlated_visual_2d",
+        "spatial_correlation": 1.5,
+        "layernorm_eps": 1e-06,
+        "parameter_provenance": "benchmark_materialization_choice",
+        "evidence": [
+          {
+            "paper": "InternImage / DCNv3 (Wang et al. 2022)",
+            "url": "https://arxiv.org/abs/2211.05778",
+            "claim": "the DCNv3 operator applies an ordinary depthwise 3x3 convolution to a LayerNorm-normalized visual feature to produce the offset/mask heads before dynamic sampling",
+            "qualification": "exact operator topology only; this paper is not used as evidence for activation spikes or channel-scale statistics"
+          },
+          {
+            "paper": "Spatial Correlation and Value Prediction in Convolutional Neural Networks",
+            "url": "https://arxiv.org/abs/1807.10598",
+            "claim": "CNN output feature maps exhibit exploitable local spatial correlation",
+            "qualification": "architecture-class support for local spatial correlation; not an InternImage-T checkpoint measurement"
+          }
+        ]
+      },
+      "weight": {
+        "kind": "iid_uniform_depthwise",
+        "half_range": "sqrt(1/(Kh*Kw))",
+        "fixed_for_operator": true,
+        "properties": [
+          "one_independent_kernel_per_channel",
+          "zero_centered",
+          "symmetric",
+          "fully_dense",
+          "small_spatial_support"
+        ],
+        "parameter_provenance": "benchmark_materialization_choice",
+        "evidence": [
+          {
+            "paper": "Kaiming He et al., Delving Deep into Rectifiers",
+            "url": "https://arxiv.org/abs/1502.01852",
+            "claim": "fan-in scaled uniform initialization is the standard ordinary-weight law for convolution kernels",
+            "qualification": "benchmark selects a standard dense conv-weight law; no source establishes a checkpoint kernel histogram"
+          }
+        ]
+      },
+      "shape_source": {
+        "l3_case": "cases/l3/vision/internimage_t_ade20k/full/meta.json",
+        "checkpoint": "OpenGVLab/InternImage:upernet_internimage_t_512_160k_ade20k.pth",
+        "revision": "code=31c962dc6c1ceb23e580772f7daaa6944694fbe6;weights=e605869a3b119d8a815830455c47b16f64387cd3",
+        "dataset_input_sha256": "8b0e21421f3b1acc094c20bb76ff31b66b6cf16436e66b6b1f4df570f45a02ad",
+        "dataset_rows": 2000,
+        "config_rule": "InternImage-T stage channels [64,128,256,512] with DCNv3 dw_conv 3x3 stride 1 pad 1 groups=channels; formal test preprocessing uses keep-ratio resize to (2048,512) then ceil-to-multiple-of-32 alignment; stage1/stage2 use strides 8/16",
+        "workload_statistic": "complete 2000-row frozen ADE20K validation panel: aligned 512x704 occurs 851 times and aligned 704x512 occurs 144 times; both orientations of the 995-row modal-area pair are retained at stages 1 and 2",
+        "channels_provenance": "stage channels [64,128,256,512] verified from the checkpoint dw_conv weights (backbone.levels.{i}.blocks.{j}.dcn.dw_conv.0.weight shapes (64,1,3,3),(128,1,3,3),(256,1,3,3),(512,1,3,3)); the two materialized stages use the two mid stages C128 and C256"
+      },
+      "grid_provenance": {
+        "dataset_input_sha256": "8b0e21421f3b1acc094c20bb76ff31b66b6cf16436e66b6b1f4df570f45a02ad",
+        "field": "scoring complete 2000-row validation panel processed by the formal keep-ratio/align-to-32 rule",
+        "modal_orientations": [
+          {
+            "aligned_input": [
+              512,
+              704
+            ],
+            "rows": 851
+          },
+          {
+            "aligned_input": [
+              704,
+              512
+            ],
+            "rows": 144
+          }
+        ],
+        "derivation": "stage-i output stride = 4*2^i. At stage1/stride8 the grids are 64x88 and 88x64 at C128; at stage2/stride16 they are 32x44 and 44x32 at C256. The orientations remain separate because convolution consumes both spatial axes.",
+        "numeric_reroll_policy": "within each stage, both retained orientations receive three evaluator-private numerical rerolls. Shape membership covers geometry, while rerolls measure numerical-generator stability; reroll counts do not encode workload frequency. workload_rows is provenance only. Any future workload-frequency weighting must be expressed as an explicit aggregation weight outside this write-time materialization contract."
+      },
+      "shapes": [
+        {
+          "shape_id": "internimage_stage2_portrait_704x512",
+          "batch": 1,
+          "channels": 256,
+          "height": 44,
+          "width": 32,
+          "aligned_input": [
+            704,
+            512
+          ],
+          "workload_rows": 144
+        }
+      ]
+    },
+    "dependencies": []
+  },
+  "provenance": {
+    "source_profile_id": "CV-D03",
+    "source_shape_id": "internimage_stage2_portrait_704x512",
+    "source_profile_label": "InternImage DCNv3 ordinary visual depthwise preprocessor"
+  }
+}

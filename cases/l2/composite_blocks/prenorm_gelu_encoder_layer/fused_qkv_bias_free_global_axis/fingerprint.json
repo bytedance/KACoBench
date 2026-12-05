@@ -1,0 +1,26 @@
+{
+  "case_id": "prenorm_gelu_encoder_layer",
+  "family": "composite_blocks",
+  "input_id": "fused_qkv_bias_free_global_axis",
+  "internal_depth_scoring_input_count": 3,
+  "packages": [
+    {
+      "activations_file_sha256": "3ada8cde56488c5cf3d34952e124a8525cf4d0443dac5cff35f54f57c21c8f3e",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "prenorm_gelu_encoder_layer",
+      "input_id": "fused_qkv_bias_free_global_axis",
+      "manifest_sha256": "f6a204a3d549c6aa723afc642c887c2c189fb787ebb8f3f45e3da7d8766d71f2",
+      "package_id": "prithvi_wxc_e1_prenorm_gelu_encoder_layer_fused_qkv_bias_free_global_axis_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "E1:Prithvi-WxC:prenorm_gelu_encoder_layer:fused_qkv_bias_free_global_axis",
+      "states_file_sha256": null,
+      "weights_file_sha256": "410c717240306c4869476d11796a2353d73beb44d6976fcd21fa1f0d409fa6b6"
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 1
+}

@@ -1,0 +1,78 @@
+{
+  "problem_id": "kosmos2_coco_captioning",
+  "case_id": "panel_1000",
+  "slot": "M1-2",
+  "level": "l3",
+  "family": "multimodal",
+  "input_kind": "real_checkpoint",
+  "quality_mode": "task_accuracy",
+  "metric_direction": "higher_is_better",
+  "runner": "frozen_multimodal_caption_reference",
+  "generator": null,
+  "seed": 20260820,
+  "reference_dtype": "fp32",
+  "parameters": {
+    "phase": "multimodal_generate",
+    "batch_size": 1,
+    "model_config": {
+      "task": "frozen_multimodal_caption"
+    }
+  },
+  "model_recipe": {
+    "model": "microsoft/kosmos-2-patch14-224",
+    "revision": "e91cfbcb4ce051b6a55bfb5f96165a3bbf5eb82c",
+    "dtype": "fp32",
+    "trust_remote_code": false
+  },
+  "eval": {
+    "self_check_fixture": {
+      "kind": "kosmos2",
+      "source": "first 32 COCO train2017 caption proxy images, all reference captions",
+      "dataset_key": "coco_caption_panels",
+      "image_root": "coco_train2017_proxy/images",
+      "max_examples": 32,
+      "files": {
+        "inputs": "caption_proxy_inputs.jsonl",
+        "references": "caption_proxy_references.jsonl"
+      }
+    },
+    "tasks": [
+      "coco_captioning"
+    ],
+    "protocol": {
+      "prompt": "<grounding>An image of",
+      "processor": "exact Kosmos2Processor",
+      "generation": {
+        "do_sample": false,
+        "num_beams": 1,
+        "max_new_tokens": 64
+      },
+      "carrier": "strict_json_sample_id_and_caption",
+      "metric": "CIDEr",
+      "scorer": "pycocoevalcap==1.2"
+    },
+    "dataset_asset": {
+      "dataset_key": "coco_caption_panels",
+      "input": {
+        "path": "caption_inputs.jsonl",
+        "rows": 1000
+      },
+      "reference": {
+        "path": "caption_references.jsonl",
+        "rows": 1000,
+        "evaluator_only": true
+      },
+      "image_root": "coco_val2017_instances/images"
+    },
+    "final_panel": {
+      "initial_panel_size": 1000,
+      "final_panel_size": 800,
+      "panel_selection_rule": "first 800 rows in the already frozen seeded COCO caption hash-panel order",
+      "final_execution_dtype": "fp32",
+      "loader_max_examples": 800
+    }
+  },
+  "failure_score": 0.0,
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "score_weight": 1.0
+}

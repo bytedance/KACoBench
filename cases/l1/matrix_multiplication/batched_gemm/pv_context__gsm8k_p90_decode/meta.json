@@ -1,0 +1,229 @@
+{
+  "schema_version": 3,
+  "artifact_kind": "kaco_l1_case",
+  "level": "l1",
+  "family": "Matrix Multiplication",
+  "problem_id": "batched_gemm",
+  "case_id": "pv_context__gsm8k_p90_decode",
+  "semantic_role": "pv_context",
+  "title": "Mistral GQA PV context decode — gsm8k_p90_decode",
+  "public_operation": "O = P @ V",
+  "tensor_boundary": "current attention probability row x per-head value rows after appending the current value; the score/mask/softmax path that produces P is upstream of this public product",
+  "dtype": "bfloat16",
+  "shape": {
+    "shape_id": "gsm8k_p90_decode",
+    "hq": 32,
+    "hkv": 8,
+    "m": 1,
+    "l": 1069,
+    "d": 128
+  },
+  "numerical_and_structural_contract": {
+    "input": {
+      "operand_left": {
+        "role": "P",
+        "kind": "attention_causal_softmax_probabilities",
+        "score_generator": {
+          "query_tail_probability": 0.02,
+          "query_tail_scale": 6.0,
+          "key_outlier_channels": 8,
+          "key_outlier_gain_min": 4.0,
+          "key_outlier_gain_max": 8.0,
+          "scale": "1/sqrt(d)"
+        },
+        "causal": true,
+        "softmax_invariant": "nonnegative_row_stochastic",
+        "parameter_provenance": "benchmark_materialization_choice",
+        "properties": [
+          "nonnegative",
+          "row_sum_one",
+          "causal_masked",
+          "derived_from_shared_k_qk_scores"
+        ],
+        "evidence": [
+          {
+            "paper": "SparQ Attention",
+            "url": "https://arxiv.org/abs/2312.04985",
+            "claim": "attention score distributions are concentrated, so the softmax output is sparse/peaked rather than uniform"
+          }
+        ]
+      },
+      "operand_right": {
+        "role": "V",
+        "kind": "attention_value_signed_dense",
+        "std": 1.0,
+        "parameter_provenance": "benchmark_materialization_choice",
+        "properties": [
+          "signed",
+          "zero_centered",
+          "no_persistent_channel_outlier"
+        ],
+        "evidence": [
+          {
+            "paper": "KIVI",
+            "url": "https://arxiv.org/abs/2402.02750",
+            "claim": "value cache lacks the per-channel outlier structure of the key cache, motivating per-token value quantization"
+          }
+        ]
+      },
+      "head_sharing": {
+        "hq": 32,
+        "hkv": 8,
+        "group_size": 4,
+        "physical_operand": "right",
+        "shared_operand": "V",
+        "mechanism": "compact_hkv_with_query_to_kv_map"
+      }
+    },
+    "case": {
+      "head_sharing_contract": {
+        "mechanism": "grouped_query_attention",
+        "physical_kv_operand": "right",
+        "mapping": "query_head_to_kv_head[h] = floor(h / (Hq/Hkv))",
+        "storage": "compact_hkv_no_physical_replication",
+        "note": "The right operand (K for QK, V for PV) is physically materialized with only Hkv heads; each group of Hq/Hkv query heads addresses one shared physical K/V head through the explicit mapping. Multi-head attention is the degenerate case Hq == Hkv (group size 1)."
+      }
+    }
+  },
+  "operand_visibility": {
+    "fixed_build_time": [
+      "product",
+      "hq",
+      "hkv"
+    ],
+    "runtime": [
+      "left",
+      "right_physical"
+    ]
+  },
+  "evidence": {
+    "shape": {
+      "l3_case": "cases/l3/text/mistral_gsm8k_decode/gsm8k_test_full_1319/meta.json",
+      "checkpoint": "mistralai/Mistral-7B-v0.1",
+      "revision": "27d67f1b5f57dc0953326b2601d68371d40ea8da",
+      "dataset_input_sha256": "5660eb95590a83e6d6a9ba6956102cccb228635db5bc1504a08815be3672ed25",
+      "dataset_rows": 1319,
+      "prompt_id": "gsm8k_kaco_8shot_v1",
+      "config_rule": "hidden 4096; 32 query heads; 8 KV heads; head_dim 128; GQA group size 4",
+      "workload_statistic": "complete 1319-row frozen GSM8K 8-shot prompt token-count nearest-rank p10/p90 = 1010/1068; the first incremental call consumes one current token and appends its K/V before QK/PV, so the public right-operand length is prompt_length + 1 = 1011/1069"
+    },
+    "numerical_and_structural": [
+      {
+        "paper": "SparQ Attention",
+        "url": "https://arxiv.org/abs/2312.04985",
+        "claim": "attention score distributions are concentrated, so the softmax output is sparse/peaked rather than uniform"
+      },
+      {
+        "paper": "KIVI",
+        "url": "https://arxiv.org/abs/2402.02750",
+        "claim": "value cache lacks the per-channel outlier structure of the key cache, motivating per-token value quantization"
+      }
+    ]
+  },
+  "generator_binding": {
+    "module": "kacobench.inputs.l1.case_generator",
+    "callable": "materialize_case_input",
+    "implementation_module": "kacobench.inputs.l1.batched_gemm",
+    "contract": "one caller-supplied seed deterministically generates one complete public payload"
+  },
+  "resolved_materialization": {
+    "manifest_header": {
+      "head_sharing_contract": {
+        "mechanism": "grouped_query_attention",
+        "physical_kv_operand": "right",
+        "mapping": "query_head_to_kv_head[h] = floor(h / (Hq/Hkv))",
+        "storage": "compact_hkv_no_physical_replication",
+        "note": "The right operand (K for QK, V for PV) is physically materialized with only Hkv heads; each group of Hq/Hkv query heads addresses one shared physical K/V head through the explicit mapping. Multi-head attention is the degenerate case Hq == Hkv (group size 1)."
+      }
+    },
+    "profile": {
+      "input_id": "MM-B10",
+      "label": "Mistral GQA PV context decode",
+      "product": "pv_context",
+      "public_operation": "O = P @ V",
+      "tensor_boundary": "current attention probability row x per-head value rows after appending the current value; the score/mask/softmax path that produces P is upstream of this public product",
+      "dtype": "bfloat16",
+      "materialization_status": "READY",
+      "head_sharing": {
+        "hq": 32,
+        "hkv": 8,
+        "group_size": 4,
+        "physical_operand": "right",
+        "shared_operand": "V",
+        "mechanism": "compact_hkv_with_query_to_kv_map"
+      },
+      "operand_left": {
+        "role": "P",
+        "kind": "attention_causal_softmax_probabilities",
+        "score_generator": {
+          "query_tail_probability": 0.02,
+          "query_tail_scale": 6.0,
+          "key_outlier_channels": 8,
+          "key_outlier_gain_min": 4.0,
+          "key_outlier_gain_max": 8.0,
+          "scale": "1/sqrt(d)"
+        },
+        "causal": true,
+        "softmax_invariant": "nonnegative_row_stochastic",
+        "parameter_provenance": "benchmark_materialization_choice",
+        "properties": [
+          "nonnegative",
+          "row_sum_one",
+          "causal_masked",
+          "derived_from_shared_k_qk_scores"
+        ],
+        "evidence": [
+          {
+            "paper": "SparQ Attention",
+            "url": "https://arxiv.org/abs/2312.04985",
+            "claim": "attention score distributions are concentrated, so the softmax output is sparse/peaked rather than uniform"
+          }
+        ]
+      },
+      "operand_right": {
+        "role": "V",
+        "kind": "attention_value_signed_dense",
+        "std": 1.0,
+        "parameter_provenance": "benchmark_materialization_choice",
+        "properties": [
+          "signed",
+          "zero_centered",
+          "no_persistent_channel_outlier"
+        ],
+        "evidence": [
+          {
+            "paper": "KIVI",
+            "url": "https://arxiv.org/abs/2402.02750",
+            "claim": "value cache lacks the per-channel outlier structure of the key cache, motivating per-token value quantization"
+          }
+        ]
+      },
+      "shape_source": {
+        "l3_case": "cases/l3/text/mistral_gsm8k_decode/gsm8k_test_full_1319/meta.json",
+        "checkpoint": "mistralai/Mistral-7B-v0.1",
+        "revision": "27d67f1b5f57dc0953326b2601d68371d40ea8da",
+        "dataset_input_sha256": "5660eb95590a83e6d6a9ba6956102cccb228635db5bc1504a08815be3672ed25",
+        "dataset_rows": 1319,
+        "prompt_id": "gsm8k_kaco_8shot_v1",
+        "config_rule": "hidden 4096; 32 query heads; 8 KV heads; head_dim 128; GQA group size 4",
+        "workload_statistic": "complete 1319-row frozen GSM8K 8-shot prompt token-count nearest-rank p10/p90 = 1010/1068; the first incremental call consumes one current token and appends its K/V before QK/PV, so the public right-operand length is prompt_length + 1 = 1011/1069"
+      },
+      "shapes": [
+        {
+          "shape_id": "gsm8k_p90_decode",
+          "hq": 32,
+          "hkv": 8,
+          "m": 1,
+          "l": 1069,
+          "d": 128
+        }
+      ]
+    },
+    "dependencies": []
+  },
+  "provenance": {
+    "source_profile_id": "MM-B10",
+    "source_shape_id": "gsm8k_p90_decode",
+    "source_profile_label": "Mistral GQA PV context decode"
+  }
+}

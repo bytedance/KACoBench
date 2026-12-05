@@ -1,0 +1,159 @@
+{
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "problem_id": "swiglu_feed_forward",
+  "failure_score": 0.0,
+  "family": "positionwise_channel_transform",
+  "formal_input_panel": {
+    "aggregation_policy": "EQUAL_WEIGHT_DEPTH_THEN_EQUAL_WEIGHT_SOURCE",
+    "depth_selection_policy": "EXPLICIT_SHALLOW_MIDDLE_DEEP_FIRST_MIDDLE_LAST_NO_DUPLICATION",
+    "internal_depth_scoring_input_count": 3,
+    "materialized_source_slots": [
+      "V4"
+    ],
+    "panel_schema": "kaco_l2_formal_input_panel_v1",
+    "payload_contract": {
+      "activations.pt": "REQUIRED",
+      "states.pt": "REQUIRED_IFF_BOUNDARY_HAS_STATE",
+      "weights.pt": "REQUIRED_IFF_BOUNDARY_HAS_CHECKPOINT_PARAMETERS"
+    },
+    "schema": "kaco_l2_formal_input_panel_case_declaration_v1",
+    "selected_source_slots": [
+      "V4"
+    ],
+    "source_coverage_status": "MATERIALIZED",
+    "source_package_count": 1,
+    "source_packages": [
+      {
+        "asset_package": "dinov2_v4_swiglu_feed_forward_fused_biased_fp32_v1_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "e4056b2b493d2901a1584d7b79eb3d08e775ba158dddc12fa8a5f1924f0df4f8",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "swiglu_feed_forward",
+          "input_id": "fused_biased",
+          "manifest_sha256": "b489831cbb08b81be91eba9762a9ecdf14909d44d58b57c52b9c96430cc9fb9a",
+          "package_id": "dinov2_v4_swiglu_feed_forward_fused_biased_fp32_v1_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "V4:DINOv2-Giant:swiglu_feed_forward_fused_biased",
+          "states_file_sha256": null,
+          "weights_file_sha256": "38c97716471506dde736be6b5264db39215701f50b44b4030cc4b9119731bf62"
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "daaf201c7a0cabf489a6780ebd995a0d4a1cc070df4e8074ccfea147d4b4df23",
+          "status": "PASS"
+        },
+        "package_id": "dinov2_v4_swiglu_feed_forward_fused_biased_fp32_v1_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": true
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": null,
+            "execution_rank": 39,
+            "model_layer_index": 39,
+            "module_path": "encoder.layer.39.mlp",
+            "stack": null
+          },
+          "middle": {
+            "axis_geometry": null,
+            "execution_rank": 20,
+            "model_layer_index": 20,
+            "module_path": "encoder.layer.20.mlp",
+            "stack": null
+          },
+          "shallow": {
+            "axis_geometry": null,
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "encoder.layer.0.mlp",
+            "stack": null
+          }
+        },
+        "source_id": "V4:DINOv2-Giant:swiglu_feed_forward_fused_biased"
+      }
+    ]
+  },
+  "formal_input_status": "MATERIALIZED",
+  "generator": "frozen_positionwise",
+  "case_id": "fused_biased",
+  "input_kind": "real_slice",
+  "level": "l2",
+  "operation": "swiglu_feed_forward_fused_biased",
+  "parameters": {
+    "operation": "swiglu_feed_forward_fused_biased"
+  },
+  "recipe": {
+    "compatibility_instance": {
+      "observation_index": 0,
+      "package_id": "dinov2_v4_swiglu_feed_forward_fused_biased_layer20_fp32_v1",
+      "source_id": "V4:DINOv2-Giant:swiglu_feed_forward_fused_biased"
+    },
+    "expected_observation_indices": [
+      0,
+      1,
+      2
+    ],
+    "fixture_role": "materialized_observation_bundle_v3",
+    "manifest": "manifest.json",
+    "operation": "swiglu_feed_forward_fused_biased",
+    "public_proxy": {
+      "dtype": "float32",
+      "formal_scoring_allowed": false,
+      "generator": "frozen_positionwise",
+      "parameters": {
+        "batch_size": 2,
+        "hidden_size": 64,
+        "intermediate_size": 256,
+        "operation": "swiglu_feed_forward_fused_biased",
+        "out_features": 64,
+        "seq_len": 32
+      },
+      "purpose": "ABI-only debug input; never used for formal baseline or scoring"
+    },
+    "source_packages": [
+      {
+        "asset_package": "dinov2_v4_swiglu_feed_forward_fused_biased_layer0_fp32_v1",
+        "eligible_layer_rank": 0,
+        "hook_boundary": "norm2 output hidden states [B, T, 1536] through the fused biased 1536-to-8192 projection, equal 4096/4096 gate/value split, SiLU(gate)*value gate-product and biased 4096-to-1536 output projection; output is the FFN branch update immediately before layer_scale2 and the second residual addition (norm2, layer_scale2 and the residual are excluded)",
+        "model_layer_index": 0,
+        "module_path": "encoder.layer.0.mlp",
+        "package_id": "dinov2_v4_swiglu_feed_forward_fused_biased_layer0_fp32_v1",
+        "source_id": "V4:DINOv2-Giant:swiglu_feed_forward_fused_biased"
+      },
+      {
+        "asset_package": "dinov2_v4_swiglu_feed_forward_fused_biased_layer20_fp32_v1",
+        "eligible_layer_rank": 20,
+        "hook_boundary": "norm2 output hidden states [B, T, 1536] through the fused biased 1536-to-8192 projection, equal 4096/4096 gate/value split, SiLU(gate)*value gate-product and biased 4096-to-1536 output projection; output is the FFN branch update immediately before layer_scale2 and the second residual addition (norm2, layer_scale2 and the residual are excluded)",
+        "model_layer_index": 20,
+        "module_path": "encoder.layer.20.mlp",
+        "package_id": "dinov2_v4_swiglu_feed_forward_fused_biased_layer20_fp32_v1",
+        "source_id": "V4:DINOv2-Giant:swiglu_feed_forward_fused_biased"
+      },
+      {
+        "asset_package": "dinov2_v4_swiglu_feed_forward_fused_biased_layer39_fp32_v1",
+        "eligible_layer_rank": 39,
+        "hook_boundary": "norm2 output hidden states [B, T, 1536] through the fused biased 1536-to-8192 projection, equal 4096/4096 gate/value split, SiLU(gate)*value gate-product and biased 4096-to-1536 output projection; output is the FFN branch update immediately before layer_scale2 and the second residual addition (norm2, layer_scale2 and the residual are excluded)",
+        "model_layer_index": 39,
+        "module_path": "encoder.layer.39.mlp",
+        "package_id": "dinov2_v4_swiglu_feed_forward_fused_biased_layer39_fp32_v1",
+        "source_id": "V4:DINOv2-Giant:swiglu_feed_forward_fused_biased"
+      }
+    ]
+  },
+  "reference_dtype": "fp32",
+  "runner": "frozen_positionwise_reference",
+  "score_weight": 1.0,
+  "source": "V4 DINOv2 real CIFAR-100 fused-biased SwiGLU FFN forwards; each source package preserves FP32 tensors governed by the complete frozen L3 phase precision context and geometry",
+  "track": ""
+}

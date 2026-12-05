@@ -1,0 +1,24 @@
+{
+  "repository": "MicrosoftTranslator/NTREX",
+  "revision": "468c6b69c7f6a75d31d4743d9daba2af566cc18d",
+  "files": {
+    "DOCUMENT_IDS.tsv": {
+      "repo_path": "DOCUMENT_IDS.tsv"
+    },
+    "LANGUAGES.tsv": {
+      "repo_path": "LANGUAGES.tsv"
+    },
+    "LICENSE.md": {
+      "repo_path": "LICENSE.md"
+    },
+    "README.md": {
+      "repo_path": "README.md"
+    },
+    "newstest2019-src.eng.txt": {
+      "repo_path": "NTREX-128/newstest2019-src.eng.txt"
+    },
+    "newstest2019-ref.zho-CN.txt": {
+      "repo_path": "NTREX-128/newstest2019-ref.zho-CN.txt"
+    }
+  }
+}

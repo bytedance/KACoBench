@@ -1,0 +1,30 @@
+{
+  "repository_revision": "521af5fc74c20cc6df83974f20abb1d394797612",
+  "zenodo_record": 2546921,
+  "repository_url": "https://github.com/basveeling/pcam",
+  "zenodo_api": "https://zenodo.org/api/records/2546921",
+  "hf_mirror_repository": "allen-ajith/pcam-h5",
+  "hf_mirror_revision": "436dbd6cc09112dc8aa910c8f54cb248afd74116",
+  "sources": {
+    "train_x": {
+      "path": "camelyonpatch_level_2_split_train_x.h5.gz",
+      "zenodo_key": "camelyonpatch_level_2_split_train_x.h5.gz",
+      "maximum_uncompressed_bytes": 7400000000
+    },
+    "train_y": {
+      "path": "camelyonpatch_level_2_split_train_y.h5.gz",
+      "zenodo_key": "camelyonpatch_level_2_split_train_y.h5.gz",
+      "maximum_uncompressed_bytes": 2000000
+    },
+    "test_x": {
+      "path": "camelyonpatch_level_2_split_test_x.h5.gz",
+      "zenodo_key": "camelyonpatch_level_2_split_valid_x.h5.gz",
+      "maximum_uncompressed_bytes": 1000000000
+    },
+    "test_y": {
+      "path": "camelyonpatch_level_2_split_test_y.h5.gz",
+      "zenodo_key": "camelyonpatch_level_2_split_valid_y.h5.gz",
+      "maximum_uncompressed_bytes": 1000000
+    }
+  }
+}

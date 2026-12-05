@@ -1,0 +1,246 @@
+{
+  "schema_version": 3,
+  "artifact_kind": "kaco_l1_case",
+  "level": "l1",
+  "family": "Convolution",
+  "problem_id": "regular_convolution",
+  "case_id": "detection_head_local__head_stride32_grid",
+  "semantic_role": "detection_head_local",
+  "title": "YOLOX-X multiscale local detection convolution — head_stride32_grid",
+  "public_operation": "Y[co] = sum_{ci,j} W[co,ci,j] * Xpad[ci, stride*.+j] (regular cross-channel convolution; groups=1)",
+  "tensor_boundary": "post-BatchNorm+SiLU YOLOX-X head feature X[1,320,H,W] and fixed W[320,320,3,3] into a regular BaseConv 3x3 stride 1 pad 1; H=W in {80,40,20}",
+  "dtype": "float32",
+  "shape": {
+    "shape_id": "head_stride32_grid",
+    "batch": 1,
+    "channels": 320,
+    "height": 20,
+    "width": 20
+  },
+  "numerical_and_structural_contract": {
+    "input": {
+      "generator": {
+        "kind": "post_bn_silu_multiscale_2d",
+        "spatial_correlation": 1.5,
+        "parameter_provenance": "benchmark_materialization_choice",
+        "source_supported_properties": [
+          "exact inference BatchNorm affine followed by SiLU boundary",
+          "three real detection scales"
+        ],
+        "evidence": [
+          {
+            "paper": "YOLOX",
+            "url": "https://arxiv.org/abs/2107.08430",
+            "claim": "the decoupled detection head operates on three feature-pyramid scales",
+            "qualification": "exact dimensions and BaseConv dataflow come from pinned official source"
+          },
+          {
+            "paper": "Searching for Activation Functions (Swish/SiLU)",
+            "url": "https://arxiv.org/abs/1710.05941",
+            "claim": "SiLU/Swish is a smooth signed activation with a negative lobe",
+            "qualification": "exact activation property; BN affine and spatial-correlation constants are benchmark choices"
+          }
+        ]
+      },
+      "weight": {
+        "kind": "iid_uniform_dense",
+        "half_range": "sqrt(1/(Cin*Kh*Kw))",
+        "fixed_for_operator": true,
+        "properties": [
+          "cross_channel",
+          "zero_centered",
+          "symmetric",
+          "fully_dense",
+          "not_low_rank"
+        ],
+        "parameter_provenance": "benchmark_materialization_choice",
+        "evidence": [
+          {
+            "paper": "Delving Deep into Rectifiers",
+            "url": "https://arxiv.org/abs/1502.01852",
+            "claim": "fan-in variance scaling motivates a scale-normalized dense kernel generator",
+            "qualification": "uniform law/constant are benchmark choices; no checkpoint histogram is claimed"
+          }
+        ]
+      },
+      "convolution": {
+        "kind": "regular_2d",
+        "in_channels": 320,
+        "out_channels": 320,
+        "groups": 1,
+        "kernel_size": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "padding_mode": "symmetric_zeros",
+        "padding": [
+          1,
+          1
+        ],
+        "bias": false,
+        "structure_provenance": "exact_source_operator",
+        "source_operator": "YOLOXHead cls_convs/reg_convs each contain two BaseConv(int(256*width),int(256*width),ksize=3,stride=1); yolox_x.py fixes width=1.25 and head strides=[8,16,32]"
+      }
+    },
+    "case": {}
+  },
+  "operand_visibility": {
+    "fixed_build_time": [
+      "weight",
+      "bias",
+      "spatial_rank",
+      "conv_spec"
+    ],
+    "runtime": [
+      "x"
+    ]
+  },
+  "evidence": {
+    "shape": {
+      "l3_case": "cases/l3/vision/yolox_x_coco/full/meta.json",
+      "artifact_sha256": "a802725e732cc902bb447d36023b5d5324978fa4bb7f749c2b466881dac8103b",
+      "checkpoint": "Megvii-BaseDetection/YOLOX:yolox_x.pth@0.1.1rc0",
+      "revision": "e1052df71842031413f6030723c3607b839c80ce",
+      "config_rule": "frozen test_size=640; yolox_x width=1.25 gives 256*1.25=320 head channels; strides 8/16/32 give grids 80/40/20"
+    },
+    "numerical_and_structural": [
+      {
+        "paper": "YOLOX",
+        "url": "https://arxiv.org/abs/2107.08430",
+        "claim": "the decoupled detection head operates on three feature-pyramid scales",
+        "qualification": "exact dimensions and BaseConv dataflow come from pinned official source"
+      },
+      {
+        "paper": "Searching for Activation Functions (Swish/SiLU)",
+        "url": "https://arxiv.org/abs/1710.05941",
+        "claim": "SiLU/Swish is a smooth signed activation with a negative lobe",
+        "qualification": "exact activation property; BN affine and spatial-correlation constants are benchmark choices"
+      },
+      {
+        "paper": "Delving Deep into Rectifiers",
+        "url": "https://arxiv.org/abs/1502.01852",
+        "claim": "fan-in variance scaling motivates a scale-normalized dense kernel generator",
+        "qualification": "uniform law/constant are benchmark choices; no checkpoint histogram is claimed"
+      }
+    ]
+  },
+  "generator_binding": {
+    "module": "kacobench.inputs.l1.case_generator",
+    "callable": "materialize_case_input",
+    "implementation_module": "kacobench.inputs.l1.regular_convolution",
+    "contract": "one caller-supplied seed deterministically generates one complete public payload"
+  },
+  "resolved_materialization": {
+    "manifest_header": {
+      "materialization_note": "Case-authoring input materialization only. This artifact defines public X/W(/bias), source-backed shapes, dtypes, distributions, structural relations, and private seed derivation. It intentionally contains no reference, accuracy, candidate, timing, speedup, or aggregation policy. READY inputs are executable; BLOCKED inputs retain property/evidence contracts but have no shape or generator."
+    },
+    "profile": {
+      "input_id": "CV-R06",
+      "label": "YOLOX-X multiscale local detection convolution",
+      "materialization_status": "READY",
+      "spatial_rank": 2,
+      "tensor_boundary": "post-BatchNorm+SiLU YOLOX-X head feature X[1,320,H,W] and fixed W[320,320,3,3] into a regular BaseConv 3x3 stride 1 pad 1; H=W in {80,40,20}",
+      "dtype": "float32",
+      "convolution": {
+        "kind": "regular_2d",
+        "in_channels": 320,
+        "out_channels": 320,
+        "groups": 1,
+        "kernel_size": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "padding_mode": "symmetric_zeros",
+        "padding": [
+          1,
+          1
+        ],
+        "bias": false,
+        "structure_provenance": "exact_source_operator",
+        "source_operator": "YOLOXHead cls_convs/reg_convs each contain two BaseConv(int(256*width),int(256*width),ksize=3,stride=1); yolox_x.py fixes width=1.25 and head strides=[8,16,32]"
+      },
+      "generator": {
+        "kind": "post_bn_silu_multiscale_2d",
+        "spatial_correlation": 1.5,
+        "parameter_provenance": "benchmark_materialization_choice",
+        "source_supported_properties": [
+          "exact inference BatchNorm affine followed by SiLU boundary",
+          "three real detection scales"
+        ],
+        "evidence": [
+          {
+            "paper": "YOLOX",
+            "url": "https://arxiv.org/abs/2107.08430",
+            "claim": "the decoupled detection head operates on three feature-pyramid scales",
+            "qualification": "exact dimensions and BaseConv dataflow come from pinned official source"
+          },
+          {
+            "paper": "Searching for Activation Functions (Swish/SiLU)",
+            "url": "https://arxiv.org/abs/1710.05941",
+            "claim": "SiLU/Swish is a smooth signed activation with a negative lobe",
+            "qualification": "exact activation property; BN affine and spatial-correlation constants are benchmark choices"
+          }
+        ]
+      },
+      "weight": {
+        "kind": "iid_uniform_dense",
+        "half_range": "sqrt(1/(Cin*Kh*Kw))",
+        "fixed_for_operator": true,
+        "properties": [
+          "cross_channel",
+          "zero_centered",
+          "symmetric",
+          "fully_dense",
+          "not_low_rank"
+        ],
+        "parameter_provenance": "benchmark_materialization_choice",
+        "evidence": [
+          {
+            "paper": "Delving Deep into Rectifiers",
+            "url": "https://arxiv.org/abs/1502.01852",
+            "claim": "fan-in variance scaling motivates a scale-normalized dense kernel generator",
+            "qualification": "uniform law/constant are benchmark choices; no checkpoint histogram is claimed"
+          }
+        ]
+      },
+      "shape_source": {
+        "l3_case": "cases/l3/vision/yolox_x_coco/full/meta.json",
+        "artifact_sha256": "a802725e732cc902bb447d36023b5d5324978fa4bb7f749c2b466881dac8103b",
+        "checkpoint": "Megvii-BaseDetection/YOLOX:yolox_x.pth@0.1.1rc0",
+        "revision": "e1052df71842031413f6030723c3607b839c80ce",
+        "config_rule": "frozen test_size=640; yolox_x width=1.25 gives 256*1.25=320 head channels; strides 8/16/32 give grids 80/40/20"
+      },
+      "shapes": [
+        {
+          "shape_id": "head_stride32_grid",
+          "batch": 1,
+          "channels": 320,
+          "height": 20,
+          "width": 20
+        }
+      ]
+    },
+    "dependencies": []
+  },
+  "provenance": {
+    "source_profile_id": "CV-R06",
+    "source_shape_id": "head_stride32_grid",
+    "source_profile_label": "YOLOX-X multiscale local detection convolution"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "case_id": "grouped_query_prefill",
+  "family": "pairwise_interaction",
+  "input_id": "custom_scale",
+  "internal_depth_scoring_input_count": 3,
+  "packages": [
+    {
+      "activations_file_sha256": "e5df55deadf9f844349e0d8c85317984611a2dfb2016c69462e4c1f38a2a2061",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "grouped_query_prefill",
+      "input_id": "custom_scale",
+      "manifest_sha256": "052d6d285f1e3959ca7572f9318d56742ace63b09ed2bd4aa258608e964d4842",
+      "package_id": "granite_grouped_query_prefill_custom_scale_bf16_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "T2-1:granite-4.0-h-350m:grouped_query_prefill:custom_scale",
+      "states_file_sha256": null,
+      "weights_file_sha256": null
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 1
+}

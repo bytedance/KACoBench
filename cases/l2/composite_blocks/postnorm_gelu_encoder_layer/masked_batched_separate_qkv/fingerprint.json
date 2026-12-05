@@ -1,0 +1,26 @@
+{
+  "case_id": "postnorm_gelu_encoder_layer",
+  "family": "composite_blocks",
+  "input_id": "masked_batched_separate_qkv",
+  "internal_depth_scoring_input_count": 3,
+  "packages": [
+    {
+      "activations_file_sha256": "71f1d69aa29f8b6a01f6b7da66334b39fe78ad58af79fd3886eaab2f36837601",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "postnorm_gelu_encoder_layer",
+      "input_id": "masked_batched_separate_qkv",
+      "manifest_sha256": "0313fde96d99ae5de586e03e3c3203eb3d7d0890a93814b186d3f259aa625102",
+      "package_id": "bge_t6_postnorm_gelu_encoder_masked_batched_fp32_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "T6:BGE-reranker-large:postnorm_gelu_encoder_layer:masked_batched_separate_qkv",
+      "states_file_sha256": null,
+      "weights_file_sha256": "0b78a78ea224a14d3255e170533ad1f51f8231039e8794e8454bbf00740c426d"
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 1
+}

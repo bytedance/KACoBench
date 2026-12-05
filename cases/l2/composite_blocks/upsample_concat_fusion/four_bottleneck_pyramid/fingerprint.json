@@ -1,0 +1,25 @@
+{
+  "case_id": "upsample_concat_fusion",
+  "family": "composite_blocks",
+  "input_id": "four_bottleneck_pyramid",
+  "internal_depth_scoring_input_count": 2,
+  "packages": [
+    {
+      "activations_file_sha256": "23b321fa354df5aac98621a2074616885b2b94687acd6f319529715f13bebdbc",
+      "available_depth_roles": [
+        "shallow",
+        "deep"
+      ],
+      "case_id": "upsample_concat_fusion",
+      "input_id": "four_bottleneck_pyramid",
+      "manifest_sha256": "786cc787f2a0af4d95a5d8a8495b094a00a319ee9a42ab73206f56ef7284d768",
+      "package_id": "yolox_upsample_concat_fusion_four_bottleneck_pyramid_fp32_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "V2:YOLOX-X:upsample_concat_fusion:four_bottleneck_pyramid",
+      "states_file_sha256": null,
+      "weights_file_sha256": "64fcc369bdf3af3f317e1b3aeaab75cfcf071a4e1f2f1a629da9068eb0b8b5de"
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 1
+}

@@ -1,0 +1,87 @@
+{
+  "problem_id": "esm1v_protein_fitness",
+  "case_id": "proteingym_12_assay_full",
+  "slot": "B2",
+  "level": "l3",
+  "family": "biology",
+  "input_kind": "real_checkpoint",
+  "quality_mode": "task_accuracy",
+  "metric_direction": "higher_is_better",
+  "operation": "protein_dms",
+  "runner": "protein_dms_reference",
+  "generator": null,
+  "seed": 20260820,
+  "reference_dtype": "fp32",
+  "parameters": {
+    "model_config": {
+      "config_id": "esm1v_member_1",
+      "model_family": "esm1v",
+      "task": "proteingym_single_mutation_12_assays",
+      "architecture": "ESM-1v"
+    },
+    "batch_size": 1,
+    "phase": "masked_marginal_forward"
+  },
+  "model_recipe": {
+    "model": "esm1v_t33_650M_UR90S_1",
+    "revision": "0b59d87ebef95948c735b1f7aad463dc6dfa991b",
+    "dtype": "fp32",
+    "trust_remote_code": false
+  },
+  "eval": {
+    "tasks": [
+      "proteingym_single_mutation_12_assays"
+    ],
+    "protocol": {
+      "metric": "macro_mean_per_assay_spearman_rho",
+      "official_full_proteingym_aggregation_parity": false,
+      "selected_assays": 12,
+      "selected_rows": 39432,
+      "public_variants_excluded": 768
+    },
+    "max_examples": null,
+    "dataset_asset": {
+      "dataset_key": "proteingym_v1_3_stratified_12_complete_single_assays",
+      "runtime_manifest_filename": "proteingym_v1_3_stratified_12_complete_single_assays.manifest.json",
+      "assays": {
+        "relative_path": "proteingym_assays.jsonl",
+        "rows": 12,
+        "contains_labels": false
+      },
+      "input": {
+        "relative_path": "proteingym_variants.jsonl",
+        "rows": 40200,
+        "contains_labels": false
+      },
+      "reference": {
+        "relative_path": "proteingym_references.jsonl",
+        "rows": 40200,
+        "evaluator_only": true
+      }
+    },
+    "final_panel": {
+      "initial_panel_size": 40200,
+      "final_panel_size": 39432,
+      "panel_selection_rule": "Retain the frozen 12 assays; exclude 64 public self-check mutations per assay using the declared deterministic split (39,432 scoring mutations).",
+      "final_execution_dtype": "fp32",
+      "loader_max_examples": 39432
+    },
+    "self_check_fixture": {
+      "kind": "esm1v",
+      "dataset_key": "proteingym_v1_3_stratified_12_complete_single_assays",
+      "source_subdir": "processed",
+      "max_examples": 768,
+      "source": "ProteinGym: 64 mutations from each of the 12 assays, excluded from grading",
+      "files": {
+        "inputs": "proteingym_variants.jsonl",
+        "references": "proteingym_references.jsonl",
+        "assays": "proteingym_assays.jsonl"
+      },
+      "per_assay": 64,
+      "selection": "random.Random(kaco-proteingym-public-v1:<assay_id>).sample(sorted(variant_ids), 64); retain source order"
+    }
+  },
+  "failure_score": 0.0,
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "score_weight": 1.0
+}

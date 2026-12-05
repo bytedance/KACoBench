@@ -1,0 +1,290 @@
+{
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "problem_id": "projected_rope_gqa_prefill",
+  "failure_score": 0.0,
+  "family": "pairwise_interaction",
+  "formal_input_panel": {
+    "aggregation_policy": "EQUAL_WEIGHT_DEPTH_THEN_EQUAL_WEIGHT_SOURCE",
+    "depth_selection_policy": "EXPLICIT_SHALLOW_MIDDLE_DEEP_FIRST_MIDDLE_LAST_NO_DUPLICATION",
+    "internal_depth_scoring_input_count": 9,
+    "materialized_source_slots": [
+      "A2",
+      "T4-2",
+      "VD1"
+    ],
+    "panel_schema": "kaco_l2_formal_input_panel_v1",
+    "payload_contract": {
+      "activations.pt": "REQUIRED",
+      "states.pt": "REQUIRED_IFF_BOUNDARY_HAS_STATE",
+      "weights.pt": "REQUIRED_IFF_BOUNDARY_HAS_CHECKPOINT_PARAMETERS"
+    },
+    "schema": "kaco_l2_formal_input_panel_case_declaration_v1",
+    "selected_source_slots": [
+      "A2",
+      "T4-2",
+      "VD1"
+    ],
+    "source_coverage_status": "MATERIALIZED",
+    "source_package_count": 3,
+    "source_packages": [
+      {
+        "asset_package": "voxtral_a2_projected_rope_gqa_prefill_separate_qkv_gqa_bf16_v1_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "90c2f89e3f810242a4f2add66207610ade75f11ddaa5b696a8d5a856e9822b70",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "projected_rope_gqa_prefill",
+          "input_id": "separate_qkv_gqa",
+          "manifest_sha256": "3da289607b68a20230229a2278baa15cf2fb3e0a1c0747cb1a2509c29d00fa22",
+          "package_id": "voxtral_a2_projected_rope_gqa_prefill_separate_qkv_gqa_bf16_v1_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "A2:mistralai-Voxtral-Mini-3B-2507:projected_rope_gqa_prefill:separate_qkv_gqa",
+          "states_file_sha256": null,
+          "weights_file_sha256": "cf5e0a0fb8c3f73f2a5d66dc888774ee034e6d7c9a9803b4a14afb7f714b02de"
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "21d7b06bedd3a86ff044a614fc44f2d7a16f080b88dc2b9bc8ff02ee40d67cac",
+          "status": "PASS"
+        },
+        "package_id": "voxtral_a2_projected_rope_gqa_prefill_separate_qkv_gqa_bf16_v1_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": true
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": null,
+            "execution_rank": 29,
+            "model_layer_index": 29,
+            "module_path": "language_model.model.layers.29.self_attn",
+            "stack": "decoder"
+          },
+          "middle": {
+            "axis_geometry": null,
+            "execution_rank": 15,
+            "model_layer_index": 15,
+            "module_path": "language_model.model.layers.15.self_attn",
+            "stack": "decoder"
+          },
+          "shallow": {
+            "axis_geometry": null,
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "language_model.model.layers.0.self_attn",
+            "stack": "decoder"
+          }
+        },
+        "source_id": "A2:mistralai-Voxtral-Mini-3B-2507:projected_rope_gqa_prefill:separate_qkv_gqa"
+      },
+      {
+        "asset_package": "mistral7b_t4_2_projected_rope_gqa_prefill_separate_qkv_gqa_bf16_v1_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "3f2e10947df686f2c882fd164835046f60a5683b562bb944cfcfd3d429263ff9",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "projected_rope_gqa_prefill",
+          "input_id": "separate_qkv_gqa",
+          "manifest_sha256": "a31290e03f4c157fd5700e65e523f71838dafbc50967d5376bb76735aedd80c6",
+          "package_id": "mistral7b_t4_2_projected_rope_gqa_prefill_separate_qkv_gqa_bf16_v1_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "T4-2:mistralai-Mistral-7B-v0.1:projected_rope_gqa_prefill:separate_qkv_gqa",
+          "states_file_sha256": null,
+          "weights_file_sha256": "d7662de43e998959220b8252acf6dc4f809f81c35eb00b9d712b98c6701f4ad3"
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "4a5d92d2baf357553230b23329e0c8df0aff880bf8a5a78c41d999d5a0f4cb5d",
+          "status": "PASS"
+        },
+        "package_id": "mistral7b_t4_2_projected_rope_gqa_prefill_separate_qkv_gqa_bf16_v1_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": true
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": null,
+            "execution_rank": 31,
+            "model_layer_index": 31,
+            "module_path": "model.layers.31.self_attn",
+            "stack": null
+          },
+          "middle": {
+            "axis_geometry": null,
+            "execution_rank": 16,
+            "model_layer_index": 16,
+            "module_path": "model.layers.16.self_attn",
+            "stack": null
+          },
+          "shallow": {
+            "axis_geometry": null,
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "model.layers.0.self_attn",
+            "stack": null
+          }
+        },
+        "source_id": "T4-2:mistralai-Mistral-7B-v0.1:projected_rope_gqa_prefill:separate_qkv_gqa"
+      },
+      {
+        "asset_package": "longvila_vd1_projected_rope_gqa_prefill_separate_qkv_gqa_fp16_v1_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "34709580a3703c44d5af1c8bccf7eaa872153156de5256876ca55192ba2fddc3",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "projected_rope_gqa_prefill",
+          "input_id": "separate_qkv_gqa",
+          "manifest_sha256": "049f047b64f0e70482b3c94e4848f42425a25fdc5ea15b1689fafded16e7686a",
+          "package_id": "longvila_vd1_projected_rope_gqa_prefill_separate_qkv_gqa_fp16_v1_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "VD1:LongVILA-1.5B-256f:projected_rope_gqa_prefill:separate_qkv_gqa",
+          "states_file_sha256": null,
+          "weights_file_sha256": "daab5a1d9c1066c3bf2dc6ceffff1085822fdb093cd6651041ade8a2df3e3404"
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "e0200be9c8353b7bccfa234deb735ae79c18605c2edef4f81e4b7b017b99b410",
+          "status": "PASS"
+        },
+        "package_id": "longvila_vd1_projected_rope_gqa_prefill_separate_qkv_gqa_fp16_v1_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": true
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": null,
+            "execution_rank": 27,
+            "model_layer_index": 27,
+            "module_path": "llm.model.layers.27.self_attn",
+            "stack": "decoder"
+          },
+          "middle": {
+            "axis_geometry": null,
+            "execution_rank": 14,
+            "model_layer_index": 14,
+            "module_path": "llm.model.layers.14.self_attn",
+            "stack": "decoder"
+          },
+          "shallow": {
+            "axis_geometry": null,
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "llm.model.layers.0.self_attn",
+            "stack": "decoder"
+          }
+        },
+        "source_id": "VD1:LongVILA-1.5B-256f:projected_rope_gqa_prefill:separate_qkv_gqa"
+      }
+    ]
+  },
+  "formal_input_status": "MATERIALIZED",
+  "formal_source_slots": [
+    "T4-2",
+    "VD1",
+    "A2"
+  ],
+  "generator": "frozen_pairwise",
+  "case_id": "separate_qkv_gqa",
+  "input_kind": "real_slice",
+  "level": "l2",
+  "operation": "projected_rope_separate_qkv_prefill",
+  "parameters": {
+    "operation": "projected_rope_separate_qkv_prefill"
+  },
+  "public_proxy_only": true,
+  "recipe": {
+    "compatibility_instance": {
+      "observation_index": 0,
+      "package_id": "mistral7b_t4_2_projected_rope_gqa_prefill_separate_qkv_gqa_layer16_bf16_v1",
+      "source_id": "T4-2:mistralai-Mistral-7B-v0.1:projected_rope_gqa_prefill:separate_qkv_gqa"
+    },
+    "expected_observation_indices": [
+      0,
+      1,
+      2
+    ],
+    "fixture_role": "materialized_observation_bundle_v3",
+    "manifest": "manifest.json",
+    "operation": "projected_rope_separate_qkv_prefill",
+    "public_proxy": {
+      "dtype": "bfloat16",
+      "formal_scoring_allowed": false,
+      "generator": "frozen_pairwise",
+      "parameters": {
+        "batch_size": 2,
+        "head_dim": 16,
+        "heads": 4,
+        "hidden_size": 64,
+        "kv_heads": 2,
+        "kv_len": 16,
+        "norm_eps": 1e-05,
+        "operation": "projected_rope_separate_qkv_prefill",
+        "seq_len": 16
+      },
+      "purpose": "ABI-only debug input; never used for formal baseline or scoring"
+    },
+    "source_packages": [
+      {
+        "asset_package": "mistral7b_t4_2_projected_rope_gqa_prefill_separate_qkv_gqa_layer0_bf16_v1",
+        "eligible_layer_rank": 0,
+        "hook_boundary": "raw MistralDecoderLayer hidden through input_layernorm RMSNorm, three separate bias-free q/k/v projections, full-width RoPE, causal 32-query/8-KV grouped-query attention and bias-free o_proj; output is the attention branch update immediately before the residual add",
+        "model_layer_index": 0,
+        "module_path": "model.layers.0.self_attn",
+        "package_id": "mistral7b_t4_2_projected_rope_gqa_prefill_separate_qkv_gqa_layer0_bf16_v1",
+        "source_id": "T4-2:mistralai-Mistral-7B-v0.1:projected_rope_gqa_prefill:separate_qkv_gqa"
+      },
+      {
+        "asset_package": "mistral7b_t4_2_projected_rope_gqa_prefill_separate_qkv_gqa_layer16_bf16_v1",
+        "eligible_layer_rank": 16,
+        "hook_boundary": "raw MistralDecoderLayer hidden through input_layernorm RMSNorm, three separate bias-free q/k/v projections, full-width RoPE, causal 32-query/8-KV grouped-query attention and bias-free o_proj; output is the attention branch update immediately before the residual add",
+        "model_layer_index": 16,
+        "module_path": "model.layers.16.self_attn",
+        "package_id": "mistral7b_t4_2_projected_rope_gqa_prefill_separate_qkv_gqa_layer16_bf16_v1",
+        "source_id": "T4-2:mistralai-Mistral-7B-v0.1:projected_rope_gqa_prefill:separate_qkv_gqa"
+      },
+      {
+        "asset_package": "mistral7b_t4_2_projected_rope_gqa_prefill_separate_qkv_gqa_layer31_bf16_v1",
+        "eligible_layer_rank": 31,
+        "hook_boundary": "raw MistralDecoderLayer hidden through input_layernorm RMSNorm, three separate bias-free q/k/v projections, full-width RoPE, causal 32-query/8-KV grouped-query attention and bias-free o_proj; output is the attention branch update immediately before the residual add",
+        "model_layer_index": 31,
+        "module_path": "model.layers.31.self_attn",
+        "package_id": "mistral7b_t4_2_projected_rope_gqa_prefill_separate_qkv_gqa_layer31_bf16_v1",
+        "source_id": "T4-2:mistralai-Mistral-7B-v0.1:projected_rope_gqa_prefill:separate_qkv_gqa"
+      }
+    ]
+  },
+  "reference_dtype": "bf16",
+  "runner": "frozen_pairwise_reference",
+  "score_weight": 1.0,
+  "source": "mistralai/Mistral-7B-v0.1@27d67f1b5f57dc0953326b2601d68371d40ea8da T4-2 real GSM8K prefill forwards",
+  "track": ""
+}

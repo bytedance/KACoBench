@@ -1,0 +1,18 @@
+{
+  "hf_id": "hotpotqa/hotpot_qa",
+  "revision": "1908d6afbbead072334abe2965f91bd2709910ab",
+  "files": {
+    "README.md": {
+      "repo_path": "README.md"
+    },
+    "train-00000.parquet": {
+      "repo_path": "distractor/train-00000-of-00002.parquet"
+    },
+    "train-00001.parquet": {
+      "repo_path": "distractor/train-00001-of-00002.parquet"
+    },
+    "validation.parquet": {
+      "repo_path": "distractor/validation-00000-of-00001.parquet"
+    }
+  }
+}

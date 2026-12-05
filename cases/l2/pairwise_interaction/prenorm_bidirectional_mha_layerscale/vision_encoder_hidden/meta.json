@@ -1,0 +1,161 @@
+{
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "problem_id": "prenorm_bidirectional_mha_layerscale",
+  "failure_score": 0.0,
+  "family": "pairwise_interaction",
+  "formal_input_panel": {
+    "aggregation_policy": "EQUAL_WEIGHT_DEPTH_THEN_EQUAL_WEIGHT_SOURCE",
+    "depth_selection_policy": "EXPLICIT_SHALLOW_MIDDLE_DEEP_FIRST_MIDDLE_LAST_NO_DUPLICATION",
+    "internal_depth_scoring_input_count": 3,
+    "materialized_source_slots": [
+      "V4"
+    ],
+    "panel_schema": "kaco_l2_formal_input_panel_v1",
+    "payload_contract": {
+      "activations.pt": "REQUIRED",
+      "states.pt": "REQUIRED_IFF_BOUNDARY_HAS_STATE",
+      "weights.pt": "REQUIRED_IFF_BOUNDARY_HAS_CHECKPOINT_PARAMETERS"
+    },
+    "schema": "kaco_l2_formal_input_panel_case_declaration_v1",
+    "selected_source_slots": [
+      "V4"
+    ],
+    "source_coverage_status": "MATERIALIZED",
+    "source_package_count": 1,
+    "source_packages": [
+      {
+        "asset_package": "dinov2_v4_prenorm_bidirectional_mha_layerscale_vision_encoder_hidden_fp32_v1_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "674fa9be1fb322de58ec8f494ca545d496f1fabd0221e9f56dc5b22a87541f24",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "prenorm_bidirectional_mha_layerscale",
+          "input_id": "vision_encoder_hidden",
+          "manifest_sha256": "9915e589060a98e9c38e8de18d724b68f4a4692cf1a19dc5e36b8d8dc01bc369",
+          "package_id": "dinov2_v4_prenorm_bidirectional_mha_layerscale_vision_encoder_hidden_fp32_v1_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "V4:DINOv2-Giant:prenorm_bidirectional_mha_layerscale",
+          "states_file_sha256": null,
+          "weights_file_sha256": "274bfa44fd1ba9be2e69731b7899c1d33fa7d2e04195c2833304bf34f5bbc45a"
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "61ea32e7390c7aac24e6c66135a10da0ba333552b6a719111851d038dd1f28d1",
+          "status": "PASS"
+        },
+        "package_id": "dinov2_v4_prenorm_bidirectional_mha_layerscale_vision_encoder_hidden_fp32_v1_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": true
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": null,
+            "execution_rank": 39,
+            "model_layer_index": 39,
+            "module_path": "encoder.layer.39.attention",
+            "stack": null
+          },
+          "middle": {
+            "axis_geometry": null,
+            "execution_rank": 20,
+            "model_layer_index": 20,
+            "module_path": "encoder.layer.20.attention",
+            "stack": null
+          },
+          "shallow": {
+            "axis_geometry": null,
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "encoder.layer.0.attention",
+            "stack": null
+          }
+        },
+        "source_id": "V4:DINOv2-Giant:prenorm_bidirectional_mha_layerscale"
+      }
+    ]
+  },
+  "formal_input_status": "MATERIALIZED",
+  "generator": "frozen_pairwise",
+  "case_id": "vision_encoder_hidden",
+  "input_kind": "real_slice",
+  "level": "l2",
+  "operation": "prenorm_bidirectional_mha_layerscale",
+  "parameters": {
+    "operation": "prenorm_bidirectional_mha_layerscale"
+  },
+  "recipe": {
+    "compatibility_instance": {
+      "observation_index": 0,
+      "package_id": "dinov2_v4_prenorm_bidirectional_mha_layerscale_vision_encoder_hidden_layer20_fp32_v1",
+      "source_id": "V4:DINOv2-Giant:prenorm_bidirectional_mha_layerscale"
+    },
+    "expected_observation_indices": [
+      0,
+      1,
+      2
+    ],
+    "fixture_role": "materialized_observation_bundle_v3",
+    "manifest": "manifest.json",
+    "operation": "prenorm_bidirectional_mha_layerscale",
+    "public_proxy": {
+      "dtype": "float32",
+      "formal_scoring_allowed": false,
+      "generator": "frozen_pairwise",
+      "parameters": {
+        "batch_size": 1,
+        "head_dim": 16,
+        "heads": 4,
+        "hidden_size": 64,
+        "intermediate_size": 128,
+        "norm_eps": 1e-06,
+        "operation": "prenorm_bidirectional_mha_layerscale",
+        "seq_len": 17
+      },
+      "purpose": "ABI-only debug input; never used for formal baseline or scoring"
+    },
+    "source_packages": [
+      {
+        "asset_package": "dinov2_v4_prenorm_bidirectional_mha_layerscale_vision_encoder_hidden_layer0_fp32_v1",
+        "eligible_layer_rank": 0,
+        "hook_boundary": "raw encoder hidden through biased norm1, biased fused Q/K/V projection, global bidirectional attention, biased output projection and layer_scale1; output is the scaled attention branch update before residual addition",
+        "model_layer_index": 0,
+        "module_path": "encoder.layer.0",
+        "package_id": "dinov2_v4_prenorm_bidirectional_mha_layerscale_vision_encoder_hidden_layer0_fp32_v1",
+        "source_id": "V4:DINOv2-Giant:prenorm_bidirectional_mha_layerscale"
+      },
+      {
+        "asset_package": "dinov2_v4_prenorm_bidirectional_mha_layerscale_vision_encoder_hidden_layer20_fp32_v1",
+        "eligible_layer_rank": 20,
+        "hook_boundary": "raw encoder hidden through biased norm1, biased fused Q/K/V projection, global bidirectional attention, biased output projection and layer_scale1; output is the scaled attention branch update before residual addition",
+        "model_layer_index": 20,
+        "module_path": "encoder.layer.20",
+        "package_id": "dinov2_v4_prenorm_bidirectional_mha_layerscale_vision_encoder_hidden_layer20_fp32_v1",
+        "source_id": "V4:DINOv2-Giant:prenorm_bidirectional_mha_layerscale"
+      },
+      {
+        "asset_package": "dinov2_v4_prenorm_bidirectional_mha_layerscale_vision_encoder_hidden_layer39_fp32_v1",
+        "eligible_layer_rank": 39,
+        "hook_boundary": "raw encoder hidden through biased norm1, biased fused Q/K/V projection, global bidirectional attention, biased output projection and layer_scale1; output is the scaled attention branch update before residual addition",
+        "model_layer_index": 39,
+        "module_path": "encoder.layer.39",
+        "package_id": "dinov2_v4_prenorm_bidirectional_mha_layerscale_vision_encoder_hidden_layer39_fp32_v1",
+        "source_id": "V4:DINOv2-Giant:prenorm_bidirectional_mha_layerscale"
+      }
+    ]
+  },
+  "reference_dtype": "fp32",
+  "runner": "frozen_pairwise_reference",
+  "score_weight": 1.0,
+  "source": "V4 DINOv2 real CIFAR-100 forwards; for multi-source variants the complete frozen L3 phase precision context and manifest geometry of each source package are authoritative",
+  "track": ""
+}

@@ -1,0 +1,82 @@
+{
+  "problem_id": "sentiment_label_loglikelihood_granite_2b",
+  "case_id": "sst2_validation_full",
+  "slot": "T5",
+  "level": "l3",
+  "family": "text",
+  "input_kind": "real_checkpoint",
+  "quality_mode": "task_accuracy",
+  "metric_direction": "higher_is_better",
+  "runner": "frozen_likelihood_reference",
+  "generator": null,
+  "seed": 20260820,
+  "reference_dtype": "bf16",
+  "parameters": {
+    "model_config": {
+      "config_id": "granite_3_2_2b_instruct",
+      "model_family": "granite",
+      "architecture": "GraniteForCausalLM",
+      "task": "frozen_likelihood"
+    },
+    "batch_size": 1,
+    "seq_len": 0,
+    "phase": "label_loglikelihood"
+  },
+  "model_recipe": {
+    "model": "ibm-granite/granite-3.2-2b-instruct",
+    "revision": "641593c3b25bec0b1efe9f0f7d7a67f7243f86a3",
+    "dtype": "bf16",
+    "trust_remote_code": false
+  },
+  "eval": {
+    "tasks": ["sst2"],
+    "protocol": {
+      "metric": "accuracy",
+      "scoring_phase": "label_loglikelihood",
+      "prompt_template": "Review: {text}\\nSentiment:",
+      "verbalizers": [" negative", " positive"],
+      "verbalizer_order": [0, 1],
+      "likelihood_reduction": "final_position_logprob_of_one_token_verbalizer",
+      "tie_break": "lowest_label_index",
+      "carrier": "strict_json_sample_id_and_two_finite_loglikelihoods",
+      "trusted_reducer": "argmax_then_accuracy"
+    },
+    "max_examples": null,
+    "dataset_recipe": [{
+      "task": "sst2",
+      "hf_id": "nyu-mll/glue",
+      "revision": "bcdcba79d07bc864c1c254ccfcedcce55bcc9a8c",
+      "split": "validation",
+      "config_name": "sst2",
+      "processing": "sst2",
+      "normalization": "acc",
+      "carrier": "frozen_processed_cache"
+    }],
+    "self_check_fixture": {
+      "kind": "sst2",
+      "max_examples": 128,
+      "source": "GLUE SST-2 train public labels"
+    },
+    "dataset_cache": {
+      "relative_path": "assets/datasets/sst2__nyu-mll_glue__bcdcba79d07bc864c1c254ccfcedcce55bcc9a8c__validation.json",
+      "rows": 872
+    }
+  },
+  "failure_score": 0.0,
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "score_weight": 1.0,
+  "proxy_recipe": {
+    "max_examples": null,
+    "dataset_recipe": [
+      {
+        "task": "sst2",
+        "hf_id": "nyu-mll/glue",
+        "revision": "bcdcba79d07bc864c1c254ccfcedcce55bcc9a8c",
+        "split": "train",
+        "config_name": "sst2",
+        "processing": "sst2",
+        "normalization": "acc"
+      }
+    ]
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "problem_id": "relu_feed_forward",
+  "failure_score": 0,
+  "family": "positionwise_channel_transform",
+  "formal_input_panel": {
+    "aggregation_policy": "EQUAL_WEIGHT_DEPTH_THEN_EQUAL_WEIGHT_SOURCE",
+    "depth_selection_policy": "EXPLICIT_SHALLOW_MIDDLE_DEEP_FIRST_MIDDLE_LAST_NO_DUPLICATION",
+    "internal_depth_scoring_input_count": 3,
+    "materialized_source_slots": [
+      "T1-3"
+    ],
+    "panel_schema": "kaco_l2_formal_input_panel_v1",
+    "payload_contract": {
+      "activations.pt": "REQUIRED",
+      "states.pt": "REQUIRED_IFF_BOUNDARY_HAS_STATE",
+      "weights.pt": "REQUIRED_IFF_BOUNDARY_HAS_CHECKPOINT_PARAMETERS"
+    },
+    "schema": "kaco_l2_formal_input_panel_case_declaration_v1",
+    "selected_source_slots": [
+      "T1-3"
+    ],
+    "source_coverage_status": "MATERIALIZED",
+    "source_package_count": 1,
+    "source_packages": [
+      {
+        "asset_package": "opt125m_t1_3_relu_feed_forward_long_prefill_fp16_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "4b606716711968c31b9f103c412ab1d92983279e77f2fa0f3ca97be8921e036e",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "relu_feed_forward",
+          "input_id": "long_prefill",
+          "manifest_sha256": "d1ffbb145daf3e325ea269fade9f1d7a87662786dcb59708afd44f08c4fb9122",
+          "package_id": "opt125m_t1_3_relu_feed_forward_long_prefill_fp16_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "T1-3:facebook-opt-125m:relu-ffn",
+          "states_file_sha256": null,
+          "weights_file_sha256": "f1da156371f4a5531ce772263b4b64dc0487725982ecf5fbb8afa6554ab89512"
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "7182de2afb3ed50a2ec0dc57f264d38da3e8b9f473948a15f837f10e2d1909a0",
+          "status": "PASS"
+        },
+        "package_id": "opt125m_t1_3_relu_feed_forward_long_prefill_fp16_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": true
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": null,
+            "execution_rank": 11,
+            "model_layer_index": 11,
+            "module_path": "model.model.decoder.layers[11].fc1",
+            "stack": null
+          },
+          "middle": {
+            "axis_geometry": null,
+            "execution_rank": 6,
+            "model_layer_index": 6,
+            "module_path": "model.model.decoder.layers[6].fc1",
+            "stack": null
+          },
+          "shallow": {
+            "axis_geometry": null,
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "model.model.decoder.layers[0].fc1",
+            "stack": null
+          }
+        },
+        "source_id": "T1-3:facebook-opt-125m:relu-ffn"
+      }
+    ]
+  },
+  "formal_input_status": "MATERIALIZED",
+  "generator": "frozen_positionwise",
+  "case_id": "long_prefill",
+  "input_kind": "real_slice",
+  "level": "l2",
+  "operation": "relu_feed_forward",
+  "parameters": {
+    "activation_variant": "relu",
+    "operation": "relu_feed_forward"
+  },
+  "recipe": {
+    "compatibility_instance": {
+      "observation_index": 0,
+      "package_id": "opt125m_relu_feed_forward_long_prefill_layer6_bf16_v3",
+      "source_id": "T1-3:facebook-opt-125m:relu-ffn"
+    },
+    "expected_observation_indices": [
+      0,
+      1,
+      2
+    ],
+    "fixture_role": "materialized_observation_bundle_v3",
+    "manifest": "manifest.json",
+    "operation": "relu_feed_forward",
+    "public_proxy": {
+      "dtype": "bfloat16",
+      "formal_scoring_allowed": false,
+      "generator": "frozen_positionwise",
+      "parameters": {
+        "activation_variant": "relu",
+        "batch_size": 1,
+        "hidden_size": 768,
+        "intermediate_size": 3072,
+        "operation": "relu_feed_forward",
+        "out_features": 768,
+        "seq_len": 160
+      },
+      "purpose": "ABI-only debug input; never used for formal baseline or scoring"
+    },
+    "source_packages": [
+      {
+        "asset_package": "opt125m_relu_feed_forward_long_prefill_layer0_bf16_v3",
+        "eligible_layer_rank": 0,
+        "hook_boundary": "OPTDecoderLayer fc1 forward_pre_hook captures the real FFN input after final_layer_norm; fc1 forward output proves exact affine-boundary execution",
+        "model_layer_index": 0,
+        "module_path": "model.model.decoder.layers[0].fc1",
+        "package_id": "opt125m_relu_feed_forward_long_prefill_layer0_bf16_v3",
+        "source_id": "T1-3:facebook-opt-125m:relu-ffn"
+      },
+      {
+        "asset_package": "opt125m_relu_feed_forward_long_prefill_layer6_bf16_v3",
+        "eligible_layer_rank": 6,
+        "hook_boundary": "OPTDecoderLayer fc1 forward_pre_hook captures the real FFN input after final_layer_norm; fc1 forward output proves exact affine-boundary execution",
+        "model_layer_index": 6,
+        "module_path": "model.model.decoder.layers[6].fc1",
+        "package_id": "opt125m_relu_feed_forward_long_prefill_layer6_bf16_v3",
+        "source_id": "T1-3:facebook-opt-125m:relu-ffn"
+      },
+      {
+        "asset_package": "opt125m_relu_feed_forward_long_prefill_layer11_bf16_v3",
+        "eligible_layer_rank": 11,
+        "hook_boundary": "OPTDecoderLayer fc1 forward_pre_hook captures the real FFN input after final_layer_norm; fc1 forward output proves exact affine-boundary execution",
+        "model_layer_index": 11,
+        "module_path": "model.model.decoder.layers[11].fc1",
+        "package_id": "opt125m_relu_feed_forward_long_prefill_layer11_bf16_v3",
+        "source_id": "T1-3:facebook-opt-125m:relu-ffn"
+      }
+    ]
+  },
+  "reference_dtype": "bf16",
+  "runner": "frozen_positionwise_reference",
+  "score_weight": 1,
+  "source": "facebook/opt-125m T1-3 real long prefill forwards; exact layer FFN weights and activations",
+  "track": ""
+}

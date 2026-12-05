@@ -1,0 +1,58 @@
+{
+  "case_id": "projected_rope_gqa_prefill",
+  "family": "pairwise_interaction",
+  "input_id": "separate_qkv_gqa",
+  "internal_depth_scoring_input_count": 9,
+  "packages": [
+    {
+      "activations_file_sha256": "90c2f89e3f810242a4f2add66207610ade75f11ddaa5b696a8d5a856e9822b70",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "projected_rope_gqa_prefill",
+      "input_id": "separate_qkv_gqa",
+      "manifest_sha256": "3da289607b68a20230229a2278baa15cf2fb3e0a1c0747cb1a2509c29d00fa22",
+      "package_id": "voxtral_a2_projected_rope_gqa_prefill_separate_qkv_gqa_bf16_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "A2:mistralai-Voxtral-Mini-3B-2507:projected_rope_gqa_prefill:separate_qkv_gqa",
+      "states_file_sha256": null,
+      "weights_file_sha256": "cf5e0a0fb8c3f73f2a5d66dc888774ee034e6d7c9a9803b4a14afb7f714b02de"
+    },
+    {
+      "activations_file_sha256": "3f2e10947df686f2c882fd164835046f60a5683b562bb944cfcfd3d429263ff9",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "projected_rope_gqa_prefill",
+      "input_id": "separate_qkv_gqa",
+      "manifest_sha256": "a31290e03f4c157fd5700e65e523f71838dafbc50967d5376bb76735aedd80c6",
+      "package_id": "mistral7b_t4_2_projected_rope_gqa_prefill_separate_qkv_gqa_bf16_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "T4-2:mistralai-Mistral-7B-v0.1:projected_rope_gqa_prefill:separate_qkv_gqa",
+      "states_file_sha256": null,
+      "weights_file_sha256": "d7662de43e998959220b8252acf6dc4f809f81c35eb00b9d712b98c6701f4ad3"
+    },
+    {
+      "activations_file_sha256": "34709580a3703c44d5af1c8bccf7eaa872153156de5256876ca55192ba2fddc3",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "projected_rope_gqa_prefill",
+      "input_id": "separate_qkv_gqa",
+      "manifest_sha256": "049f047b64f0e70482b3c94e4848f42425a25fdc5ea15b1689fafded16e7686a",
+      "package_id": "longvila_vd1_projected_rope_gqa_prefill_separate_qkv_gqa_fp16_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "VD1:LongVILA-1.5B-256f:projected_rope_gqa_prefill:separate_qkv_gqa",
+      "states_file_sha256": null,
+      "weights_file_sha256": "daab5a1d9c1066c3bf2dc6ceffff1085822fdb093cd6651041ade8a2df3e3404"
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 3
+}

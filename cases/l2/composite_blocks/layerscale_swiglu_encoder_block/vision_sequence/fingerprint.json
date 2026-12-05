@@ -1,0 +1,26 @@
+{
+  "case_id": "layerscale_swiglu_encoder_block",
+  "family": "composite_blocks",
+  "input_id": "vision_sequence",
+  "internal_depth_scoring_input_count": 3,
+  "packages": [
+    {
+      "activations_file_sha256": "44971640b4946fcbc224912f18f83e3625824ed731a037a071f84122b7b3edf7",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "layerscale_swiglu_encoder_block",
+      "input_id": "vision_sequence",
+      "manifest_sha256": "68546f469b18bb171a5c5bf67e38de47e7307abbc2667967c41c7b15ac98a9fd",
+      "package_id": "dinov2_v4_layerscale_swiglu_encoder_block_vision_sequence_fp32_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "V4:DINOv2-Giant:layerscale_swiglu_encoder_block",
+      "states_file_sha256": null,
+      "weights_file_sha256": "fe7111871d87f9363f4031907b7ee52558712827a50c5fdad8b4028332db23a0"
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 1
+}

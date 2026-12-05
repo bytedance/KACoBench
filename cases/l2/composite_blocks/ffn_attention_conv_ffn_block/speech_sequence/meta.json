@@ -1,0 +1,109 @@
+{
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "problem_id": "ffn_attention_conv_ffn_block",
+  "failure_score": 0.0,
+  "family": "composite_blocks",
+  "formal_input_panel": {
+    "aggregation_policy": "EQUAL_WEIGHT_DEPTH_THEN_EQUAL_WEIGHT_SOURCE",
+    "depth_selection_policy": "EXPLICIT_SHALLOW_MIDDLE_DEEP_FIRST_MIDDLE_LAST_NO_DUPLICATION",
+    "internal_depth_scoring_input_count": 3,
+    "materialized_source_slots": [
+      "A3"
+    ],
+    "panel_schema": "kaco_l2_formal_input_panel_v1",
+    "payload_contract": {
+      "activations.pt": "REQUIRED",
+      "states.pt": "REQUIRED_IFF_BOUNDARY_HAS_STATE",
+      "weights.pt": "REQUIRED_IFF_BOUNDARY_HAS_CHECKPOINT_PARAMETERS"
+    },
+    "schema": "kaco_l2_formal_input_panel_case_declaration_v1",
+    "selected_source_slots": [
+      "A3"
+    ],
+    "source_coverage_status": "MATERIALIZED",
+    "source_package_count": 1,
+    "source_packages": [
+      {
+        "asset_package": "seamless_a3_ffn_attention_conv_ffn_block_speech_sequence_fp32_v1_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "4093ade4dfaa9021171432768dd3418df880622b0116f2c578dd696513b46464",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "ffn_attention_conv_ffn_block",
+          "input_id": "speech_sequence",
+          "manifest_sha256": "b1a39e38ad844334918188b449c9fa074958c9f3931bc1045dbc97b545aed5a4",
+          "package_id": "seamless_a3_ffn_attention_conv_ffn_block_speech_sequence_fp32_v1_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "A3:seamless-m4t-v2-large:ffn_attention_conv_ffn_block:speech_sequence",
+          "states_file_sha256": null,
+          "weights_file_sha256": "8d53e4f02bba14b8751c70942d682654e675ed71bfffa317fd24c1b6dddf9fe9"
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "58d3c2424d1ab2cac485791b3df10be49b7bd5c1f5cdc0f22800b2b6386dee6f",
+          "status": "PASS"
+        },
+        "package_id": "seamless_a3_ffn_attention_conv_ffn_block_speech_sequence_fp32_v1_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": true
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": "speech_sequence",
+            "execution_rank": 23,
+            "model_layer_index": 23,
+            "module_path": "speech_encoder.encoder.layers.23",
+            "stack": "encoder"
+          },
+          "middle": {
+            "axis_geometry": "speech_sequence",
+            "execution_rank": 12,
+            "model_layer_index": 12,
+            "module_path": "speech_encoder.encoder.layers.12",
+            "stack": "encoder"
+          },
+          "shallow": {
+            "axis_geometry": "speech_sequence",
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "speech_encoder.encoder.layers.0",
+            "stack": "encoder"
+          }
+        },
+        "source_id": "A3:seamless-m4t-v2-large:ffn_attention_conv_ffn_block:speech_sequence"
+      }
+    ]
+  },
+  "formal_input_status": "MATERIALIZED",
+  "generator": "frozen_structural",
+  "case_id": "speech_sequence",
+  "input_kind": "random",
+  "level": "l2",
+  "operation": "ffn_attention_conv_ffn_block",
+  "parameters": {
+    "batch_size": 2,
+    "heads": 4,
+    "hidden_size": 32,
+    "intermediate_size": 64,
+    "kernel_size": 31,
+    "norm_eps": 1e-05,
+    "operation": "ffn_attention_conv_ffn_block",
+    "seq_len": 40
+  },
+  "reference_dtype": "bf16",
+  "runner": "frozen_structural_reference",
+  "score_weight": 1.0,
+  "seed": 2823,
+  "source": "SeamlessM4T v2 left-causal Conformer architecture proxy",
+  "track": ""
+}

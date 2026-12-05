@@ -1,0 +1,26 @@
+{
+  "case_id": "channelwise_state_scan",
+  "family": "persistent_state_update",
+  "input_id": "input_dependent_channel_scan",
+  "internal_depth_scoring_input_count": 3,
+  "packages": [
+    {
+      "activations_file_sha256": "62d864eca69cce4efc42f21a8321040335fac9afb51a4363ae99eccb60e8f870",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "channelwise_state_scan",
+      "input_id": "input_dependent_channel_scan",
+      "manifest_sha256": "cc41f05936b071c502d143718ac9d4895cbf1c72cab172b5cd395516c63ccd52",
+      "package_id": "mamba1_t1_2_channelwise_state_scan_input_dependent_channel_scan_fp16_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "T1-2:state-spaces/mamba-2.8b:channelwise_state_scan",
+      "states_file_sha256": "adfa67d9e3d75852182dd16acbf75657aff11e95f3d08ff186fc4c43d9d99d7b",
+      "weights_file_sha256": "bfdda5d1d99010036dea74839b9072753d1a9265b26c74507a24f0bf0ca05502"
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 1
+}

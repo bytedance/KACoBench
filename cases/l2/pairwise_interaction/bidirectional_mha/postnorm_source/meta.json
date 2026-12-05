@@ -1,0 +1,248 @@
+{
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "problem_id": "bidirectional_mha",
+  "failure_score": 0.0,
+  "family": "pairwise_interaction",
+  "formal_input_panel": {
+    "aggregation_policy": "EQUAL_WEIGHT_DEPTH_THEN_EQUAL_WEIGHT_SOURCE",
+    "depth_selection_policy": "EXPLICIT_SHALLOW_MIDDLE_DEEP_FIRST_MIDDLE_LAST_NO_DUPLICATION",
+    "internal_depth_scoring_input_count": 6,
+    "materialized_source_slots": [
+      "B1",
+      "T6"
+    ],
+    "panel_schema": "kaco_l2_formal_input_panel_v1",
+    "payload_contract": {
+      "activations.pt": "REQUIRED",
+      "states.pt": "REQUIRED_IFF_BOUNDARY_HAS_STATE",
+      "weights.pt": "REQUIRED_IFF_BOUNDARY_HAS_CHECKPOINT_PARAMETERS"
+    },
+    "schema": "kaco_l2_formal_input_panel_case_declaration_v1",
+    "selected_source_slots": [
+      "B1",
+      "T6"
+    ],
+    "source_coverage_status": "MATERIALIZED",
+    "source_package_count": 2,
+    "source_packages": [
+      {
+        "asset_package": "dnabert_module_bidirectional_mha_postnorm_source_fp32_v2_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "436539784e970d1ea4b84999d48824bd4dda76c86578064d4ed2d253bac97068",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "bidirectional_mha",
+          "input_id": "postnorm_source",
+          "manifest_sha256": "333e1f7543d75e955104dd5bd143cd1c00c555faa8869d023e2a1fff35b74864",
+          "package_id": "dnabert_module_bidirectional_mha_postnorm_source_fp32_v2_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "B1:DNA_bert_3:bidirectional_mha:separate_qkv",
+          "states_file_sha256": null,
+          "weights_file_sha256": "4d3ea54b7598654bab65c696d730535d021b9a4b9d8276a20c567ede308a6546"
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "ea6087fe4a8c597fd383a102485075f226465f046668eab18cf050e8f80335d4",
+          "status": "PASS"
+        },
+        "package_id": "dnabert_module_bidirectional_mha_postnorm_source_fp32_v2_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": true
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": null,
+            "execution_rank": 11,
+            "model_layer_index": 11,
+            "module_path": "bert.encoder.layer.11.attention.self",
+            "stack": null
+          },
+          "middle": {
+            "axis_geometry": null,
+            "execution_rank": 6,
+            "model_layer_index": 6,
+            "module_path": "bert.encoder.layer.6.attention.self",
+            "stack": null
+          },
+          "shallow": {
+            "axis_geometry": null,
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "bert.encoder.layer.0.attention.self",
+            "stack": null
+          }
+        },
+        "source_id": "B1:DNA_bert_3:bidirectional_mha:separate_qkv"
+      },
+      {
+        "asset_package": "bge_t6_module_bidirectional_mha_postnorm_source_fp32_v1_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "7cc4d7ab80c7674ce65a4f692bd491b004adff4c1eaf6b3214c759574adb1be6",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "bidirectional_mha",
+          "input_id": "postnorm_source",
+          "manifest_sha256": "7b5db024363302473c80c9640d5c17f6ff23cace434d905381d5b9b9e9d6a57d",
+          "package_id": "bge_t6_module_bidirectional_mha_postnorm_source_fp32_v1_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "T6:BGE-reranker-large:bidirectional_mha:separate_qkv",
+          "states_file_sha256": null,
+          "weights_file_sha256": "8509707f8ba5b2ab4db26429797ce87ff16b9a72a2568a6e2d6b0eb868cd2ccb"
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "8745eb9c4c4f88d970f2134103f00ae24d32724dfcc2867ecca21091dd98da01",
+          "status": "PASS"
+        },
+        "package_id": "bge_t6_module_bidirectional_mha_postnorm_source_fp32_v1_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": true
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": null,
+            "execution_rank": 23,
+            "model_layer_index": 23,
+            "module_path": "roberta.encoder.layer.23.attention.self",
+            "stack": null
+          },
+          "middle": {
+            "axis_geometry": null,
+            "execution_rank": 12,
+            "model_layer_index": 12,
+            "module_path": "roberta.encoder.layer.12.attention.self",
+            "stack": null
+          },
+          "shallow": {
+            "axis_geometry": null,
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "roberta.encoder.layer.0.attention.self",
+            "stack": null
+          }
+        },
+        "source_id": "T6:BGE-reranker-large:bidirectional_mha:separate_qkv"
+      }
+    ]
+  },
+  "formal_input_status": "MATERIALIZED",
+  "generator": "frozen_pairwise",
+  "case_id": "postnorm_source",
+  "input_kind": "real_slice",
+  "level": "l2",
+  "operation": "bidirectional_mha",
+  "parameters": {
+    "operation": "bidirectional_mha"
+  },
+  "recipe": {
+    "compatibility_instance": {
+      "observation_index": 0,
+      "package_id": "dnabert_module_bidirectional_mha_postnorm_source_layer6_fp32_v2",
+      "source_id": "B1:DNA_bert_3:bidirectional_mha:separate_qkv"
+    },
+    "expected_observation_indices": [
+      0,
+      1,
+      2
+    ],
+    "fixture_role": "materialized_observation_bundle_v3",
+    "manifest": "manifest.json",
+    "operation": "bidirectional_mha",
+    "public_proxy": {
+      "dtype": "float32",
+      "formal_scoring_allowed": false,
+      "generator": "frozen_pairwise",
+      "parameters": {
+        "batch_size": 1,
+        "head_dim": 16,
+        "heads": 4,
+        "hidden_size": 64,
+        "input_profile": "plain",
+        "operation": "bidirectional_mha",
+        "seq_len": 16
+      },
+      "purpose": "ABI-only debug input; never used for formal baseline or scoring"
+    },
+    "source_packages": [
+      {
+        "asset_package": "dnabert_module_bidirectional_mha_postnorm_source_layer0_fp32_v2",
+        "eligible_layer_rank": 0,
+        "hook_boundary": "raw post-norm BERT layer hidden states through three independent biased Q/K/V projections, bidirectional attention and the biased attention output projection; output before dropout, residual addition and post-attention LayerNorm",
+        "model_layer_index": 0,
+        "module_path": "bert.encoder.layer.0.attention.self",
+        "package_id": "dnabert_module_bidirectional_mha_postnorm_source_layer0_fp32_v2",
+        "source_id": "B1:DNA_bert_3:bidirectional_mha:separate_qkv"
+      },
+      {
+        "asset_package": "dnabert_module_bidirectional_mha_postnorm_source_layer6_fp32_v2",
+        "eligible_layer_rank": 6,
+        "hook_boundary": "raw post-norm BERT layer hidden states through three independent biased Q/K/V projections, bidirectional attention and the biased attention output projection; output before dropout, residual addition and post-attention LayerNorm",
+        "model_layer_index": 6,
+        "module_path": "bert.encoder.layer.6.attention.self",
+        "package_id": "dnabert_module_bidirectional_mha_postnorm_source_layer6_fp32_v2",
+        "source_id": "B1:DNA_bert_3:bidirectional_mha:separate_qkv"
+      },
+      {
+        "asset_package": "dnabert_module_bidirectional_mha_postnorm_source_layer11_fp32_v2",
+        "eligible_layer_rank": 11,
+        "hook_boundary": "raw post-norm BERT layer hidden states through three independent biased Q/K/V projections, bidirectional attention and the biased attention output projection; output before dropout, residual addition and post-attention LayerNorm",
+        "model_layer_index": 11,
+        "module_path": "bert.encoder.layer.11.attention.self",
+        "package_id": "dnabert_module_bidirectional_mha_postnorm_source_layer11_fp32_v2",
+        "source_id": "B1:DNA_bert_3:bidirectional_mha:separate_qkv"
+      },
+      {
+        "asset_package": "bge_t6_module_bidirectional_mha_postnorm_source_layer0_fp32_v1",
+        "eligible_layer_rank": 0,
+        "hook_boundary": "raw XLM-RoBERTa layer input through separate biased Q/K/V projections, padding-masked global bidirectional attention and biased attention.output.dense; output before dropout, residual addition and the first post-LayerNorm",
+        "model_layer_index": 0,
+        "module_path": "roberta.encoder.layer.0.attention.self",
+        "package_id": "bge_t6_module_bidirectional_mha_postnorm_source_layer0_fp32_v1",
+        "source_id": "T6:BGE-reranker-large:bidirectional_mha:separate_qkv"
+      },
+      {
+        "asset_package": "bge_t6_module_bidirectional_mha_postnorm_source_layer12_fp32_v1",
+        "eligible_layer_rank": 12,
+        "hook_boundary": "raw XLM-RoBERTa layer input through separate biased Q/K/V projections, padding-masked global bidirectional attention and biased attention.output.dense; output before dropout, residual addition and the first post-LayerNorm",
+        "model_layer_index": 12,
+        "module_path": "roberta.encoder.layer.12.attention.self",
+        "package_id": "bge_t6_module_bidirectional_mha_postnorm_source_layer12_fp32_v1",
+        "source_id": "T6:BGE-reranker-large:bidirectional_mha:separate_qkv"
+      },
+      {
+        "asset_package": "bge_t6_module_bidirectional_mha_postnorm_source_layer23_fp32_v1",
+        "eligible_layer_rank": 23,
+        "hook_boundary": "raw XLM-RoBERTa layer input through separate biased Q/K/V projections, padding-masked global bidirectional attention and biased attention.output.dense; output before dropout, residual addition and the first post-LayerNorm",
+        "model_layer_index": 23,
+        "module_path": "roberta.encoder.layer.23.attention.self",
+        "package_id": "bge_t6_module_bidirectional_mha_postnorm_source_layer23_fp32_v1",
+        "source_id": "T6:BGE-reranker-large:bidirectional_mha:separate_qkv"
+      }
+    ]
+  },
+  "reference_dtype": "fp32",
+  "runner": "frozen_pairwise_reference",
+  "score_weight": 1.0,
+  "source": "B1 DNABERT, T6 BGE reranker, and any separately declared sources; the complete frozen L3 phase precision context and manifest geometry of each source package are authoritative",
+  "track": ""
+}

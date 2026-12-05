@@ -1,0 +1,95 @@
+{
+  "artifact_kind": "dataset_asset_manifest",
+  "candidate_pool": {
+    "bm25": {
+      "b": 0.4,
+      "fields": {
+        "contents": 1.0,
+        "title": 1.0
+      },
+      "k1": 0.9
+    },
+    "frozen_top_k": 100,
+    "generator": "BEIR v1.0.1 paper-era Pyserini Docker recipe",
+    "index_collection": "JsonCollection + DefaultLuceneDocumentGenerator",
+    "index_options": [
+      "storeRaw",
+      "storePositions",
+      "storeDocvectors",
+      "porter",
+      "remove stopwords"
+    ],
+    "pyserini_version": "0.12.0"
+  },
+  "dataset_key": "beir_trec_covid_anserini_bm25_top100",
+  "license": {
+    "beir_code_spdx": "Apache-2.0",
+    "hf_dataset_card_spdx": "CC-BY-SA-4.0"
+  },
+  "processed": {
+    "input": {
+      "contains_labels": false,
+      "relative_path": "trec_covid_rerank_inputs.jsonl",
+      "rows": 5000,
+      "schema": {
+        "document_text": "str",
+        "pair_id": "int",
+        "query_text": "str"
+      }
+    },
+    "reference": {
+      "evaluator_only": true,
+      "relative_path": "trec_covid_rerank_references.jsonl",
+      "rows": 5000,
+      "schema": {
+        "candidate_rank": "1..100",
+        "document_id": "opaque str",
+        "pair_id": "int",
+        "query_id": "opaque str",
+        "relevance_grade": "0|1|2"
+      }
+    }
+  },
+  "schema_version": 1,
+  "selection": {
+    "document_text_rule": "(title + ' ' + text).strip(), matching BEIR Rerank",
+    "headline_metric": "nDCG@10 after cross-encoder reranking",
+    "negative_qrel_rule": "official -1 and unjudged grades map to nonrelevant grade 0 inside the frozen pool",
+    "rule": "all 50 test queries; exact Anserini BM25 ranks 1..100 for each query",
+    "selected_pairs": 5000,
+    "selected_queries": 50,
+    "public_self_check": "first 5 query groups (500 pairs), excluded from formal scoring",
+    "formal_scoring": "remaining 45 query groups (4500 pairs)"
+  },
+  "source": {
+    "config": "trec-covid",
+    "corpus_and_queries_revision": "7e16fde3016c639c7f856e803f4bab92645562c4",
+    "files": [
+      {
+        "path": "corpus.parquet",
+        "url": "https://huggingface.co/datasets/BeIR/trec-covid/resolve/7e16fde3016c639c7f856e803f4bab92645562c4/corpus/corpus-00000-of-00001.parquet?download=true"
+      },
+      {
+        "path": "queries.parquet",
+        "url": "https://huggingface.co/datasets/BeIR/trec-covid/resolve/7e16fde3016c639c7f856e803f4bab92645562c4/queries/queries-00000-of-00001.parquet?download=true"
+      },
+      {
+        "path": "qrels.test.tsv",
+        "url": "https://huggingface.co/datasets/BeIR/trec-covid-qrels/resolve/532ac68ee6756ac22c9346eebf65bd3c6a042e10/test.tsv?download=true"
+      },
+      {
+        "path": "corpus.README.md",
+        "url": "https://huggingface.co/datasets/BeIR/trec-covid/resolve/7e16fde3016c639c7f856e803f4bab92645562c4/README.md?download=true"
+      },
+      {
+        "path": "qrels.README.md",
+        "url": "https://huggingface.co/datasets/BeIR/trec-covid-qrels/resolve/532ac68ee6756ac22c9346eebf65bd3c6a042e10/README.md?download=true"
+      }
+    ],
+    "qrels_revision": "532ac68ee6756ac22c9346eebf65bd3c6a042e10",
+    "release": "v1.0.1",
+    "repository": "https://github.com/beir-cellar/beir",
+    "revision": "c3334fd5b336dba03c5e3e605a82fcfb1bdf667d",
+    "split": "test"
+  }
+}

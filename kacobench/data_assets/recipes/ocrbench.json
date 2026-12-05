@@ -1,0 +1,22 @@
+{
+  "hf_revision": "92a54bd1384387c178d5a07140a2d85e0a3d12e1",
+  "official_revision": "c07fedbb47dfcaef2e03b642718d4c2205625fbf",
+  "sources": {
+    "mirror": {
+      "path": "test.parquet",
+      "url": "https://huggingface.co/datasets/echo840/OCRBench/resolve/92a54bd1384387c178d5a07140a2d85e0a3d12e1/data/test-00000-of-00001.parquet"
+    },
+    "official_json": {
+      "path": "OCRBench.json",
+      "url": "https://raw.githubusercontent.com/qywh2023/OCRbench/c07fedbb47dfcaef2e03b642718d4c2205625fbf/OCRBench/OCRBench/OCRBench.json"
+    },
+    "official_evaluator": {
+      "path": "example.py",
+      "url": "https://raw.githubusercontent.com/qywh2023/OCRbench/c07fedbb47dfcaef2e03b642718d4c2205625fbf/OCRBench/example.py"
+    },
+    "license": {
+      "path": "LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/qywh2023/OCRbench/c07fedbb47dfcaef2e03b642718d4c2205625fbf/LICENSE.txt"
+    }
+  }
+}

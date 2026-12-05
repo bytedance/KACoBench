@@ -1,0 +1,15 @@
+{
+  "hf_id": "merve/scene_parse_150",
+  "revision": "b83d71b405b381bc5e495f7d497fb844a8de5ffc",
+  "files": {
+    "README.md": {
+      "repo_path": "README.md"
+    },
+    "train-00000.parquet": {
+      "repo_path": "data/train-00000-of-00002.parquet"
+    },
+    "validation.parquet": {
+      "repo_path": "data/validation-00000-of-00001.parquet"
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "problem_id": "gpt_neo_2_7b_arc_challenge",
+  "case_id": "arc_challenge_official_test",
+  "slot": "T2-2",
+  "level": "l3",
+  "family": "text",
+  "input_kind": "real_checkpoint",
+  "quality_mode": "task_accuracy",
+  "metric_direction": "higher_is_better",
+  "runner": "causal_lm_config_reference",
+  "generator": null,
+  "seed": 20260820,
+  "reference_dtype": "fp32",
+  "parameters": {
+    "model_config": {
+      "config_id": "gpt_neo_2_7b",
+      "model_family": "gpt_neo",
+      "architecture": "GPTNeoForCausalLM"
+    },
+    "batch_size": 1,
+    "seq_len": 0,
+    "phase": "prefill_loglikelihood"
+  },
+  "model_recipe": {
+    "model": "EleutherAI/gpt-neo-2.7B",
+    "revision": "e24fa291132763e59f4a5422741b424fb5d59056",
+    "dtype": "fp32",
+    "trust_remote_code": false
+  },
+  "eval": {
+    "tasks": ["arc_challenge"],
+    "protocol": {
+      "shots": 0,
+      "prepend_bos": false,
+      "target_delimiter": " ",
+      "metric": "acc_norm"
+    },
+    "max_examples": null,
+    "dataset_recipe": [
+      {
+        "task": "arc_challenge",
+        "hf_id": "allenai/ai2_arc",
+        "revision": "210d026faf9955653af8916fad021475a3f00453",
+        "split": "test",
+        "config_name": "ARC-Challenge",
+        "processing": "arc_challenge",
+        "normalization": "acc_norm",
+        "carrier": "frozen_processed_cache"
+      }
+    ],
+    "final_panel": {
+      "final_panel_size": 1172,
+      "panel_selection_rule": "retain all 1,172 ARC-Challenge official test rows in source order",
+      "selection_by_task": {"arc_challenge": 1172}
+    }
+  },
+  "proxy_recipe": {
+    "max_examples": 16,
+    "dataset_recipe": [
+      {
+        "task": "arc_challenge",
+        "hf_id": "allenai/ai2_arc",
+        "revision": "210d026faf9955653af8916fad021475a3f00453",
+        "split": "train",
+        "config_name": "ARC-Challenge",
+        "processing": "arc_challenge",
+        "normalization": "acc_norm",
+        "carrier": "frozen_processed_cache"
+      }
+    ]
+  },
+  "failure_score": 0.0,
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "score_weight": 1.0
+}

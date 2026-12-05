@@ -1,0 +1,99 @@
+{
+  "problem_id": "mistral_gsm8k_joint",
+  "case_id": "gsm8k_test_full_1319",
+  "slot": "T4-2",
+  "level": "l3",
+  "family": "text",
+  "input_kind": "real_checkpoint",
+  "quality_mode": "task_accuracy",
+  "metric_direction": "higher_is_better",
+  "runner": "frozen_text_generation_reference",
+  "generator": null,
+  "seed": 20260820,
+  "reference_dtype": "bf16",
+  "parameters": {
+    "model_config": {
+      "config_id": "mistral_7b_v0_1",
+      "model_family": "mistral",
+      "task": "frozen_text_generation",
+      "generation": {
+        "do_sample": false,
+        "num_beams": 1,
+        "max_new_tokens": 256
+      }
+    },
+    "batch_size": 1,
+    "seq_len": 0,
+    "phase": "joint",
+    "phase_kind": "composite",
+    "phase_protocol": "autoregressive_joint_v1",
+    "state_visibility": "candidate_private"
+  },
+  "model_recipe": {
+    "model": "mistralai/Mistral-7B-v0.1",
+    "revision": "27d67f1b5f57dc0953326b2601d68371d40ea8da",
+    "dtype": "bf16",
+    "trust_remote_code": false
+  },
+  "eval": {
+    "tasks": [
+      "frozen_text_generation"
+    ],
+    "max_examples": null,
+    "self_check_fixture": {
+      "combined_file": "gsm8k__openai_gsm8k__740312add88f781978c0658806c59bc2815b9866__train.json",
+      "max_examples": 4
+    },
+    "text_runtime": {
+      "implementation_priority": "KACo existing public fixed 8-shot GSM8K prompt and final-number reducer",
+      "asset_subdir": ".",
+      "combined_leaf": {
+        "relative_path": "gsm8k__openai_gsm8k__740312add88f781978c0658806c59bc2815b9866__test.json",
+        "rows": 1319
+      },
+      "id_prefix": "gsm8k_test",
+      "reference_field": "gold_answer",
+      "prompt_id": "gsm8k_kaco_8shot_v1",
+      "metric": "gsm8k_normalized_exact_match",
+      "generation": {
+        "do_sample": false,
+        "num_beams": 1,
+        "max_new_tokens": 256
+      },
+      "primitive_carrier": "strict_json_sample_id_text_v1",
+      "trusted_scorer": "kacobench.evaluation.l3.frozen_text_generation.trusted_reduce_text"
+    },
+    "final_panel": {
+      "final_panel_size": 28,
+      "panel_selection_rule": "first 28 GSM8K test rows in the frozen official source order",
+      "loader_max_examples": 28
+    },
+    "dataset_preparation": [
+      {
+        "recipe": {
+          "task": "gsm8k",
+          "hf_id": "openai/gsm8k",
+          "revision": "740312add88f781978c0658806c59bc2815b9866",
+          "split": "test",
+          "config_name": "main",
+          "processing": "gsm8k"
+        },
+        "max_examples": null
+      },
+      {
+        "recipe": {
+          "task": "gsm8k",
+          "hf_id": "openai/gsm8k",
+          "revision": "740312add88f781978c0658806c59bc2815b9866",
+          "split": "train",
+          "config_name": "main",
+          "processing": "gsm8k"
+        },
+        "max_examples": 128
+      }
+    ]
+  },
+  "failure_score": 0.0,
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "score_weight": 1.0
+}

@@ -1,0 +1,26 @@
+{
+  "case_id": "prenorm_gelu_encoder_layer",
+  "family": "composite_blocks",
+  "input_id": "separate_qkv_all_bias",
+  "internal_depth_scoring_input_count": 3,
+  "packages": [
+    {
+      "activations_file_sha256": "5e67d0123040d13dd2777a8bb4628c15df43ce260f7bff47505f6f7a951b4c57",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "prenorm_gelu_encoder_layer",
+      "input_id": "separate_qkv_all_bias",
+      "manifest_sha256": "66d30b66fa65be7bf9b5f41a2f995bc63d1f4e464f1461788c420f4095f8ce0f",
+      "package_id": "esm1v_b2_prenorm_gelu_encoder_layer_separate_qkv_all_bias_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "B2:esm1v_t33_650M_UR90S_1:prenorm_gelu_encoder_layer:separate_qkv_all_bias",
+      "states_file_sha256": null,
+      "weights_file_sha256": "bb80f5f5def0de264e83e79f48e9fcd731346e1035dc18bf6acc6211fd4e2f84"
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 1
+}

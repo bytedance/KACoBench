@@ -1,0 +1,58 @@
+{
+  "case_id": "multi_head_decode",
+  "family": "pairwise_interaction",
+  "input_id": "long_kv",
+  "internal_depth_scoring_input_count": 9,
+  "packages": [
+    {
+      "activations_file_sha256": "1d803e1e16af3174b0f0da75e906464b9628934546c94d0dda7b3d0d13888a21",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "multi_head_decode",
+      "input_id": "long_kv",
+      "manifest_sha256": "97f0bd9d2d24e85cd9ab51a4a5f15307647de0bcb268678d809d7f3ef1d142c6",
+      "package_id": "whisper_a1_multi_head_decode_long_kv_fp16_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "A1:Whisper-large-v3:multi_head_decode:long_kv",
+      "states_file_sha256": null,
+      "weights_file_sha256": null
+    },
+    {
+      "activations_file_sha256": "7414a7fb424beff085bbf1bbb42a4989d50636112db08ad4a0c2b9abf41821db",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "multi_head_decode",
+      "input_id": "long_kv",
+      "manifest_sha256": "b7db4eb4b1ffe1f0c4388323cf2bb472a49d3eb06b7e4781d68ab981716a3a11",
+      "package_id": "qwen18_multi_head_decode_long_bf16_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "T3-2:Qwen-Qwen-1_8B:multi_head_decode_long",
+      "states_file_sha256": null,
+      "weights_file_sha256": null
+    },
+    {
+      "activations_file_sha256": "e9d8119192c7fae0863b71a6bbf992b0818a1ad91cdb469d0f4c97a9a7ef061e",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "multi_head_decode",
+      "input_id": "long_kv",
+      "manifest_sha256": "31f780135d590d226a844fe01db639157df12b8d552f662e7559edb4390ef1d1",
+      "package_id": "deepseek_vl_v1_multi_head_decode_long_bf16_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "V1:deepseek-ai-deepseek-vl-1.3b-base:multi_head_decode_long",
+      "states_file_sha256": null,
+      "weights_file_sha256": null
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 3
+}

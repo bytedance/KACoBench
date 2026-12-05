@@ -1,0 +1,26 @@
+{
+  "case_id": "routed_expert_mixture_with_shared_branch",
+  "family": "conditional_routing",
+  "input_id": "top6_nonrenormalized_packed_shared",
+  "internal_depth_scoring_input_count": 3,
+  "packages": [
+    {
+      "activations_file_sha256": "1c41eee09f1e5fcbf4884002311895798aebed5776aef0701f5745a0e3e8d3d4",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "routed_expert_mixture_with_shared_branch",
+      "input_id": "top6_nonrenormalized_packed_shared",
+      "manifest_sha256": "21b200889bb963cc7c01cfea610693e641400a815b5e42f91173a0e52a14c8ac",
+      "package_id": "deepseek_ocr_m1_1_routed_expert_mixture_with_shared_branch_top6_nonrenormalized_packed_shared_mixed_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "M1-1:DeepSeek-OCR:routed_expert_mixture_with_shared_branch:top6_nonrenormalized_packed_shared",
+      "states_file_sha256": null,
+      "weights_file_sha256": "5c656963b08fb19ff53ab38b1cf8ab5a7498184681d6be4be68e30e096957b07"
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 1
+}

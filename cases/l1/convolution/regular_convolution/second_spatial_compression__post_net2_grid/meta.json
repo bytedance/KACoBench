@@ -1,0 +1,313 @@
+{
+  "schema_version": 3,
+  "artifact_kind": "kaco_l1_case",
+  "level": "l1",
+  "family": "Convolution",
+  "problem_id": "regular_convolution",
+  "case_id": "second_spatial_compression__post_net2_grid",
+  "semantic_role": "second_spatial_compression",
+  "title": "DeepSeek-OCR second 3x3 stride-2 spatial compression — post_net2_grid",
+  "public_operation": "Y[co] = sum_{ci,j} W[co,ci,j] * Xpad[ci, stride*.+j] (regular cross-channel convolution; groups=1)",
+  "tensor_boundary": "the same instance's direct CV-R02 convolution output X[1,512,16,16] and fixed W[1024,512,3,3] into net_3 Conv2d stride 2 pad 1; no activation or normalization intervenes",
+  "dtype": "bfloat16",
+  "shape": {
+    "shape_id": "post_net2_grid",
+    "batch": 1,
+    "channels": 512,
+    "height": 16,
+    "width": 16
+  },
+  "numerical_and_structural_contract": {
+    "input": {
+      "generator": {
+        "kind": "chained_from_cv_r02",
+        "upstream_input_id": "CV-R02",
+        "parameter_provenance": "benchmark_materialization_choice",
+        "source_supported_properties": [
+          "X is the direct output of the same generated CV-R02 convolution with no intervening transform"
+        ],
+        "evidence": [
+          {
+            "paper": "DeepSeek-OCR",
+            "url": "https://arxiv.org/abs/2510.18234",
+            "claim": "net_3 directly consumes net_2 output",
+            "qualification": "exact source dataflow; X is never independently sampled"
+          }
+        ]
+      },
+      "weight": {
+        "kind": "iid_uniform_dense",
+        "half_range": "sqrt(1/(Cin*Kh*Kw))",
+        "fixed_for_operator": true,
+        "properties": [
+          "cross_channel",
+          "zero_centered",
+          "symmetric",
+          "fully_dense",
+          "not_low_rank"
+        ],
+        "parameter_provenance": "benchmark_materialization_choice",
+        "evidence": [
+          {
+            "paper": "Delving Deep into Rectifiers",
+            "url": "https://arxiv.org/abs/1502.01852",
+            "claim": "fan-in variance scaling motivates a scale-normalized dense kernel generator",
+            "qualification": "uniform law/constant are benchmark choices; no checkpoint histogram is claimed"
+          }
+        ]
+      },
+      "convolution": {
+        "kind": "regular_2d",
+        "in_channels": 512,
+        "out_channels": 1024,
+        "groups": 1,
+        "kernel_size": [
+          3,
+          3
+        ],
+        "stride": [
+          2,
+          2
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "padding_mode": "symmetric_zeros",
+        "padding": [
+          1,
+          1
+        ],
+        "bias": false,
+        "structure_provenance": "exact_source_operator",
+        "source_operator": "DeepSeek-OCR net_3 = Conv2d(512,1024,3,stride=2,padding=1,bias=False); source dataflow is x2=net_2(x), x3=net_3(x2.clone())"
+      }
+    },
+    "case": {}
+  },
+  "operand_visibility": {
+    "fixed_build_time": [
+      "weight",
+      "bias",
+      "spatial_rank",
+      "conv_spec"
+    ],
+    "runtime": [
+      "x"
+    ]
+  },
+  "evidence": {
+    "shape": {
+      "l3_case": "cases/l3/multimodal/deepseek_ocr_olmocr/full/meta.json",
+      "artifact_sha256": "ee9b096f02d0c051bd434b0ca3ab9851ee958c5ffdb33197871add2db5fa4246",
+      "checkpoint": "deepseek-ai/DeepSeek-OCR",
+      "revision": "9f30c71f441d010e5429c532364a86705536c53a",
+      "config_rule": "the frozen 512 input makes net_2 output [1,512,16,16]; exact net_3 maps it to [1,1024,8,8]"
+    },
+    "numerical_and_structural": [
+      {
+        "paper": "DeepSeek-OCR",
+        "url": "https://arxiv.org/abs/2510.18234",
+        "claim": "net_3 directly consumes net_2 output",
+        "qualification": "exact source dataflow; X is never independently sampled"
+      },
+      {
+        "paper": "Delving Deep into Rectifiers",
+        "url": "https://arxiv.org/abs/1502.01852",
+        "claim": "fan-in variance scaling motivates a scale-normalized dense kernel generator",
+        "qualification": "uniform law/constant are benchmark choices; no checkpoint histogram is claimed"
+      }
+    ]
+  },
+  "generator_binding": {
+    "module": "kacobench.inputs.l1.case_generator",
+    "callable": "materialize_case_input",
+    "implementation_module": "kacobench.inputs.l1.regular_convolution",
+    "contract": "one caller-supplied seed deterministically generates one complete public payload"
+  },
+  "resolved_materialization": {
+    "manifest_header": {
+      "materialization_note": "Case-authoring input materialization only. This artifact defines public X/W(/bias), source-backed shapes, dtypes, distributions, structural relations, and private seed derivation. It intentionally contains no reference, accuracy, candidate, timing, speedup, or aggregation policy. READY inputs are executable; BLOCKED inputs retain property/evidence contracts but have no shape or generator."
+    },
+    "profile": {
+      "input_id": "CV-R03",
+      "label": "DeepSeek-OCR second 3x3 stride-2 spatial compression",
+      "materialization_status": "READY",
+      "spatial_rank": 2,
+      "tensor_boundary": "the same instance's direct CV-R02 convolution output X[1,512,16,16] and fixed W[1024,512,3,3] into net_3 Conv2d stride 2 pad 1; no activation or normalization intervenes",
+      "dtype": "bfloat16",
+      "convolution": {
+        "kind": "regular_2d",
+        "in_channels": 512,
+        "out_channels": 1024,
+        "groups": 1,
+        "kernel_size": [
+          3,
+          3
+        ],
+        "stride": [
+          2,
+          2
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "padding_mode": "symmetric_zeros",
+        "padding": [
+          1,
+          1
+        ],
+        "bias": false,
+        "structure_provenance": "exact_source_operator",
+        "source_operator": "DeepSeek-OCR net_3 = Conv2d(512,1024,3,stride=2,padding=1,bias=False); source dataflow is x2=net_2(x), x3=net_3(x2.clone())"
+      },
+      "generator": {
+        "kind": "chained_from_cv_r02",
+        "upstream_input_id": "CV-R02",
+        "parameter_provenance": "benchmark_materialization_choice",
+        "source_supported_properties": [
+          "X is the direct output of the same generated CV-R02 convolution with no intervening transform"
+        ],
+        "evidence": [
+          {
+            "paper": "DeepSeek-OCR",
+            "url": "https://arxiv.org/abs/2510.18234",
+            "claim": "net_3 directly consumes net_2 output",
+            "qualification": "exact source dataflow; X is never independently sampled"
+          }
+        ]
+      },
+      "weight": {
+        "kind": "iid_uniform_dense",
+        "half_range": "sqrt(1/(Cin*Kh*Kw))",
+        "fixed_for_operator": true,
+        "properties": [
+          "cross_channel",
+          "zero_centered",
+          "symmetric",
+          "fully_dense",
+          "not_low_rank"
+        ],
+        "parameter_provenance": "benchmark_materialization_choice",
+        "evidence": [
+          {
+            "paper": "Delving Deep into Rectifiers",
+            "url": "https://arxiv.org/abs/1502.01852",
+            "claim": "fan-in variance scaling motivates a scale-normalized dense kernel generator",
+            "qualification": "uniform law/constant are benchmark choices; no checkpoint histogram is claimed"
+          }
+        ]
+      },
+      "shape_source": {
+        "l3_case": "cases/l3/multimodal/deepseek_ocr_olmocr/full/meta.json",
+        "artifact_sha256": "ee9b096f02d0c051bd434b0ca3ab9851ee958c5ffdb33197871add2db5fa4246",
+        "checkpoint": "deepseek-ai/DeepSeek-OCR",
+        "revision": "9f30c71f441d010e5429c532364a86705536c53a",
+        "config_rule": "the frozen 512 input makes net_2 output [1,512,16,16]; exact net_3 maps it to [1,1024,8,8]"
+      },
+      "shapes": [
+        {
+          "shape_id": "post_net2_grid",
+          "batch": 1,
+          "channels": 512,
+          "height": 16,
+          "width": 16
+        }
+      ]
+    },
+    "dependencies": [
+      {
+        "input_id": "CV-R02",
+        "label": "DeepSeek-OCR first 3x3 stride-2 spatial compression",
+        "materialization_status": "READY",
+        "spatial_rank": 2,
+        "tensor_boundary": "post-LayerNorm2d SAM neck feature X[1,256,32,32] and fixed W[512,256,3,3] into net_2 Conv2d stride 2 pad 1 without bias",
+        "dtype": "bfloat16",
+        "convolution": {
+          "kind": "regular_2d",
+          "in_channels": 256,
+          "out_channels": 512,
+          "groups": 1,
+          "kernel_size": [
+            3,
+            3
+          ],
+          "stride": [
+            2,
+            2
+          ],
+          "dilation": [
+            1,
+            1
+          ],
+          "padding_mode": "symmetric_zeros",
+          "padding": [
+            1,
+            1
+          ],
+          "bias": false,
+          "structure_provenance": "exact_source_operator",
+          "source_operator": "DeepSeek-OCR deepencoder.py DeepEncoder.net_2 = Conv2d(256,512,3,stride=2,padding=1,bias=False), consuming the SAM neck LayerNorm2d output"
+        },
+        "generator": {
+          "kind": "layernorm2d_correlated_visual",
+          "spatial_correlation": 2.0,
+          "layernorm_eps": 1e-06,
+          "parameter_provenance": "benchmark_materialization_choice",
+          "source_supported_properties": [
+            "exact channel-axis LayerNorm2d boundary",
+            "local spatial correlation"
+          ],
+          "evidence": [
+            {
+              "paper": "DeepSeek-OCR",
+              "url": "https://arxiv.org/abs/2510.18234",
+              "claim": "the DeepEncoder compresses the SAM neck field with two successive stride-2 convolutions after LayerNorm2d",
+              "qualification": "exact operator topology"
+            },
+            {
+              "paper": "Spatial Correlation and Value Prediction in CNNs",
+              "url": "https://arxiv.org/abs/1807.10598",
+              "claim": "CNN feature maps exhibit local spatial correlation",
+              "qualification": "architecture-class support; correlation=2.0 is a benchmark choice; no spike or heavy-tail claim"
+            }
+          ]
+        },
+        "weight": {
+          "kind": "iid_uniform_dense",
+          "half_range": "sqrt(1/(Cin*Kh*Kw))",
+          "fixed_for_operator": true,
+          "properties": [
+            "cross_channel",
+            "zero_centered",
+            "symmetric",
+            "fully_dense",
+            "not_low_rank"
+          ],
+          "parameter_provenance": "benchmark_materialization_choice",
+          "evidence": [
+            {
+              "paper": "Delving Deep into Rectifiers",
+              "url": "https://arxiv.org/abs/1502.01852",
+              "claim": "fan-in variance scaling motivates a scale-normalized dense kernel generator",
+              "qualification": "uniform law/constant are benchmark choices; no checkpoint histogram is claimed"
+            }
+          ]
+        },
+        "shape_source": {
+          "l3_case": "cases/l3/multimodal/deepseek_ocr_olmocr/full/meta.json",
+          "artifact_sha256": "ee9b096f02d0c051bd434b0ca3ab9851ee958c5ffdb33197871add2db5fa4246",
+          "checkpoint": "deepseek-ai/DeepSeek-OCR",
+          "revision": "9f30c71f441d010e5429c532364a86705536c53a",
+          "config_rule": "frozen base_size=image_size=512 and crop_mode=false give the SAM neck 32x32 grid at C=256; exact net_2 maps it to C=512 at 16x16"
+        }
+      }
+    ]
+  },
+  "provenance": {
+    "source_profile_id": "CV-R03",
+    "source_shape_id": "post_net2_grid",
+    "source_profile_label": "DeepSeek-OCR second 3x3 stride-2 spatial compression"
+  }
+}

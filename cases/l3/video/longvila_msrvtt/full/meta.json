@@ -1,0 +1,76 @@
+{
+  "problem_id": "longvila_msrvtt",
+  "case_id": "full",
+  "slot": "VD1",
+  "level": "l3",
+  "family": "video",
+  "input_kind": "real_checkpoint",
+  "quality_mode": "task_accuracy",
+  "metric_direction": "higher_is_better",
+  "runner": "frozen_video_generate",
+  "generator": null,
+  "seed": 20260820,
+  "reference_dtype": "fp16",
+  "parameters": {
+    "phase": "video_generate",
+    "batch_size": 1,
+    "frame_count": 256,
+    "do_sample": false,
+    "max_new_tokens": 20,
+    "model_config": {
+      "task": "frozen_video_generate"
+    }
+  },
+  "model_recipe": {
+    "model": "Efficient-Large-Model/qwen2-1.5b-longvila-256f",
+    "revision": "4f639d8e2b2d16f70d5b4600b05b33b0c87ead25",
+    "loader": "official_LongVILA_load_pretrained_model",
+    "processor": "official_process_images_and_tokenize_conversation",
+    "source_revision": "36f6adcd11a10be1580caeb7e647e1b6f8517f89",
+    "dtype": "float16",
+    "trust_remote_code": true
+  },
+  "eval": {
+    "tasks": [
+      "MSR_VTT_1K_A_captioning"
+    ],
+    "protocol": {
+      "decoder": "PyAV_13_1_0_decode_all_RGB_frames",
+      "sampling": "round_linspace_0_to_n_minus_1_exactly_256_frames",
+      "prompt": "Describe the video in one concise sentence.",
+      "generation": {
+        "do_sample": false,
+        "use_cache": true,
+        "max_new_tokens": 20
+      },
+      "carrier": "strict_json_sample_id_and_generated_text",
+      "metric": "pycocoevalcap_1_2_CIDEr_against_20_references"
+    },
+    "dataset_asset": {
+      "dataset_key": "msrvtt_test_1k_full_train_proxy_128",
+      "input": {
+        "relative_path": "scoring_panel/scoring_inputs_48.jsonl",
+        "rows": 48
+      },
+      "reference": {
+        "evaluator_only": true,
+        "relative_path": "scoring_panel/scoring_references_48.jsonl",
+        "rows": 48
+      }
+    },
+    "self_check_fixture": {
+      "dataset_key": "msrvtt_test_1k_full_train_proxy_128",
+      "relative_path": "proxy.jsonl",
+      "max_examples": 3
+    },
+    "final_panel": {
+      "initial_panel_size": 1000,
+      "final_panel_size": 48,
+      "panel_selection_rule": "source-order prefix within all 20 official MSR-VTT categories using deterministic proportional largest-remainder quotas",
+      "final_execution_dtype": "fp16"
+    }
+  },
+  "failure_score": 0.0,
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "score_weight": 1.0
+}

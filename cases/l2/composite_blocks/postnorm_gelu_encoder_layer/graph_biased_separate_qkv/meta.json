@@ -1,0 +1,168 @@
+{
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "problem_id": "postnorm_gelu_encoder_layer",
+  "failure_score": 0.0,
+  "family": "composite_blocks",
+  "formal_input_panel": {
+    "aggregation_policy": "EQUAL_WEIGHT_DEPTH_THEN_EQUAL_WEIGHT_SOURCE",
+    "depth_selection_policy": "EXPLICIT_SHALLOW_MIDDLE_DEEP_FIRST_MIDDLE_LAST_NO_DUPLICATION",
+    "internal_depth_scoring_input_count": 3,
+    "materialized_source_slots": [
+      "C1"
+    ],
+    "panel_schema": "kaco_l2_formal_input_panel_v1",
+    "payload_contract": {
+      "activations.pt": "REQUIRED",
+      "states.pt": "REQUIRED_IFF_BOUNDARY_HAS_STATE",
+      "weights.pt": "REQUIRED_IFF_BOUNDARY_HAS_CHECKPOINT_PARAMETERS"
+    },
+    "schema": "kaco_l2_formal_input_panel_case_declaration_v1",
+    "selected_source_slots": [
+      "C1"
+    ],
+    "source_coverage_status": "MATERIALIZED",
+    "source_package_count": 1,
+    "source_packages": [
+      {
+        "asset_package": "graphormer_c1_postnorm_encoder_fp32_v1_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "5cbd110f40de90fae81ce649ec3f58a98d9b46f5284e0334ba8ee90e47e91e6f",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "postnorm_gelu_encoder_layer",
+          "input_id": "graph_biased_separate_qkv",
+          "manifest_sha256": "c5a7a5afbcb03eb7d90ef9c61de3cf0e467958fbe02600989ecf2d7d6e59a757",
+          "package_id": "graphormer_c1_postnorm_encoder_fp32_v1_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "C1:Graphormer:postnorm_gelu_encoder_layer:graph_biased_separate_qkv",
+          "states_file_sha256": null,
+          "weights_file_sha256": "c78f30a4cc1ccefcb6c9fef42e30d16568689ee92961237a8b908fcf019ab517"
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "7140f32f5a9cf30c5d823ea6464d6f0aafa6abdc024d0001d9e842fda5cca822",
+          "status": "PASS"
+        },
+        "package_id": "graphormer_c1_postnorm_encoder_fp32_v1_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": true
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": null,
+            "execution_rank": 11,
+            "model_layer_index": 11,
+            "module_path": "encoder.graph_encoder.layers[11]",
+            "stack": "encoder"
+          },
+          "middle": {
+            "axis_geometry": null,
+            "execution_rank": 6,
+            "model_layer_index": 6,
+            "module_path": "encoder.graph_encoder.layers[6]",
+            "stack": "encoder"
+          },
+          "shallow": {
+            "axis_geometry": null,
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "encoder.graph_encoder.layers[0]",
+            "stack": "encoder"
+          }
+        },
+        "source_id": "C1:Graphormer:postnorm_gelu_encoder_layer:graph_biased_separate_qkv"
+      }
+    ]
+  },
+  "formal_input_status": "MATERIALIZED",
+  "formal_source_slots": [
+    "C1"
+  ],
+  "generator": "frozen_structural",
+  "case_id": "graph_biased_separate_qkv",
+  "input_kind": "real_slice",
+  "level": "l2",
+  "operation": "postnorm_gelu_encoder_layer_separate_qkv_all_bias",
+  "parameters": {
+    "attention_mask_profile": "graph_structural",
+    "norm_eps": 1e-05,
+    "operation": "postnorm_gelu_encoder_layer_separate_qkv_all_bias"
+  },
+  "public_proxy_only": true,
+  "recipe": {
+    "compatibility_instance": {
+      "observation_index": 0,
+      "package_id": "graphormer_c1_postnorm_encoder_layer0_fp32_v1",
+      "source_id": "C1:Graphormer:postnorm_gelu_encoder_layer:graph_biased_separate_qkv"
+    },
+    "expected_observation_indices": [
+      0,
+      1,
+      2
+    ],
+    "fixture_role": "materialized_observation_bundle_v3",
+    "manifest": "manifest.json",
+    "operation": "postnorm_gelu_encoder_layer_separate_qkv_all_bias",
+    "public_proxy": {
+      "dtype": "bfloat16",
+      "formal_scoring_allowed": false,
+      "generator": "frozen_structural",
+      "parameters": {
+        "attention_mask_profile": "graph_structural",
+        "batch_size": 1,
+        "head_dim": 16,
+        "heads": 4,
+        "hidden_size": 64,
+        "intermediate_size": 128,
+        "norm_eps": 1e-05,
+        "operation": "postnorm_gelu_encoder_layer_separate_qkv_all_bias",
+        "seq_len": 16
+      },
+      "purpose": "ABI-only debug input; never used for formal baseline or scoring"
+    },
+    "source_packages": [
+      {
+        "asset_package": "graphormer_c1_postnorm_encoder_layer0_fp32_v1",
+        "eligible_layer_rank": 0,
+        "hook_boundary": "one complete Graphormer post-norm encoder layer: separate biased Q/K/V projection, graph-structural additive-bias non-causal attention, biased output projection, first residual plus post-LayerNorm, biased fc1 / exact GELU / biased fc2 feed-forward and second residual plus post-LayerNorm; output is the complete layer hidden state",
+        "model_layer_index": 0,
+        "module_path": "encoder.graph_encoder.layers[0]",
+        "package_id": "graphormer_c1_postnorm_encoder_layer0_fp32_v1",
+        "source_id": "C1:Graphormer:postnorm_gelu_encoder_layer:graph_biased_separate_qkv"
+      },
+      {
+        "asset_package": "graphormer_c1_postnorm_encoder_layer6_fp32_v1",
+        "eligible_layer_rank": 6,
+        "hook_boundary": "one complete Graphormer post-norm encoder layer: separate biased Q/K/V projection, graph-structural additive-bias non-causal attention, biased output projection, first residual plus post-LayerNorm, biased fc1 / exact GELU / biased fc2 feed-forward and second residual plus post-LayerNorm; output is the complete layer hidden state",
+        "model_layer_index": 6,
+        "module_path": "encoder.graph_encoder.layers[6]",
+        "package_id": "graphormer_c1_postnorm_encoder_layer6_fp32_v1",
+        "source_id": "C1:Graphormer:postnorm_gelu_encoder_layer:graph_biased_separate_qkv"
+      },
+      {
+        "asset_package": "graphormer_c1_postnorm_encoder_layer11_fp32_v1",
+        "eligible_layer_rank": 11,
+        "hook_boundary": "one complete Graphormer post-norm encoder layer: separate biased Q/K/V projection, graph-structural additive-bias non-causal attention, biased output projection, first residual plus post-LayerNorm, biased fc1 / exact GELU / biased fc2 feed-forward and second residual plus post-LayerNorm; output is the complete layer hidden state",
+        "model_layer_index": 11,
+        "module_path": "encoder.graph_encoder.layers[11]",
+        "package_id": "graphormer_c1_postnorm_encoder_layer11_fp32_v1",
+        "source_id": "C1:Graphormer:postnorm_gelu_encoder_layer:graph_biased_separate_qkv"
+      }
+    ]
+  },
+  "reference_dtype": "bf16",
+  "runner": "frozen_structural_reference",
+  "score_weight": 1.0,
+  "source": "declared formal source packages use frozen L3 phase precision and real forward observations; the public proxy is ABI-only",
+  "track": ""
+}

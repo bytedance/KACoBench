@@ -1,0 +1,114 @@
+{
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "problem_id": "prenorm_bidirectional_mha",
+  "failure_score": 0.0,
+  "family": "pairwise_interaction",
+  "formal_input_panel": {
+    "aggregation_policy": "EQUAL_WEIGHT_DEPTH_THEN_EQUAL_WEIGHT_SOURCE",
+    "depth_selection_policy": "EXPLICIT_SHALLOW_MIDDLE_DEEP_FIRST_MIDDLE_LAST_NO_DUPLICATION",
+    "internal_depth_scoring_input_count": 3,
+    "materialized_source_slots": [
+      "A1"
+    ],
+    "panel_schema": "kaco_l2_formal_input_panel_v1",
+    "payload_contract": {
+      "activations.pt": "REQUIRED",
+      "states.pt": "REQUIRED_IFF_BOUNDARY_HAS_STATE",
+      "weights.pt": "REQUIRED_IFF_BOUNDARY_HAS_CHECKPOINT_PARAMETERS"
+    },
+    "schema": "kaco_l2_formal_input_panel_case_declaration_v1",
+    "selected_source_slots": [
+      "A1"
+    ],
+    "source_coverage_status": "MATERIALIZED",
+    "source_package_count": 1,
+    "source_packages": [
+      {
+        "asset_package": "whisper_a1_prenorm_bidirectional_mha_key_bias_free_fp16_v1_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "f1db165426f5cef902e4aab097b30d516bbb1b8fd43b788fe039f963127d46f9",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "prenorm_bidirectional_mha",
+          "input_id": "separate_qkv_key_bias_free",
+          "manifest_sha256": "64f2b6c95ecb71cf81c0e615c58abb6d4f6fe1be02d6294ddf606b3da5e407cd",
+          "package_id": "whisper_a1_prenorm_bidirectional_mha_key_bias_free_fp16_v1_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "A1:Whisper-large-v3:prenorm_bidirectional_mha:key_bias_free",
+          "states_file_sha256": null,
+          "weights_file_sha256": "afb1969932d692b19b97a3592fbb7ebe0b641d60e0de54725addc7338963af8c"
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "afe1d35985ffe1f2d54e9177b7c14e11fe3e36cc3824684568058e8af3eecdba",
+          "status": "PASS"
+        },
+        "package_id": "whisper_a1_prenorm_bidirectional_mha_key_bias_free_fp16_v1_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": true
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": null,
+            "execution_rank": 31,
+            "model_layer_index": 31,
+            "module_path": "model.model.encoder.layers.31.self_attn",
+            "stack": "encoder"
+          },
+          "middle": {
+            "axis_geometry": null,
+            "execution_rank": 16,
+            "model_layer_index": 16,
+            "module_path": "model.model.encoder.layers.16.self_attn",
+            "stack": "encoder"
+          },
+          "shallow": {
+            "axis_geometry": null,
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "model.model.encoder.layers.0.self_attn",
+            "stack": "encoder"
+          }
+        },
+        "source_id": "A1:Whisper-large-v3:prenorm_bidirectional_mha:key_bias_free"
+      }
+    ]
+  },
+  "formal_input_status": "MATERIALIZED",
+  "formal_source_slots": [
+    "A1"
+  ],
+  "generator": "frozen_pairwise",
+  "case_id": "separate_qkv_key_bias_free",
+  "input_kind": "random",
+  "level": "l2",
+  "operation": "prenorm_bidirectional_mha_separate_qkv_key_bias_free",
+  "parameters": {
+    "attention_mask_profile": "global",
+    "batch_size": 2,
+    "head_dim": 16,
+    "heads": 4,
+    "hidden_size": 64,
+    "intermediate_size": 128,
+    "norm_eps": 1e-05,
+    "operation": "prenorm_bidirectional_mha_separate_qkv_key_bias_free",
+    "seq_len": 16
+  },
+  "public_proxy_only": true,
+  "reference_dtype": "bf16",
+  "runner": "frozen_pairwise_reference",
+  "score_weight": 1.0,
+  "seed": 26126,
+  "source": "public_abi_proxy_pending_formal_materialization",
+  "track": ""
+}

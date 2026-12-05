@@ -1,0 +1,24 @@
+{
+  "case_id": "graph_structural_attention_bias",
+  "family": "pairwise_interaction",
+  "input_id": "multi_hop_edge_sequence",
+  "internal_depth_scoring_input_count": 1,
+  "packages": [
+    {
+      "activations_file_sha256": "91eb6fc9f71a30343c8a92ef0cb54973d358a2ea58994b384e82552a8d191386",
+      "available_depth_roles": [
+        "shallow"
+      ],
+      "case_id": "graph_structural_attention_bias",
+      "input_id": "multi_hop_edge_sequence",
+      "manifest_sha256": "ec1f840c23aa335e924366e49be595cfa6aa1f5c23e509253fe30d2386cf3349",
+      "package_id": "graphormer_structural_bias_real_graph_fp32_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "C1:Graphormer:graph_structural_attention_bias:real_pcqm4mv2",
+      "states_file_sha256": null,
+      "weights_file_sha256": "ccd3758ca0dae9f4459d52db5ec42c0c64b4140fbbc59d0994a3f16f6b35045b"
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 1
+}

@@ -1,0 +1,24 @@
+{
+  "case_id": "latent_query_cross_attention_resampler",
+  "family": "pairwise_interaction",
+  "input_id": "fixed_latents",
+  "internal_depth_scoring_input_count": 1,
+  "packages": [
+    {
+      "activations_file_sha256": "381a6f7ec0c7f82f2542208d4960f0fd513ac6787b7f7fa3427cc4cec4f2f7d4",
+      "available_depth_roles": [
+        "shallow"
+      ],
+      "case_id": "latent_query_cross_attention_resampler",
+      "input_id": "fixed_latents",
+      "manifest_sha256": "db8f98b51b13ccbcad342310fc51a0af65dd97822ad01bb3da92587ef8687844",
+      "package_id": "kosmos2_latent_query_cross_attention_resampler_fixed_latents_fp32_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "M1-2:Kosmos-2:latent_query_cross_attention_resampler:causal_runtime",
+      "states_file_sha256": null,
+      "weights_file_sha256": "f806c350b86f3b0526fcd1c5048576ea52fd59d5ae982d43785410c9b37e5f08"
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 1
+}

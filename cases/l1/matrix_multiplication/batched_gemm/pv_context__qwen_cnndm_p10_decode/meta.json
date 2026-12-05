@@ -1,0 +1,261 @@
+{
+  "schema_version": 3,
+  "artifact_kind": "kaco_l1_case",
+  "level": "l1",
+  "family": "Matrix Multiplication",
+  "problem_id": "batched_gemm",
+  "case_id": "pv_context__qwen_cnndm_p10_decode",
+  "semantic_role": "pv_context",
+  "title": "Qwen MHA PV context decode — qwen_cnndm_p10_decode",
+  "public_operation": "O = P @ V",
+  "tensor_boundary": "current attention probability row x per-head value rows after appending the current value; the score/mask/softmax path that produces P is upstream of this public product",
+  "dtype": "bfloat16",
+  "shape": {
+    "shape_id": "qwen_cnndm_p10_decode",
+    "hq": 16,
+    "hkv": 16,
+    "m": 1,
+    "past_len": 400,
+    "l": 401,
+    "d": 128
+  },
+  "numerical_and_structural_contract": {
+    "input": {
+      "operand_left": {
+        "role": "P",
+        "kind": "attention_causal_softmax_probabilities",
+        "score_generator": {
+          "query_tail_probability": 0.02,
+          "query_tail_scale": 6.0,
+          "key_outlier_channels": 8,
+          "key_outlier_gain_min": 4.0,
+          "key_outlier_gain_max": 8.0,
+          "scale": "1/sqrt(d)"
+        },
+        "causal": true,
+        "softmax_invariant": "nonnegative_row_stochastic",
+        "parameter_provenance": "benchmark_materialization_choice",
+        "properties": [
+          "nonnegative",
+          "row_sum_one",
+          "causal_masked",
+          "derived_from_shared_k_qk_scores"
+        ],
+        "evidence": [
+          {
+            "paper": "SparQ Attention",
+            "url": "https://arxiv.org/abs/2312.04985",
+            "claim": "attention score distributions are concentrated, so the softmax output is sparse/peaked rather than uniform"
+          }
+        ]
+      },
+      "operand_right": {
+        "role": "V",
+        "kind": "attention_value_signed_dense",
+        "std": 1.0,
+        "parameter_provenance": "benchmark_materialization_choice",
+        "properties": [
+          "signed",
+          "zero_centered",
+          "no_persistent_channel_outlier"
+        ],
+        "evidence": [
+          {
+            "paper": "KIVI",
+            "url": "https://arxiv.org/abs/2402.02750",
+            "claim": "value cache lacks the per-channel outlier structure of the key cache, motivating per-token value quantization"
+          }
+        ]
+      },
+      "head_sharing": {
+        "hq": 16,
+        "hkv": 16,
+        "group_size": 1,
+        "physical_operand": "right",
+        "shared_operand": "V",
+        "mechanism": "compact_hkv_with_query_to_kv_map"
+      },
+      "architecture": {
+        "family": "qwen",
+        "class": "QWenLMHeadModel",
+        "attention": "multi_head_attention",
+        "kv_head_sharing": false,
+        "note": "Qwen-1.8B attention is standard MHA: Hq == Hkv, no grouped sharing. Batch-1 autoregressive decode has one current query row (M=1)."
+      }
+    },
+    "case": {
+      "head_sharing_contract": {
+        "mechanism": "grouped_query_attention",
+        "physical_kv_operand": "right",
+        "mapping": "query_head_to_kv_head[h] = floor(h / (Hq/Hkv))",
+        "storage": "compact_hkv_no_physical_replication",
+        "note": "The right operand (K for QK, V for PV) is physically materialized with only Hkv heads; each group of Hq/Hkv query heads addresses one shared physical K/V head through the explicit mapping. Multi-head attention is the degenerate case Hq == Hkv (group size 1)."
+      }
+    }
+  },
+  "operand_visibility": {
+    "fixed_build_time": [
+      "product",
+      "hq",
+      "hkv"
+    ],
+    "runtime": [
+      "left",
+      "right_physical"
+    ]
+  },
+  "evidence": {
+    "shape": {
+      "l3_case": "cases/l3/text/qwen_cnndm_summarization_decode/cnndm_test_stratified_512/meta.json",
+      "checkpoint": "Qwen/Qwen-1_8B",
+      "revision": "fa6e214ccbbc6a55235c26ef406355b6bfdf5eed",
+      "config_id": "qwen_1_8b",
+      "dataset_input_sha256": "fb5ea63f7b8426fbd6efd58e51308bb2c107f7c6c072a3c32e90bc18de9d5473",
+      "dataset_rows": 512,
+      "prompt_id": "cnndm_instruction_v1",
+      "tokenizer_files_sha256": {
+        "tokenizer_config.json": "aeec2f5a6010d2529d442f3411b9091fcf26f1e22be09ab7c2c90fb2e225a834",
+        "qwen.tiktoken": "b2b1b8dfb5cc5f024bafc373121c6aba3f66f9a5a0269e243470a1de16a33186",
+        "tokenization_qwen.py": "c9bbb7710bacfaa323d48b8414643d8d7893d174f85f65e83fbc363de271b69a"
+      },
+      "prompt_abi": "prompt_cnndm(row) exact instruction + article + Summary suffix; pinned tokenizer default call; effective unpadded input length P",
+      "ordered_prompt_length_sha256": "2f244d452ac8616665b54697c608cfa2d24e3c2a48b83f07d5bdea6a6585a62b",
+      "config_rule": "hidden 2048; 16 query heads; 16 KV heads; head_dim 128; standard MHA (Hq == Hkv, no grouped sharing)",
+      "workload_statistic": "512-row stratified CNN/DailyMail cnndm_instruction_v1 prompt token-count nearest-rank (ceil(q*N), 1-based) p10/p90 prompt length P = 400/1454; the first incremental decode call consumes one current token with past_len = P and appends its K/V before QK/PV, so M = 1 and the public right-operand length is prompt_length + 1 = 401/1455; ordered prompt-length SHA-256 2f244d452ac8616665b54697c608cfa2d24e3c2a48b83f07d5bdea6a6585a62b"
+    },
+    "numerical_and_structural": [
+      {
+        "paper": "SparQ Attention",
+        "url": "https://arxiv.org/abs/2312.04985",
+        "claim": "attention score distributions are concentrated, so the softmax output is sparse/peaked rather than uniform"
+      },
+      {
+        "paper": "KIVI",
+        "url": "https://arxiv.org/abs/2402.02750",
+        "claim": "value cache lacks the per-channel outlier structure of the key cache, motivating per-token value quantization"
+      }
+    ]
+  },
+  "generator_binding": {
+    "module": "kacobench.inputs.l1.case_generator",
+    "callable": "materialize_case_input",
+    "implementation_module": "kacobench.inputs.l1.batched_gemm",
+    "contract": "one caller-supplied seed deterministically generates one complete public payload"
+  },
+  "resolved_materialization": {
+    "manifest_header": {
+      "head_sharing_contract": {
+        "mechanism": "grouped_query_attention",
+        "physical_kv_operand": "right",
+        "mapping": "query_head_to_kv_head[h] = floor(h / (Hq/Hkv))",
+        "storage": "compact_hkv_no_physical_replication",
+        "note": "The right operand (K for QK, V for PV) is physically materialized with only Hkv heads; each group of Hq/Hkv query heads addresses one shared physical K/V head through the explicit mapping. Multi-head attention is the degenerate case Hq == Hkv (group size 1)."
+      }
+    },
+    "profile": {
+      "input_id": "MM-B09",
+      "label": "Qwen MHA PV context decode",
+      "product": "pv_context",
+      "public_operation": "O = P @ V",
+      "tensor_boundary": "current attention probability row x per-head value rows after appending the current value; the score/mask/softmax path that produces P is upstream of this public product",
+      "dtype": "bfloat16",
+      "materialization_status": "READY",
+      "head_sharing": {
+        "hq": 16,
+        "hkv": 16,
+        "group_size": 1,
+        "physical_operand": "right",
+        "shared_operand": "V",
+        "mechanism": "compact_hkv_with_query_to_kv_map"
+      },
+      "architecture": {
+        "family": "qwen",
+        "class": "QWenLMHeadModel",
+        "attention": "multi_head_attention",
+        "kv_head_sharing": false,
+        "note": "Qwen-1.8B attention is standard MHA: Hq == Hkv, no grouped sharing. Batch-1 autoregressive decode has one current query row (M=1)."
+      },
+      "operand_left": {
+        "role": "P",
+        "kind": "attention_causal_softmax_probabilities",
+        "score_generator": {
+          "query_tail_probability": 0.02,
+          "query_tail_scale": 6.0,
+          "key_outlier_channels": 8,
+          "key_outlier_gain_min": 4.0,
+          "key_outlier_gain_max": 8.0,
+          "scale": "1/sqrt(d)"
+        },
+        "causal": true,
+        "softmax_invariant": "nonnegative_row_stochastic",
+        "parameter_provenance": "benchmark_materialization_choice",
+        "properties": [
+          "nonnegative",
+          "row_sum_one",
+          "causal_masked",
+          "derived_from_shared_k_qk_scores"
+        ],
+        "evidence": [
+          {
+            "paper": "SparQ Attention",
+            "url": "https://arxiv.org/abs/2312.04985",
+            "claim": "attention score distributions are concentrated, so the softmax output is sparse/peaked rather than uniform"
+          }
+        ]
+      },
+      "operand_right": {
+        "role": "V",
+        "kind": "attention_value_signed_dense",
+        "std": 1.0,
+        "parameter_provenance": "benchmark_materialization_choice",
+        "properties": [
+          "signed",
+          "zero_centered",
+          "no_persistent_channel_outlier"
+        ],
+        "evidence": [
+          {
+            "paper": "KIVI",
+            "url": "https://arxiv.org/abs/2402.02750",
+            "claim": "value cache lacks the per-channel outlier structure of the key cache, motivating per-token value quantization"
+          }
+        ]
+      },
+      "shape_source": {
+        "l3_case": "cases/l3/text/qwen_cnndm_summarization_decode/cnndm_test_stratified_512/meta.json",
+        "checkpoint": "Qwen/Qwen-1_8B",
+        "revision": "fa6e214ccbbc6a55235c26ef406355b6bfdf5eed",
+        "config_id": "qwen_1_8b",
+        "dataset_input_sha256": "fb5ea63f7b8426fbd6efd58e51308bb2c107f7c6c072a3c32e90bc18de9d5473",
+        "dataset_rows": 512,
+        "prompt_id": "cnndm_instruction_v1",
+        "tokenizer_files_sha256": {
+          "tokenizer_config.json": "aeec2f5a6010d2529d442f3411b9091fcf26f1e22be09ab7c2c90fb2e225a834",
+          "qwen.tiktoken": "b2b1b8dfb5cc5f024bafc373121c6aba3f66f9a5a0269e243470a1de16a33186",
+          "tokenization_qwen.py": "c9bbb7710bacfaa323d48b8414643d8d7893d174f85f65e83fbc363de271b69a"
+        },
+        "prompt_abi": "prompt_cnndm(row) exact instruction + article + Summary suffix; pinned tokenizer default call; effective unpadded input length P",
+        "ordered_prompt_length_sha256": "2f244d452ac8616665b54697c608cfa2d24e3c2a48b83f07d5bdea6a6585a62b",
+        "config_rule": "hidden 2048; 16 query heads; 16 KV heads; head_dim 128; standard MHA (Hq == Hkv, no grouped sharing)",
+        "workload_statistic": "512-row stratified CNN/DailyMail cnndm_instruction_v1 prompt token-count nearest-rank (ceil(q*N), 1-based) p10/p90 prompt length P = 400/1454; the first incremental decode call consumes one current token with past_len = P and appends its K/V before QK/PV, so M = 1 and the public right-operand length is prompt_length + 1 = 401/1455; ordered prompt-length SHA-256 2f244d452ac8616665b54697c608cfa2d24e3c2a48b83f07d5bdea6a6585a62b"
+      },
+      "shapes": [
+        {
+          "shape_id": "qwen_cnndm_p10_decode",
+          "hq": 16,
+          "hkv": 16,
+          "m": 1,
+          "past_len": 400,
+          "l": 401,
+          "d": 128
+        }
+      ]
+    },
+    "dependencies": []
+  },
+  "provenance": {
+    "source_profile_id": "MM-B09",
+    "source_shape_id": "qwen_cnndm_p10_decode",
+    "source_profile_label": "Qwen MHA PV context decode"
+  }
+}

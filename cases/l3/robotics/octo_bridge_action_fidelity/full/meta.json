@@ -1,0 +1,108 @@
+{
+  "problem_id": "octo_bridge_action_fidelity",
+  "case_id": "full",
+  "slot": "R1",
+  "level": "l3",
+  "family": "robotics",
+  "input_kind": "real_checkpoint",
+  "quality_mode": "task_accuracy",
+  "metric_direction": "lower_is_better",
+  "runner": "octo_action_fidelity_reference",
+  "generator": null,
+  "seed": 20260824,
+  "reference_dtype": "fp32",
+  "parameters": {
+    "phase": "policy_action_chunk",
+    "batch_size": 1,
+    "model_config": {
+      "task": "octo_action_fidelity",
+      "argmax": false,
+      "action_horizon": 4,
+      "action_dimension": 7
+    }
+  },
+  "model_recipe": {
+    "model": "rail-berkeley/octo-base",
+    "revision": "39d6c88fdbbcf6f841481a7d732f68c612d04609",
+    "loader": "OctoModel.load_pretrained",
+    "source_release": "v0.1.0",
+    "source_revision": "37951e4e6d708fd76374f6e09e716763fe2673b1",
+    "dlimp_revision": "d08da3852c149548aaa8551186d619d87375df08",
+    "tokenizer": "t5-base@a9723ea7f1b39c1eae772870f3b547bf6ef7e6c1",
+    "dtype": "fp32",
+    "trust_remote_code": false
+  },
+  "eval": {
+    "protocol": {
+      "dataset_key": "octo_bridge_debug_action_fidelity",
+      "canonical_split": "train",
+      "history_frames": 2,
+      "observation_fields": [
+        "image_primary",
+        "image_wrist",
+        "proprio",
+        "timestep",
+        "pad_mask",
+        "pad_mask_dict"
+      ],
+      "task_fields": [
+        "image_primary",
+        "image_wrist",
+        "language_instruction",
+        "proprio",
+        "timestep",
+        "pad_mask_dict"
+      ],
+      "carrier": "dense_fp32_action_tensor_[examples,4_seeds,4_horizon,7_dimensions]",
+      "prng_seed_protocol": "four distinct per-example seeds generated from public seed root 1111 and panel size",
+      "argmax": false,
+      "xla_flags": "--xla_gpu_deterministic_ops=true --xla_gpu_autotune_level=0",
+      "action_space": "checkpoint_normalized",
+      "formal_metric": "four_instruction_class_macro_relative_l2",
+      "candidate_boundary": {
+        "worker": "kacobench.sandbox.octo_candidate_worker_main",
+        "public_transport": "bounded_safetensors_numpy_over_unix_socket",
+        "trusted_reference_owner": "maintainer_uid_evaluator_only",
+        "candidate_uid": "kacograder"
+      },
+      "formal_panel": {
+        "examples": 64,
+        "examples_per_instruction_class": 16,
+        "input": {
+          "relative_path": "scoring_inputs.npz",
+          "allow_pickle": false
+        },
+        "reference": {
+          "relative_path": "scoring_references.npz",
+          "allow_pickle": false,
+          "evaluator_only": true,
+          "generation": {
+            "recipe": "octo_reference_v3",
+            "seed_root": 1111
+          }
+        }
+      },
+      "self_check_panel": {
+        "examples": 16,
+        "examples_per_instruction_class": 4,
+        "episode_identity_disjoint_from_formal": true,
+        "input": {
+          "relative_path": "self_check_inputs.npz",
+          "allow_pickle": false
+        },
+        "reference": {
+          "relative_path": "self_check_references.npz",
+          "allow_pickle": false,
+          "public_proxy": true,
+          "generation": {
+            "recipe": "octo_reference_v3",
+            "seed_root": 1111
+          }
+        }
+      }
+    }
+  },
+  "failure_score": 0.0,
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "score_weight": 1.0
+}

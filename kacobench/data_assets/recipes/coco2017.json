@@ -1,0 +1,12 @@
+{
+  "source_repository": "https://cocodataset.org/#download",
+  "val_archive": {
+    "path": "val2017.zip",
+    "url": "https://s3.amazonaws.com/images.cocodataset.org/zips/val2017.zip"
+  },
+  "annotation_archive": {
+    "path": "annotations_trainval2017.zip",
+    "url": "https://s3.amazonaws.com/images.cocodataset.org/annotations/annotations_trainval2017.zip"
+  },
+  "train_image_url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/{filename}"
+}

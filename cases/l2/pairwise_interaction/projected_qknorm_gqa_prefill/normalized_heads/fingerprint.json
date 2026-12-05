@@ -1,0 +1,26 @@
+{
+  "case_id": "projected_qknorm_gqa_prefill",
+  "family": "pairwise_interaction",
+  "input_id": "normalized_heads",
+  "internal_depth_scoring_input_count": 3,
+  "packages": [
+    {
+      "activations_file_sha256": "5178cb69934d500923d7421afa5504b06c0dd06d99cc797d0bf245a5a6e8d9bb",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "projected_qknorm_gqa_prefill",
+      "input_id": "normalized_heads",
+      "manifest_sha256": "faedd3f20175e8935b1aa753f4f3c6060ba25e2f0253296232c935a9c00b8393",
+      "package_id": "exaone4_projected_qknorm_gqa_prefill_normalized_heads_bf16_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "T4-1:exaone-4.0-1.2b:projected_qknorm_gqa_prefill",
+      "states_file_sha256": null,
+      "weights_file_sha256": "84f7b2c0b6831124037b2f4a9a836178ffd5ebc6e2c3f860387ece70bbaaee46"
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 1
+}

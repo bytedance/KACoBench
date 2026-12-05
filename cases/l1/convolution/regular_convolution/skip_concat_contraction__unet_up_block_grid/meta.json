@@ -1,0 +1,268 @@
+{
+  "schema_version": 3,
+  "artifact_kind": "kaco_l1_case",
+  "level": "l1",
+  "family": "Convolution",
+  "problem_id": "regular_convolution",
+  "case_id": "skip_concat_contraction__unet_up_block_grid",
+  "semantic_role": "skip_concat_contraction",
+  "title": "Stable Diffusion skip-concat contraction convolution — unet_up_block_grid",
+  "public_operation": "Y[co] = sum_{ci,j} W[co,ci,j] * Xpad[ci, stride*.+j] (regular cross-channel convolution; groups=1)",
+  "tensor_boundary": "aligned deep and shallow X branches [1,1280,16,16] each are concatenated, GroupNorm(32)+SiLU transformed into public X[1,2560,16,16], then convolved with W[1280,2560,3,3]; weight columns retain the two 1280-channel branch groups",
+  "dtype": "float16",
+  "shape": {
+    "shape_id": "unet_up_block_grid",
+    "batch": 1,
+    "channels": 2560,
+    "height": 16,
+    "width": 16
+  },
+  "numerical_and_structural_contract": {
+    "input": {
+      "generator": {
+        "kind": "skip_concat_groupnorm_silu_2d",
+        "deep_channels": 1280,
+        "shallow_channels": 1280,
+        "num_groups": 32,
+        "groupnorm_eps": 1e-05,
+        "spatial_correlation": 2.0,
+        "deep_shallow_scale_ratio": 1.6,
+        "parameter_provenance": "benchmark_materialization_choice",
+        "source_supported_properties": [
+          "two spatially aligned branch identities",
+          "different deep/shallow magnitude regimes",
+          "concat then exact GroupNorm+SiLU"
+        ],
+        "evidence": [
+          {
+            "paper": "Latent Diffusion Models",
+            "url": "https://arxiv.org/abs/2112.10752",
+            "claim": "the diffusion U-Net uses multiscale skip-connected residual blocks",
+            "qualification": "architecture; exact concatenation order comes from source"
+          },
+          {
+            "paper": "Q-Diffusion",
+            "url": "https://arxiv.org/abs/2302.04304",
+            "claim": "deep and shallow shortcut branches have substantially different activation ranges and aligned weight-channel groups",
+            "qualification": "matched diffusion-U-Net empirical property; ratio 1.6 is a benchmark choice"
+          }
+        ]
+      },
+      "weight": {
+        "kind": "iid_uniform_dense",
+        "half_range": "sqrt(1/(Cin*Kh*Kw))",
+        "fixed_for_operator": true,
+        "properties": [
+          "cross_channel",
+          "zero_centered",
+          "symmetric",
+          "fully_dense",
+          "not_low_rank",
+          "branch_aligned_two_column_groups"
+        ],
+        "parameter_provenance": "benchmark_materialization_choice",
+        "evidence": [
+          {
+            "paper": "Q-Diffusion",
+            "url": "https://arxiv.org/abs/2302.04304",
+            "claim": "shortcut concatenation induces branch-aligned weight-channel groups",
+            "qualification": "group alignment is source/paper supported; individual dense values use a benchmark-choice fan-in-scaled law"
+          }
+        ]
+      },
+      "convolution": {
+        "kind": "regular_2d",
+        "in_channels": 2560,
+        "out_channels": 1280,
+        "groups": 1,
+        "kernel_size": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "padding_mode": "symmetric_zeros",
+        "padding": [
+          1,
+          1
+        ],
+        "bias": true,
+        "weight_column_groups": [
+          1280,
+          1280
+        ],
+        "structure_provenance": "exact_source_operator",
+        "source_operator": "diffusers CrossAttnUpBlock2D concatenates hidden_states with popped res_hidden_states on channel dim, then ResnetBlock2D applies norm1+SiLU before conv1"
+      }
+    },
+    "case": {}
+  },
+  "operand_visibility": {
+    "fixed_build_time": [
+      "weight",
+      "bias",
+      "spatial_rank",
+      "conv_spec"
+    ],
+    "runtime": [
+      "x"
+    ]
+  },
+  "evidence": {
+    "shape": {
+      "l3_case": "cases/l3/vision/stable_diffusion_coco_clipscore/full/meta.json",
+      "artifact_sha256": "4bc58a5a63c3913f1c9c898579d47f93d85864c5db1db84f397aad95c54c7788",
+      "checkpoint": "CompVis/stable-diffusion-v1-4",
+      "revision": "133a221b8aa7292a167afc5127cb63fb5005638b",
+      "config_rule": "UNet max block width=1280; at 16x16 an up-block concatenates 1280 deep + 1280 skip channels and conv1 maps 2560 to 1280"
+    },
+    "numerical_and_structural": [
+      {
+        "paper": "Latent Diffusion Models",
+        "url": "https://arxiv.org/abs/2112.10752",
+        "claim": "the diffusion U-Net uses multiscale skip-connected residual blocks",
+        "qualification": "architecture; exact concatenation order comes from source"
+      },
+      {
+        "paper": "Q-Diffusion",
+        "url": "https://arxiv.org/abs/2302.04304",
+        "claim": "deep and shallow shortcut branches have substantially different activation ranges and aligned weight-channel groups",
+        "qualification": "matched diffusion-U-Net empirical property; ratio 1.6 is a benchmark choice"
+      },
+      {
+        "paper": "Q-Diffusion",
+        "url": "https://arxiv.org/abs/2302.04304",
+        "claim": "shortcut concatenation induces branch-aligned weight-channel groups",
+        "qualification": "group alignment is source/paper supported; individual dense values use a benchmark-choice fan-in-scaled law"
+      }
+    ]
+  },
+  "generator_binding": {
+    "module": "kacobench.inputs.l1.case_generator",
+    "callable": "materialize_case_input",
+    "implementation_module": "kacobench.inputs.l1.regular_convolution",
+    "contract": "one caller-supplied seed deterministically generates one complete public payload"
+  },
+  "resolved_materialization": {
+    "manifest_header": {
+      "materialization_note": "Case-authoring input materialization only. This artifact defines public X/W(/bias), source-backed shapes, dtypes, distributions, structural relations, and private seed derivation. It intentionally contains no reference, accuracy, candidate, timing, speedup, or aggregation policy. READY inputs are executable; BLOCKED inputs retain property/evidence contracts but have no shape or generator."
+    },
+    "profile": {
+      "input_id": "CV-R08",
+      "label": "Stable Diffusion skip-concat contraction convolution",
+      "materialization_status": "READY",
+      "spatial_rank": 2,
+      "tensor_boundary": "aligned deep and shallow X branches [1,1280,16,16] each are concatenated, GroupNorm(32)+SiLU transformed into public X[1,2560,16,16], then convolved with W[1280,2560,3,3]; weight columns retain the two 1280-channel branch groups",
+      "dtype": "float16",
+      "convolution": {
+        "kind": "regular_2d",
+        "in_channels": 2560,
+        "out_channels": 1280,
+        "groups": 1,
+        "kernel_size": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "padding_mode": "symmetric_zeros",
+        "padding": [
+          1,
+          1
+        ],
+        "bias": true,
+        "weight_column_groups": [
+          1280,
+          1280
+        ],
+        "structure_provenance": "exact_source_operator",
+        "source_operator": "diffusers CrossAttnUpBlock2D concatenates hidden_states with popped res_hidden_states on channel dim, then ResnetBlock2D applies norm1+SiLU before conv1"
+      },
+      "generator": {
+        "kind": "skip_concat_groupnorm_silu_2d",
+        "deep_channels": 1280,
+        "shallow_channels": 1280,
+        "num_groups": 32,
+        "groupnorm_eps": 1e-05,
+        "spatial_correlation": 2.0,
+        "deep_shallow_scale_ratio": 1.6,
+        "parameter_provenance": "benchmark_materialization_choice",
+        "source_supported_properties": [
+          "two spatially aligned branch identities",
+          "different deep/shallow magnitude regimes",
+          "concat then exact GroupNorm+SiLU"
+        ],
+        "evidence": [
+          {
+            "paper": "Latent Diffusion Models",
+            "url": "https://arxiv.org/abs/2112.10752",
+            "claim": "the diffusion U-Net uses multiscale skip-connected residual blocks",
+            "qualification": "architecture; exact concatenation order comes from source"
+          },
+          {
+            "paper": "Q-Diffusion",
+            "url": "https://arxiv.org/abs/2302.04304",
+            "claim": "deep and shallow shortcut branches have substantially different activation ranges and aligned weight-channel groups",
+            "qualification": "matched diffusion-U-Net empirical property; ratio 1.6 is a benchmark choice"
+          }
+        ]
+      },
+      "weight": {
+        "kind": "iid_uniform_dense",
+        "half_range": "sqrt(1/(Cin*Kh*Kw))",
+        "fixed_for_operator": true,
+        "properties": [
+          "cross_channel",
+          "zero_centered",
+          "symmetric",
+          "fully_dense",
+          "not_low_rank",
+          "branch_aligned_two_column_groups"
+        ],
+        "parameter_provenance": "benchmark_materialization_choice",
+        "evidence": [
+          {
+            "paper": "Q-Diffusion",
+            "url": "https://arxiv.org/abs/2302.04304",
+            "claim": "shortcut concatenation induces branch-aligned weight-channel groups",
+            "qualification": "group alignment is source/paper supported; individual dense values use a benchmark-choice fan-in-scaled law"
+          }
+        ]
+      },
+      "shape_source": {
+        "l3_case": "cases/l3/vision/stable_diffusion_coco_clipscore/full/meta.json",
+        "artifact_sha256": "4bc58a5a63c3913f1c9c898579d47f93d85864c5db1db84f397aad95c54c7788",
+        "checkpoint": "CompVis/stable-diffusion-v1-4",
+        "revision": "133a221b8aa7292a167afc5127cb63fb5005638b",
+        "config_rule": "UNet max block width=1280; at 16x16 an up-block concatenates 1280 deep + 1280 skip channels and conv1 maps 2560 to 1280"
+      },
+      "shapes": [
+        {
+          "shape_id": "unet_up_block_grid",
+          "batch": 1,
+          "channels": 2560,
+          "height": 16,
+          "width": 16
+        }
+      ]
+    },
+    "dependencies": []
+  },
+  "provenance": {
+    "source_profile_id": "CV-R08",
+    "source_shape_id": "unet_up_block_grid",
+    "source_profile_label": "Stable Diffusion skip-concat contraction convolution"
+  }
+}

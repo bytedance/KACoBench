@@ -1,0 +1,162 @@
+{
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "problem_id": "grouped_query_prefill",
+  "failure_score": 0.0,
+  "family": "pairwise_interaction",
+  "formal_input_panel": {
+    "aggregation_policy": "EQUAL_WEIGHT_DEPTH_THEN_EQUAL_WEIGHT_SOURCE",
+    "depth_selection_policy": "EXPLICIT_SHALLOW_MIDDLE_DEEP_FIRST_MIDDLE_LAST_NO_DUPLICATION",
+    "internal_depth_scoring_input_count": 3,
+    "materialized_source_slots": [
+      "T2-1"
+    ],
+    "panel_schema": "kaco_l2_formal_input_panel_v1",
+    "payload_contract": {
+      "activations.pt": "REQUIRED",
+      "states.pt": "REQUIRED_IFF_BOUNDARY_HAS_STATE",
+      "weights.pt": "REQUIRED_IFF_BOUNDARY_HAS_CHECKPOINT_PARAMETERS"
+    },
+    "schema": "kaco_l2_formal_input_panel_case_declaration_v1",
+    "selected_source_slots": [
+      "T2-1"
+    ],
+    "source_coverage_status": "MATERIALIZED",
+    "source_package_count": 1,
+    "source_packages": [
+      {
+        "asset_package": "granite_grouped_query_prefill_custom_scale_bf16_v1_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "e5df55deadf9f844349e0d8c85317984611a2dfb2016c69462e4c1f38a2a2061",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "grouped_query_prefill",
+          "input_id": "custom_scale",
+          "manifest_sha256": "052d6d285f1e3959ca7572f9318d56742ace63b09ed2bd4aa258608e964d4842",
+          "package_id": "granite_grouped_query_prefill_custom_scale_bf16_v1_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "T2-1:granite-4.0-h-350m:grouped_query_prefill:custom_scale",
+          "states_file_sha256": null,
+          "weights_file_sha256": null
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "77b8cbe9b64a73b4582fec247d5ab34f08904acba22a3357e78d741748bb2078",
+          "status": "PASS"
+        },
+        "package_id": "granite_grouped_query_prefill_custom_scale_bf16_v1_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": false
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": "full_prompt_sequence",
+            "execution_rank": 3,
+            "model_layer_index": 27,
+            "module_path": "model.layers.27.self_attn",
+            "stack": "decoder"
+          },
+          "middle": {
+            "axis_geometry": "full_prompt_sequence",
+            "execution_rank": 2,
+            "model_layer_index": 17,
+            "module_path": "model.layers.17.self_attn",
+            "stack": "decoder"
+          },
+          "shallow": {
+            "axis_geometry": "full_prompt_sequence",
+            "execution_rank": 0,
+            "model_layer_index": 10,
+            "module_path": "model.layers.10.self_attn",
+            "stack": "decoder"
+          }
+        },
+        "source_id": "T2-1:granite-4.0-h-350m:grouped_query_prefill:custom_scale"
+      }
+    ]
+  },
+  "formal_input_status": "MATERIALIZED",
+  "generator": "toy_attention",
+  "case_id": "custom_scale",
+  "input_kind": "real_slice",
+  "level": "l2",
+  "operation": "grouped_query_prefill_core",
+  "parameters": {
+    "operation": "grouped_query_prefill_core"
+  },
+  "recipe": {
+    "compatibility_instance": {
+      "observation_index": 0,
+      "package_id": "granite_grouped_query_prefill_custom_scale_layer17_bf16_v1",
+      "source_id": "T2-1:granite-4.0-h-350m:grouped_query_prefill:custom_scale"
+    },
+    "expected_observation_indices": [
+      0,
+      1,
+      2
+    ],
+    "fixture_role": "materialized_observation_bundle_v3",
+    "manifest": "manifest.json",
+    "operation": "grouped_query_prefill_core",
+    "public_proxy": {
+      "dtype": "bfloat16",
+      "formal_scoring_allowed": false,
+      "generator": "toy_attention",
+      "parameters": {
+        "attention_scale": 0.0625,
+        "batch_size": 1,
+        "head_dim": 16,
+        "heads": 4,
+        "kv_heads": 2,
+        "kv_len": 16,
+        "operation": "grouped_query_prefill_core",
+        "q_len": 16,
+        "seq_len": 16
+      },
+      "purpose": "ABI-only debug input; never used for formal baseline or scoring"
+    },
+    "source_packages": [
+      {
+        "asset_package": "granite_grouped_query_prefill_custom_scale_layer10_bf16_v1",
+        "eligible_layer_rank": 0,
+        "hook_boundary": "prepared post-normalization/post-position Q/K/V at the selected attention core; causal prefill context",
+        "model_layer_index": 10,
+        "module_path": "model.layers.10.self_attn",
+        "package_id": "granite_grouped_query_prefill_custom_scale_layer10_bf16_v1",
+        "source_id": "T2-1:granite-4.0-h-350m:grouped_query_prefill:custom_scale"
+      },
+      {
+        "asset_package": "granite_grouped_query_prefill_custom_scale_layer17_bf16_v1",
+        "eligible_layer_rank": 2,
+        "hook_boundary": "prepared post-normalization/post-position Q/K/V at the selected attention core; causal prefill context",
+        "model_layer_index": 17,
+        "module_path": "model.layers.17.self_attn",
+        "package_id": "granite_grouped_query_prefill_custom_scale_layer17_bf16_v1",
+        "source_id": "T2-1:granite-4.0-h-350m:grouped_query_prefill:custom_scale"
+      },
+      {
+        "asset_package": "granite_grouped_query_prefill_custom_scale_layer27_bf16_v1",
+        "eligible_layer_rank": 3,
+        "hook_boundary": "prepared post-normalization/post-position Q/K/V at the selected attention core; causal prefill context",
+        "model_layer_index": 27,
+        "module_path": "model.layers.27.self_attn",
+        "package_id": "granite_grouped_query_prefill_custom_scale_layer27_bf16_v1",
+        "source_id": "T2-1:granite-4.0-h-350m:grouped_query_prefill:custom_scale"
+      }
+    ]
+  },
+  "reference_dtype": "bf16",
+  "runner": "grouped_query_prefill_reference",
+  "score_weight": 1.0,
+  "source": "ibm-granite/granite-4.0-h-350m@3b17b717b8f2f5d305b0a92c1491e239aeda19c8",
+  "track": ""
+}

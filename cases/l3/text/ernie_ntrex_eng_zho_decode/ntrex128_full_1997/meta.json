@@ -1,0 +1,80 @@
+{
+  "problem_id": "ernie_ntrex_eng_zho_decode",
+  "case_id": "ntrex128_full_1997",
+  "slot": "T3-1",
+  "level": "l3",
+  "family": "text",
+  "input_kind": "real_checkpoint",
+  "quality_mode": "task_accuracy",
+  "metric_direction": "higher_is_better",
+  "runner": "frozen_text_generation_reference",
+  "generator": null,
+  "seed": 20260820,
+  "reference_dtype": "bf16",
+  "parameters": {
+    "model_config": {
+      "config_id": "ernie_4_5_0_3b",
+      "model_family": "ernie",
+      "task": "frozen_text_generation",
+      "generation": {
+        "do_sample": false,
+        "num_beams": 1,
+        "max_new_tokens": 256
+      }
+    },
+    "batch_size": 1,
+    "panel_batch_size": 128,
+    "seq_len": 0,
+    "phase": "decode",
+    "phase_protocol": "transformer_prefill_decode_v1",
+    "state_adapter": "official_forward_cache_snapshot_v1",
+    "decode_context_policy": "full_frozen_prompt_then_generated_prefix"
+  },
+  "model_recipe": {
+    "model": "baidu/ERNIE-4.5-0.3B-Base-PT",
+    "revision": "2d64320bf1b5b97f19a7eccf221fedb57e7ec02a",
+    "dtype": "bf16",
+    "trust_remote_code": false
+  },
+  "eval": {
+    "tasks": [
+      "frozen_text_generation"
+    ],
+    "max_examples": null,
+    "self_check_fixture": {
+      "dataset_key": "flores200_eng_latn_zho_hans_dev_64_self_check",
+      "source_subdir": "."
+    },
+    "text_runtime": {
+      "implementation_priority": "minimal deterministic translation instruction plus sacrebleu 2.5.1 CHRF",
+      "asset_subdir": "ntrex128_eng_zho_cn",
+      "input_leaf": {
+        "relative_path": "ntrex_eng_inputs.jsonl",
+        "rows": 1997
+      },
+      "reference_leaf": {
+        "relative_path": "ntrex_zho_cn_references.jsonl",
+        "rows": 1997
+      },
+      "id_key": "sample_id",
+      "reference_field": "reference_text",
+      "prompt_id": "ntrex_eng_zho_instruction_v1",
+      "metric": "chrf++",
+      "generation": {
+        "do_sample": false,
+        "num_beams": 1,
+        "max_new_tokens": 256
+      },
+      "primitive_carrier": "strict_json_sample_id_text_v1",
+      "trusted_scorer": "sacrebleu.metrics.CHRF(char_order=6,word_order=2,beta=2)@2.5.1"
+    },
+    "final_panel": {
+      "final_panel_size": 1997,
+      "panel_selection_rule": "retain all 1,997 NTREX rows in the existing frozen source order",
+      "loader_max_examples": 1997
+    }
+  },
+  "failure_score": 0.0,
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "score_weight": 1.0
+}

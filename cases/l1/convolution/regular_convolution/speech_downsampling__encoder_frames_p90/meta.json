@@ -1,0 +1,256 @@
+{
+  "schema_version": 3,
+  "artifact_kind": "kaco_l1_case",
+  "level": "l1",
+  "family": "Convolution",
+  "problem_id": "regular_convolution",
+  "case_id": "speech_downsampling__encoder_frames_p90",
+  "semantic_role": "speech_downsampling",
+  "title": "Seamless speech sequence downsampling convolution — encoder_frames_p90",
+  "public_operation": "Y[co] = sum_{ci,j} W[co,ci,j] * Xpad[ci, stride*.+j] (regular cross-channel convolution; groups=1)",
+  "tensor_boundary": "post-LayerNorm speech-encoder adapter hidden X[B,1024,T] and fixed W[2048,1024,8] into Conv1d stride 8 pad 4; the following GLU is outside the public operation",
+  "dtype": "float32",
+  "shape": {
+    "shape_id": "encoder_frames_p90",
+    "batch": 1,
+    "channels": 1024,
+    "length": 1100,
+    "sample_length": 352320,
+    "percentile": "p90"
+  },
+  "numerical_and_structural_contract": {
+    "input": {
+      "generator": {
+        "kind": "layernorm_temporal_speech_1d",
+        "correlation_time": 4.0,
+        "layernorm_eps": 1e-05,
+        "parameter_provenance": "benchmark_materialization_choice",
+        "source_supported_properties": [
+          "channel-axis LayerNorm boundary",
+          "temporal locality of speech features"
+        ],
+        "evidence": [
+          {
+            "paper": "SeamlessM4T v2",
+            "url": "https://arxiv.org/abs/2312.05187",
+            "claim": "the speech encoder uses a convolutional adapter for temporal downsampling",
+            "qualification": "architecture and boundary; correlation time and epsilon are benchmark choices, not a checkpoint-distribution measurement"
+          },
+          {
+            "paper": "Conformer",
+            "url": "https://arxiv.org/abs/2005.08100",
+            "claim": "speech encoder features retain local temporal structure around convolutional modules",
+            "qualification": "architecture-class temporal-locality support only"
+          }
+        ]
+      },
+      "weight": {
+        "kind": "iid_uniform_dense",
+        "half_range": "sqrt(1/(Cin*K))",
+        "fixed_for_operator": true,
+        "properties": [
+          "cross_channel",
+          "zero_centered",
+          "symmetric",
+          "fully_dense",
+          "not_low_rank"
+        ],
+        "parameter_provenance": "benchmark_materialization_choice",
+        "evidence": [
+          {
+            "paper": "Delving Deep into Rectifiers",
+            "url": "https://arxiv.org/abs/1502.01852",
+            "claim": "fan-in variance scaling motivates a scale-normalized dense convolution-kernel generator",
+            "qualification": "the uniform law and constant are benchmark choices, not a checkpoint-weight measurement"
+          }
+        ]
+      },
+      "convolution": {
+        "kind": "regular_1d",
+        "in_channels": 1024,
+        "out_channels": 2048,
+        "groups": 1,
+        "kernel_size": 8,
+        "stride": 8,
+        "dilation": 1,
+        "padding_mode": "symmetric_zeros",
+        "padding": 4,
+        "bias": true,
+        "structure_provenance": "exact_source_operator",
+        "source_operator": "SeamlessM4Tv2ConformerAdapterLayer residual/self-attention Conv1d(hidden_size,2*hidden_size,adaptor_kernel_size,stride=adaptor_stride,padding=adaptor_stride//2)"
+      }
+    },
+    "case": {}
+  },
+  "operand_visibility": {
+    "fixed_build_time": [
+      "weight",
+      "bias",
+      "spatial_rank",
+      "conv_spec"
+    ],
+    "runtime": [
+      "x"
+    ]
+  },
+  "evidence": {
+    "shape": {
+      "l3_case": "cases/l3/audio/seamless_m4t_fleurs_s2st/full/meta.json",
+      "artifact_sha256": "2f0ad72123c690ca6df30f5de5671683a6768baf057fbc88a07c643ddc693b45",
+      "checkpoint": "facebook/seamless-m4t-v2-large",
+      "revision": "5f8cc790b19fc3f67a61c105133b20b34e3dcb76",
+      "config_rule": "hidden_size=1024, adaptor_kernel_size=8, adaptor_stride=8 fix all convolution dimensions; the encoder-frame length T is bound by the frozen FLEURS front-end frame-length statistic (see length_provenance)"
+    },
+    "numerical_and_structural": [
+      {
+        "paper": "SeamlessM4T v2",
+        "url": "https://arxiv.org/abs/2312.05187",
+        "claim": "the speech encoder uses a convolutional adapter for temporal downsampling",
+        "qualification": "architecture and boundary; correlation time and epsilon are benchmark choices, not a checkpoint-distribution measurement"
+      },
+      {
+        "paper": "Conformer",
+        "url": "https://arxiv.org/abs/2005.08100",
+        "claim": "speech encoder features retain local temporal structure around convolutional modules",
+        "qualification": "architecture-class temporal-locality support only"
+      },
+      {
+        "paper": "Delving Deep into Rectifiers",
+        "url": "https://arxiv.org/abs/1502.01852",
+        "claim": "fan-in variance scaling motivates a scale-normalized dense convolution-kernel generator",
+        "qualification": "the uniform law and constant are benchmark choices, not a checkpoint-weight measurement"
+      }
+    ]
+  },
+  "generator_binding": {
+    "module": "kacobench.inputs.l1.case_generator",
+    "callable": "materialize_case_input",
+    "implementation_module": "kacobench.inputs.l1.regular_convolution",
+    "contract": "one caller-supplied seed deterministically generates one complete public payload"
+  },
+  "resolved_materialization": {
+    "manifest_header": {
+      "materialization_note": "Case-authoring input materialization only. This artifact defines public X/W(/bias), source-backed shapes, dtypes, distributions, structural relations, and private seed derivation. It intentionally contains no reference, accuracy, candidate, timing, speedup, or aggregation policy. READY inputs are executable; BLOCKED inputs retain property/evidence contracts but have no shape or generator."
+    },
+    "profile": {
+      "input_id": "CV-R01",
+      "label": "Seamless speech sequence downsampling convolution",
+      "materialization_status": "READY",
+      "spatial_rank": 1,
+      "tensor_boundary": "post-LayerNorm speech-encoder adapter hidden X[B,1024,T] and fixed W[2048,1024,8] into Conv1d stride 8 pad 4; the following GLU is outside the public operation",
+      "dtype": "float32",
+      "convolution": {
+        "kind": "regular_1d",
+        "in_channels": 1024,
+        "out_channels": 2048,
+        "groups": 1,
+        "kernel_size": 8,
+        "stride": 8,
+        "dilation": 1,
+        "padding_mode": "symmetric_zeros",
+        "padding": 4,
+        "bias": true,
+        "structure_provenance": "exact_source_operator",
+        "source_operator": "SeamlessM4Tv2ConformerAdapterLayer residual/self-attention Conv1d(hidden_size,2*hidden_size,adaptor_kernel_size,stride=adaptor_stride,padding=adaptor_stride//2)"
+      },
+      "generator": {
+        "kind": "layernorm_temporal_speech_1d",
+        "correlation_time": 4.0,
+        "layernorm_eps": 1e-05,
+        "parameter_provenance": "benchmark_materialization_choice",
+        "source_supported_properties": [
+          "channel-axis LayerNorm boundary",
+          "temporal locality of speech features"
+        ],
+        "evidence": [
+          {
+            "paper": "SeamlessM4T v2",
+            "url": "https://arxiv.org/abs/2312.05187",
+            "claim": "the speech encoder uses a convolutional adapter for temporal downsampling",
+            "qualification": "architecture and boundary; correlation time and epsilon are benchmark choices, not a checkpoint-distribution measurement"
+          },
+          {
+            "paper": "Conformer",
+            "url": "https://arxiv.org/abs/2005.08100",
+            "claim": "speech encoder features retain local temporal structure around convolutional modules",
+            "qualification": "architecture-class temporal-locality support only"
+          }
+        ]
+      },
+      "weight": {
+        "kind": "iid_uniform_dense",
+        "half_range": "sqrt(1/(Cin*K))",
+        "fixed_for_operator": true,
+        "properties": [
+          "cross_channel",
+          "zero_centered",
+          "symmetric",
+          "fully_dense",
+          "not_low_rank"
+        ],
+        "parameter_provenance": "benchmark_materialization_choice",
+        "evidence": [
+          {
+            "paper": "Delving Deep into Rectifiers",
+            "url": "https://arxiv.org/abs/1502.01852",
+            "claim": "fan-in variance scaling motivates a scale-normalized dense convolution-kernel generator",
+            "qualification": "the uniform law and constant are benchmark choices, not a checkpoint-weight measurement"
+          }
+        ]
+      },
+      "shape_source": {
+        "l3_case": "cases/l3/audio/seamless_m4t_fleurs_s2st/full/meta.json",
+        "artifact_sha256": "2f0ad72123c690ca6df30f5de5671683a6768baf057fbc88a07c643ddc693b45",
+        "checkpoint": "facebook/seamless-m4t-v2-large",
+        "revision": "5f8cc790b19fc3f67a61c105133b20b34e3dcb76",
+        "config_rule": "hidden_size=1024, adaptor_kernel_size=8, adaptor_stride=8 fix all convolution dimensions; the encoder-frame length T is bound by the frozen FLEURS front-end frame-length statistic (see length_provenance)"
+      },
+      "length_provenance": {
+        "frozen_artifact": "cases/l3/audio/seamless_m4t_fleurs_s2st/full/meta.json",
+        "artifact_sha256": "2f0ad72123c690ca6df30f5de5671683a6768baf057fbc88a07c643ddc693b45",
+        "checkpoint": "facebook/seamless-m4t-v2-large",
+        "revision": "5f8cc790b19fc3f67a61c105133b20b34e3dcb76",
+        "checkpoint_config_sha256": "4b2fa9d863cc3033adaf261e6c3e32ad90347ee2f199a349ba1c77d5e26a605f",
+        "preprocessor_config_sha256": "59294da7ee216cf80f8083180cdb0ace7efabbe35a8b9009c5cab341af2bd1c7",
+        "processor_source": "AutoProcessor / SeamlessM4Tv2 feature extractor for facebook/seamless-m4t-v2-large",
+        "dataset": "google/fleurs de_de test split, frozen test.tsv",
+        "dataset_revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+        "dataset_tsv_sha256": "82fab72c58a347345675c238f2492bb997105a4ab45d69e2a2b34ed29082fa97",
+        "dataset_rows": 862,
+        "frame_length": 400,
+        "hop_length": 160,
+        "center": false,
+        "frame_count_rule": "F = 1 + floor((N - 400) / 160) over the exact center=false frame_length=400 hop=160 feature extractor",
+        "encoder_length_rule": "the pinned SeamlessM4TFeatureExtractor has stride=2: after padding the frame axis to a multiple of 2 it stacks each adjacent pair and selects mask positions 1,3,...; the effective (unmasked) length is T = floor(F / 2)",
+        "boundary_trace": "pinned feature extractor mask -> stride-2 adjacent-frame stacking -> Conformer feature projection (LayerNorm+Linear, length preserving) -> Conformer encoder (length preserving) -> adapter pre-LayerNorm input; CV-R01 consumes this independently traced T before its public stride-8 convolution",
+        "method": "nearest_rank",
+        "sample_lengths": {
+          "p10": 105600,
+          "p90": 352320
+        },
+        "boundary_lengths": {
+          "p10": 329,
+          "p90": 1100
+        },
+        "ordered_t_sha256": "9a73c9eb941c31694344f7d2b9fa8329ee3ea0547595ca5706d2f8ee8282e7dc",
+        "derivation": "Over the 862 frozen FLEURS de_de test samples, the nearest-rank p10/p90 waveform lengths are 105600 and 352320; applying F=1+floor((N-400)/160) then T=floor(F/2) yields encoder lengths 329 and 1100. The ordered per-sample encoder-length vector fingerprints to ordered_t_sha256. T is a source-traced statistic, never a hand-entered constant."
+      },
+      "shapes": [
+        {
+          "shape_id": "encoder_frames_p90",
+          "batch": 1,
+          "channels": 1024,
+          "length": 1100,
+          "sample_length": 352320,
+          "percentile": "p90"
+        }
+      ]
+    },
+    "dependencies": []
+  },
+  "provenance": {
+    "source_profile_id": "CV-R01",
+    "source_shape_id": "encoder_frames_p90",
+    "source_profile_label": "Seamless speech sequence downsampling convolution"
+  }
+}

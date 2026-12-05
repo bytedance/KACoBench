@@ -1,0 +1,91 @@
+{
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "problem_id": "strided_attention_adapter",
+  "failure_score": 0.0,
+  "family": "composite_blocks",
+  "formal_input_panel": {
+    "aggregation_policy": "EQUAL_WEIGHT_DEPTH_THEN_EQUAL_WEIGHT_SOURCE",
+    "depth_selection_policy": "EXPLICIT_SHALLOW_MIDDLE_DEEP_FIRST_MIDDLE_LAST_NO_DUPLICATION",
+    "internal_depth_scoring_input_count": 1,
+    "materialized_source_slots": [
+      "A3"
+    ],
+    "panel_schema": "kaco_l2_formal_input_panel_v1",
+    "payload_contract": {
+      "activations.pt": "REQUIRED",
+      "states.pt": "REQUIRED_IFF_BOUNDARY_HAS_STATE",
+      "weights.pt": "REQUIRED_IFF_BOUNDARY_HAS_CHECKPOINT_PARAMETERS"
+    },
+    "schema": "kaco_l2_formal_input_panel_case_declaration_v1",
+    "selected_source_slots": [
+      "A3"
+    ],
+    "source_coverage_status": "MATERIALIZED",
+    "source_package_count": 1,
+    "source_packages": [
+      {
+        "asset_package": "seamless_a3_strided_attention_adapter_subsampled_sequence_fp32_v1_panel_v1",
+        "available_depth_roles": [
+          "shallow"
+        ],
+        "depth_scoring_input_count": 1,
+        "fingerprint": {
+          "activations_file_sha256": "d467825573485674ef7260937c705a4d2c62f1d7244c6c0c7d21faf4d08a2cb4",
+          "available_depth_roles": [
+            "shallow"
+          ],
+          "case_id": "strided_attention_adapter",
+          "input_id": "subsampled_sequence",
+          "manifest_sha256": "df60413251423de83be325de5d5d55a70f6ca42aba1fedfb3dc61d8b87c86f93",
+          "package_id": "seamless_a3_strided_attention_adapter_subsampled_sequence_fp32_v1_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "A3:seamless-m4t-v2-large:strided_attention_adapter:subsampled_sequence",
+          "states_file_sha256": null,
+          "weights_file_sha256": "8c55ed57b7e4f9a3798ae59f6258f1541aaa982ad0902fffb9bb590cf648911a"
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "c3d4ae8b232bf97ffd14127269e9d77965571d79beb84d355a74c6334c856ef1",
+          "status": "PASS"
+        },
+        "package_id": "seamless_a3_strided_attention_adapter_subsampled_sequence_fp32_v1_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": true
+        },
+        "selected_modules": {
+          "shallow": {
+            "axis_geometry": "stride8_subsampled_speech_sequence",
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "speech_encoder.adapter.layers.0",
+            "stack": "encoder"
+          }
+        },
+        "source_id": "A3:seamless-m4t-v2-large:strided_attention_adapter:subsampled_sequence"
+      }
+    ]
+  },
+  "formal_input_status": "MATERIALIZED",
+  "generator": "frozen_structural",
+  "case_id": "subsampled_sequence",
+  "input_kind": "random",
+  "level": "l2",
+  "operation": "strided_attention_adapter",
+  "parameters": {
+    "batch_size": 2,
+    "heads": 4,
+    "hidden_size": 32,
+    "kernel_size": 8,
+    "norm_eps": 1e-05,
+    "operation": "strided_attention_adapter",
+    "seq_len": 32,
+    "stride": 8
+  },
+  "reference_dtype": "bf16",
+  "runner": "frozen_structural_reference",
+  "score_weight": 1.0,
+  "seed": 2852,
+  "source": "SeamlessM4T v2 adapter architecture proxy",
+  "track": ""
+}

@@ -1,0 +1,162 @@
+{
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "problem_id": "projected_qknorm_gqa_prefill",
+  "failure_score": 0.0,
+  "family": "pairwise_interaction",
+  "formal_input_panel": {
+    "aggregation_policy": "EQUAL_WEIGHT_DEPTH_THEN_EQUAL_WEIGHT_SOURCE",
+    "depth_selection_policy": "EXPLICIT_SHALLOW_MIDDLE_DEEP_FIRST_MIDDLE_LAST_NO_DUPLICATION",
+    "internal_depth_scoring_input_count": 3,
+    "materialized_source_slots": [
+      "T4-1"
+    ],
+    "panel_schema": "kaco_l2_formal_input_panel_v1",
+    "payload_contract": {
+      "activations.pt": "REQUIRED",
+      "states.pt": "REQUIRED_IFF_BOUNDARY_HAS_STATE",
+      "weights.pt": "REQUIRED_IFF_BOUNDARY_HAS_CHECKPOINT_PARAMETERS"
+    },
+    "schema": "kaco_l2_formal_input_panel_case_declaration_v1",
+    "selected_source_slots": [
+      "T4-1"
+    ],
+    "source_coverage_status": "MATERIALIZED",
+    "source_package_count": 1,
+    "source_packages": [
+      {
+        "asset_package": "exaone4_projected_qknorm_gqa_prefill_normalized_heads_bf16_v1_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "5178cb69934d500923d7421afa5504b06c0dd06d99cc797d0bf245a5a6e8d9bb",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "projected_qknorm_gqa_prefill",
+          "input_id": "normalized_heads",
+          "manifest_sha256": "faedd3f20175e8935b1aa753f4f3c6060ba25e2f0253296232c935a9c00b8393",
+          "package_id": "exaone4_projected_qknorm_gqa_prefill_normalized_heads_bf16_v1_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "T4-1:exaone-4.0-1.2b:projected_qknorm_gqa_prefill",
+          "states_file_sha256": null,
+          "weights_file_sha256": "84f7b2c0b6831124037b2f4a9a836178ffd5ebc6e2c3f860387ece70bbaaee46"
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "84dc7ea7abd16d34a0cb6e66b8f4a2ebe429de9f5fcd4b2cb209321f6ba82616",
+          "status": "PASS"
+        },
+        "package_id": "exaone4_projected_qknorm_gqa_prefill_normalized_heads_bf16_v1_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": true
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": null,
+            "execution_rank": 29,
+            "model_layer_index": 29,
+            "module_path": "model.layers.29.self_attn",
+            "stack": null
+          },
+          "middle": {
+            "axis_geometry": null,
+            "execution_rank": 15,
+            "model_layer_index": 15,
+            "module_path": "model.layers.15.self_attn",
+            "stack": null
+          },
+          "shallow": {
+            "axis_geometry": null,
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "model.layers.0.self_attn",
+            "stack": null
+          }
+        },
+        "source_id": "T4-1:exaone-4.0-1.2b:projected_qknorm_gqa_prefill"
+      }
+    ]
+  },
+  "formal_input_status": "MATERIALIZED",
+  "generator": "frozen_pairwise",
+  "case_id": "normalized_heads",
+  "input_kind": "real_slice",
+  "level": "l2",
+  "operation": "projected_qknorm_gqa_prefill",
+  "parameters": {
+    "operation": "projected_qknorm_gqa_prefill"
+  },
+  "recipe": {
+    "compatibility_instance": {
+      "observation_index": 0,
+      "package_id": "exaone4_projected_qknorm_gqa_prefill_normalized_heads_layer15_bf16_v1",
+      "source_id": "T4-1:exaone-4.0-1.2b:projected_qknorm_gqa_prefill"
+    },
+    "expected_observation_indices": [
+      0,
+      1,
+      2
+    ],
+    "fixture_role": "materialized_observation_bundle_v3",
+    "manifest": "manifest.json",
+    "operation": "projected_qknorm_gqa_prefill",
+    "public_proxy": {
+      "dtype": "bfloat16",
+      "formal_scoring_allowed": false,
+      "generator": "frozen_pairwise",
+      "parameters": {
+        "batch_size": 1,
+        "head_dim": 16,
+        "heads": 4,
+        "hidden_size": 64,
+        "kv_heads": 2,
+        "kv_len": 16,
+        "norm_eps": 1e-05,
+        "operation": "projected_qknorm_gqa_prefill",
+        "seq_len": 16
+      },
+      "purpose": "ABI-only debug input; never used for formal baseline or scoring"
+    },
+    "source_packages": [
+      {
+        "asset_package": "exaone4_projected_qknorm_gqa_prefill_normalized_heads_layer0_bf16_v1",
+        "eligible_layer_rank": 0,
+        "hook_boundary": "raw decoder-layer hidden states through bias-free Q/K/V projections, per-head Q/K RMSNorm, scaled Llama-3 RoPE, 32Q/8KV causal GQA, bias-free output projection and post-attention branch RMSNorm; before residual add",
+        "model_layer_index": 0,
+        "module_path": "model.layers.0.self_attn",
+        "package_id": "exaone4_projected_qknorm_gqa_prefill_normalized_heads_layer0_bf16_v1",
+        "source_id": "T4-1:exaone-4.0-1.2b:projected_qknorm_gqa_prefill"
+      },
+      {
+        "asset_package": "exaone4_projected_qknorm_gqa_prefill_normalized_heads_layer15_bf16_v1",
+        "eligible_layer_rank": 15,
+        "hook_boundary": "raw decoder-layer hidden states through bias-free Q/K/V projections, per-head Q/K RMSNorm, scaled Llama-3 RoPE, 32Q/8KV causal GQA, bias-free output projection and post-attention branch RMSNorm; before residual add",
+        "model_layer_index": 15,
+        "module_path": "model.layers.15.self_attn",
+        "package_id": "exaone4_projected_qknorm_gqa_prefill_normalized_heads_layer15_bf16_v1",
+        "source_id": "T4-1:exaone-4.0-1.2b:projected_qknorm_gqa_prefill"
+      },
+      {
+        "asset_package": "exaone4_projected_qknorm_gqa_prefill_normalized_heads_layer29_bf16_v1",
+        "eligible_layer_rank": 29,
+        "hook_boundary": "raw decoder-layer hidden states through bias-free Q/K/V projections, per-head Q/K RMSNorm, scaled Llama-3 RoPE, 32Q/8KV causal GQA, bias-free output projection and post-attention branch RMSNorm; before residual add",
+        "model_layer_index": 29,
+        "module_path": "model.layers.29.self_attn",
+        "package_id": "exaone4_projected_qknorm_gqa_prefill_normalized_heads_layer29_bf16_v1",
+        "source_id": "T4-1:exaone-4.0-1.2b:projected_qknorm_gqa_prefill"
+      }
+    ]
+  },
+  "reference_dtype": "bf16",
+  "runner": "frozen_pairwise_reference",
+  "score_weight": 1.0,
+  "source": "LGAI-EXAONE/EXAONE-4.0-1.2B@3abf2810673c7c0778df64a73c2d52eab32d91c4",
+  "track": ""
+}

@@ -1,0 +1,16 @@
+{
+  "config": "3.0.0",
+  "hf_id": "abisee/cnn_dailymail",
+  "revision": "96df5e686bee6baa90b8bee7c28b81fa3fa6223d",
+  "files": {
+    "README.md": {
+      "repo_path": "README.md"
+    },
+    "train-00000.parquet": {
+      "repo_path": "3.0.0/train-00000-of-00003.parquet"
+    },
+    "test.parquet": {
+      "repo_path": "3.0.0/test-00000-of-00001.parquet"
+    }
+  }
+}

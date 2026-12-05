@@ -1,0 +1,110 @@
+{
+  "problem_id": "lambada_last_word_generation_opt_125m_prefill",
+  "case_id": "lambada_openai_test_full_5153",
+  "slot": "T1-3",
+  "level": "l3",
+  "family": "text",
+  "input_kind": "real_checkpoint",
+  "quality_mode": "task_accuracy",
+  "metric_direction": "higher_is_better",
+  "runner": "generation_reference",
+  "generator": "generated_generation",
+  "seed": 20260820,
+  "reference_dtype": "fp16",
+  "parameters": {
+    "model_config": {
+      "config_id": "opt_125m",
+      "model_family": "opt",
+      "task": "lambada_generation",
+      "architecture": "OPTForCausalLM",
+      "generation": {
+        "max_new_tokens": 8,
+        "do_sample": false,
+        "num_beams": 1
+      }
+    },
+    "batch_size": 1,
+    "seq_len": 0,
+    "phase": "prefill",
+    "phase_protocol": "transformer_prefill_decode_v1",
+    "state_adapter": "official_forward_cache_snapshot_v1"
+  },
+  "model_recipe": {
+    "model": "facebook/opt-125m",
+    "revision": "27dcfa74d334bc871f3234de431e71c6eeba5dd6",
+    "dtype": "fp16",
+    "trust_remote_code": false
+  },
+  "eval": {
+    "self_check_fixture": {
+      "kind": "lambada",
+      "source": "first 128 frozen LAMBADA examples, excluded from formal scoring",
+      "dataset_key": "lambada_openai_test_full_5153",
+      "max_examples": 128,
+      "files": {
+        "inputs": "lambada_inputs.jsonl",
+        "references": "lambada_references.jsonl"
+      }
+    },
+    "tasks": [
+      "lambada_generation"
+    ],
+    "protocol": {
+      "shots": 0,
+      "prepend_bos": false,
+      "target_delimiter": " ",
+      "metric": "normalized_exact_match"
+    },
+    "max_examples": null,
+    "dataset_asset": {
+      "dataset_key": "lambada_openai_test_full_5153",
+      "source_repository": "EleutherAI/lambada_openai",
+      "source_revision": "900124bf3b8235c6daf21033af9948b3f07346c4",
+      "source_config": "default",
+      "source_split": "test",
+      "selected_rows": 5153,
+      "processing": "final_non_whitespace_token",
+      "input": {
+        "relative_path": "lambada_inputs.jsonl",
+        "rows": 5153,
+        "contains_labels": false
+      },
+      "reference": {
+        "relative_path": "lambada_references.jsonl",
+        "rows": 5153,
+        "evaluator_only": true
+      }
+    },
+    "text_runtime": {
+      "implementation_priority": "KACo existing LAMBADA normalizer and generation runner",
+      "asset_subdir": "lambada_openai_test_full_5153",
+      "input_leaf": {
+        "relative_path": "lambada_inputs.jsonl",
+        "rows": 5153
+      },
+      "reference_leaf": {
+        "relative_path": "lambada_references.jsonl",
+        "rows": 5153
+      },
+      "id_key": "row_id",
+      "reference_field": "target",
+      "prompt_id": "lambada_context_v1",
+      "metric": "lambada_normalized_exact_match",
+      "generation": {
+        "do_sample": false,
+        "num_beams": 1,
+        "max_new_tokens": 8
+      },
+      "primitive_carrier": "strict_json_sample_id_text_v1",
+      "trusted_scorer": "kacobench.evaluation.l3.frozen_text_generation.trusted_reduce_text"
+    },
+    "final_panel": {
+      "final_panel_size": 5025,
+      "panel_selection_rule": "exclude first 128 public self-check rows; score remaining 5,025 in frozen source order",
+      "loader_max_examples": 5025
+    }
+  },
+  "failure_score": 0.0,
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "score_weight": 1.0
+}

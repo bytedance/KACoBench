@@ -1,0 +1,157 @@
+{
+  "schema_version": 3,
+  "artifact_kind": "kaco_l1_case",
+  "level": "l1",
+  "family": "Matrix Multiplication",
+  "problem_id": "dense_gemm",
+  "case_id": "shared_expert_down__batch1_shared_down",
+  "semantic_role": "shared_expert_down",
+  "title": "DeepSeek-OCR shared-expert down — batch1_shared_down",
+  "public_operation": "C = A @ B",
+  "tensor_boundary": "post-SwiGLU shared-expert activation x packed shared-expert down weight",
+  "dtype": "bfloat16",
+  "shape": {
+    "shape_id": "batch1_shared_down",
+    "m": 1,
+    "k": 1792,
+    "n": 1280
+  },
+  "numerical_and_structural_contract": {
+    "input": {
+      "generator": {
+        "kind": "post_swiglu_independent_mixture",
+        "tail_probability": 0.015,
+        "tail_scale": 6.0,
+        "parameter_provenance": "benchmark_materialization_choice",
+        "evidence": [
+          {
+            "paper": "Scaling FP8 training to trillion-token LLMs",
+            "url": "https://arxiv.org/abs/2409.12517",
+            "claim": "SwiGLU outlier amplification at final linear input",
+            "qualification": "architecture-class, not checkpoint measurement"
+          }
+        ]
+      },
+      "weight": {
+        "kind": "iid_uniform_dense",
+        "half_range": "sqrt(3/K)",
+        "fixed_for_operator": true,
+        "properties": [
+          "zero_centered",
+          "symmetric",
+          "flat_value_density",
+          "fully_dense"
+        ],
+        "parameter_provenance": "benchmark_materialization_choice",
+        "evidence": [
+          {
+            "paper": "SmoothQuant",
+            "url": "https://arxiv.org/abs/2211.10438",
+            "claim": "original LLM linear weights are flat and uniform relative to activation outliers",
+            "qualification": "architecture-class, not checkpoint measurement"
+          }
+        ]
+      }
+    },
+    "case": {}
+  },
+  "operand_visibility": {
+    "fixed_build_time": [
+      "b"
+    ],
+    "runtime": [
+      "a"
+    ]
+  },
+  "evidence": {
+    "shape": {
+      "l3_case": "cases/l3/multimodal/deepseek_ocr_olmocr/full/meta.json",
+      "checkpoint": "deepseek-ai/DeepSeek-OCR",
+      "revision": "9f30c71f441d010e5429c532364a86705536c53a",
+      "config_rule": "hidden_size=1280; shared intermediate=896*2=1792; batch-1 autoregressive decode"
+    },
+    "numerical_and_structural": [
+      {
+        "paper": "Scaling FP8 training to trillion-token LLMs",
+        "url": "https://arxiv.org/abs/2409.12517",
+        "claim": "SwiGLU outlier amplification at final linear input",
+        "qualification": "architecture-class, not checkpoint measurement"
+      },
+      {
+        "paper": "SmoothQuant",
+        "url": "https://arxiv.org/abs/2211.10438",
+        "claim": "original LLM linear weights are flat and uniform relative to activation outliers",
+        "qualification": "architecture-class, not checkpoint measurement"
+      }
+    ]
+  },
+  "generator_binding": {
+    "module": "kacobench.inputs.l1.case_generator",
+    "callable": "materialize_case_input",
+    "implementation_module": "kacobench.inputs.l1.dense_gemm",
+    "contract": "one caller-supplied seed deterministically generates one complete public payload"
+  },
+  "resolved_materialization": {
+    "manifest_header": {},
+    "profile": {
+      "input_id": "MM-D07",
+      "label": "DeepSeek-OCR shared-expert down",
+      "tensor_boundary": "post-SwiGLU shared-expert activation x packed shared-expert down weight",
+      "dtype": "bfloat16",
+      "generator": {
+        "kind": "post_swiglu_independent_mixture",
+        "tail_probability": 0.015,
+        "tail_scale": 6.0,
+        "parameter_provenance": "benchmark_materialization_choice",
+        "evidence": [
+          {
+            "paper": "Scaling FP8 training to trillion-token LLMs",
+            "url": "https://arxiv.org/abs/2409.12517",
+            "claim": "SwiGLU outlier amplification at final linear input",
+            "qualification": "architecture-class, not checkpoint measurement"
+          }
+        ]
+      },
+      "weight": {
+        "kind": "iid_uniform_dense",
+        "half_range": "sqrt(3/K)",
+        "fixed_for_operator": true,
+        "properties": [
+          "zero_centered",
+          "symmetric",
+          "flat_value_density",
+          "fully_dense"
+        ],
+        "parameter_provenance": "benchmark_materialization_choice",
+        "evidence": [
+          {
+            "paper": "SmoothQuant",
+            "url": "https://arxiv.org/abs/2211.10438",
+            "claim": "original LLM linear weights are flat and uniform relative to activation outliers",
+            "qualification": "architecture-class, not checkpoint measurement"
+          }
+        ]
+      },
+      "shape_source": {
+        "l3_case": "cases/l3/multimodal/deepseek_ocr_olmocr/full/meta.json",
+        "checkpoint": "deepseek-ai/DeepSeek-OCR",
+        "revision": "9f30c71f441d010e5429c532364a86705536c53a",
+        "config_rule": "hidden_size=1280; shared intermediate=896*2=1792; batch-1 autoregressive decode"
+      },
+      "shapes": [
+        {
+          "shape_id": "batch1_shared_down",
+          "m": 1,
+          "k": 1792,
+          "n": 1280
+        }
+      ]
+    },
+    "dependencies": []
+  },
+  "provenance": {
+    "source_profile_id": "MM-D07",
+    "source_shape_id": "batch1_shared_down",
+    "source_profile_label": "DeepSeek-OCR shared-expert down"
+  }
+}

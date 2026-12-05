@@ -1,0 +1,26 @@
+{
+  "case_id": "routed_expert_mixture",
+  "family": "conditional_routing",
+  "input_id": "top6_nonrenormalized",
+  "internal_depth_scoring_input_count": 3,
+  "packages": [
+    {
+      "activations_file_sha256": "1c41eee09f1e5fcbf4884002311895798aebed5776aef0701f5745a0e3e8d3d4",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "routed_expert_mixture",
+      "input_id": "top6_nonrenormalized",
+      "manifest_sha256": "9c3b50354e5cdf7cac14c16321992719fe1089d6eea819c0f63a3717af9925fd",
+      "package_id": "deepseek_ocr_m1_1_routed_expert_mixture_top6_nonrenormalized_mixed_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "M1-1:DeepSeek-OCR:routed_expert_mixture:top6_nonrenormalized",
+      "states_file_sha256": null,
+      "weights_file_sha256": "df71ab9cf0c15d53315072190d969cfeb03e6209b9457561c72b488de2958f24"
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 1
+}

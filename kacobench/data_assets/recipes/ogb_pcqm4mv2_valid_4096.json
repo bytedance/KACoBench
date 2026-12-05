@@ -1,0 +1,45 @@
+{
+  "artifact_kind": "dataset_asset_manifest",
+  "dataset_key": "ogb_pcqm4mv2_valid_4096",
+  "license": {
+    "evidence_url": "https://ogb.stanford.edu/docs/lsc/pcqm4mv2/",
+    "spdx": "CC-BY-4.0"
+  },
+  "processed": {
+    "inputs": {
+      "contains_labels": false,
+      "relative_path": "pcqm4mv2_valid_inputs.jsonl",
+      "rows": 4096,
+      "schema": {
+        "molecule_id": "str",
+        "smiles": "str"
+      }
+    },
+    "references": {
+      "evaluator_only": true,
+      "relative_path": "pcqm4mv2_valid_references.jsonl",
+      "rows": 4096,
+      "schema": {
+        "homolumogap_ev": "finite float",
+        "molecule_id": "str"
+      }
+    }
+  },
+  "schema_version": 1,
+  "selection": {
+    "panel_rows": 4096,
+    "rule": "lowest 4096 SHA256(seed:physical_index) ranks, then emit in ascending physical index order",
+    "seed": "kaco-pcqm4mv2-valid-panel-v1",
+    "source_split": "official valid (73545 rows)"
+  },
+  "source": {
+    "archive": {
+      "path": "pcqm4m-v2.zip",
+      "url": "https://dgl-data.s3-accelerate.amazonaws.com/dataset/OGB-LSC/pcqm4m-v2.zip"
+    },
+    "dataset": "PCQM4Mv2",
+    "loader_revision": "61e9784ca76edeaa6e259ba0f836099608ff0586",
+    "repository": "https://github.com/snap-stanford/ogb"
+  },
+  "status": "FROZEN_DATA_ASSET"
+}

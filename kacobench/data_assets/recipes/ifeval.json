@@ -1,0 +1,15 @@
+{
+  "repository": "google-research/google-research",
+  "revision": "1eb8bb0cbe5fd9072311ae3fd760e3644fee690b",
+  "files": [
+    "LICENSE",
+    "README.md",
+    "evaluation_lib.py",
+    "evaluation_main.py",
+    "instructions.py",
+    "instructions_registry.py",
+    "instructions_util.py",
+    "requirements.txt",
+    "input_data.jsonl"
+  ]
+}

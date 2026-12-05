@@ -1,0 +1,26 @@
+{
+  "case_id": "prenorm_bidirectional_mha",
+  "family": "pairwise_interaction",
+  "input_id": "fused_qkv_bias_free_local_axis",
+  "internal_depth_scoring_input_count": 3,
+  "packages": [
+    {
+      "activations_file_sha256": "76798c94a0540183385e9952d152db830c0a4fb74e740b75dcd78d076c691918",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "prenorm_bidirectional_mha",
+      "input_id": "fused_qkv_bias_free_local_axis",
+      "manifest_sha256": "0f8159abbae5026e8ad4cbeb49dcb64d4b85b1e00e0ba3b299f6e8b77d55c7c4",
+      "package_id": "prithvi_wxc_e1_prenorm_bidirectional_mha_fused_qkv_bias_free_local_axis_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "E1:Prithvi-WxC:prenorm_bidirectional_mha:fused_qkv_bias_free_local_axis",
+      "states_file_sha256": null,
+      "weights_file_sha256": "f5ee54babc351b6d2d338590a6d410dad4a8ff317b4099839215db1850655a5b"
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 1
+}

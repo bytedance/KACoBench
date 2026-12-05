@@ -1,0 +1,363 @@
+{
+  "schema_version": 3,
+  "artifact_kind": "kaco_l1_case",
+  "level": "l1",
+  "family": "Indexed Computation",
+  "problem_id": "indexed_dot_product",
+  "case_id": "block_selected_qk__history2_first_step",
+  "semantic_role": "block_selected_qk",
+  "title": "Octo heterogeneous block-selected QK — history2_first_step",
+  "public_operation": "scores[b] = Q[q_group(b)] @ K[k_group(b)]^T for each allowed rectangular block b",
+  "tensor_boundary": "per-head projected Q/K token rows plus the Octo allowed-block relation over token groups",
+  "dtype": "float32",
+  "shape": {
+    "shape_id": "history2_first_step",
+    "timesteps": 2,
+    "num_heads": 12,
+    "head_dim": 64,
+    "groups": [
+      {
+        "name": "task",
+        "kind": "task",
+        "timestep": null,
+        "size": 16,
+        "key_valid": true
+      },
+      {
+        "name": "primary_t0",
+        "kind": "obs",
+        "timestep": 0,
+        "size": 256,
+        "key_valid": false
+      },
+      {
+        "name": "wrist_t0",
+        "kind": "obs",
+        "timestep": 0,
+        "size": 64,
+        "key_valid": false
+      },
+      {
+        "name": "readout_t0",
+        "kind": "readout",
+        "timestep": 0,
+        "size": 1,
+        "key_valid": true
+      },
+      {
+        "name": "primary_t1",
+        "kind": "obs",
+        "timestep": 1,
+        "size": 256,
+        "key_valid": true
+      },
+      {
+        "name": "wrist_t1",
+        "kind": "obs",
+        "timestep": 1,
+        "size": 64,
+        "key_valid": false
+      },
+      {
+        "name": "readout_t1",
+        "kind": "readout",
+        "timestep": 1,
+        "size": 1,
+        "key_valid": true
+      }
+    ]
+  },
+  "numerical_and_structural_contract": {
+    "input": {
+      "operands": {
+        "q": {
+          "dtype": "float32",
+          "shape": "[num_heads, num_tokens, head_dim]",
+          "role": "runtime"
+        },
+        "k": {
+          "dtype": "float32",
+          "shape": "[num_heads, num_tokens, head_dim]",
+          "role": "runtime"
+        }
+      },
+      "generator": {
+        "kind": "octo_block_selected_qk",
+        "qk_distribution": "standard_normal_signed",
+        "parameter_provenance": "benchmark_materialization_choice"
+      }
+    },
+    "case": {
+      "index_value_binding": "The token-group layout jointly produces the allowed-block relation (index) and the per-token projected Q/K rows (value). Neither is sampled independently of the other; a token's group membership fixes both which blocks it appears in and which rows carry it.",
+      "structural_contract": {
+        "relation": "octo_block_selected_qk",
+        "derivation": "allowed blocks are computed from the token-group kinds/timesteps by the Octo block-transformer attention rule and intersected with the source-backed key-validity mask; the relation is never stored as free data",
+        "attention_rule": {
+          "source_file": "octo/model/octo_module.py and octo/model/components/block_transformer.py @ 37951e4e6d708fd76374f6e09e716763fe2673b1",
+          "rule_semantics": "allow-list dicts resolved with AttentionRule.CAUSAL = other.timestep <= self.timestep; the task prefix carries timestep -1",
+          "task_prefix": "task_attention_rules = {task_*: CAUSAL}: task query groups attend only task key groups, never observations or readouts",
+          "observation_group": "observation_attention_rules = {task_*: CAUSAL, obs_*: CAUSAL}: obs query groups attend the full task prefix and any same-or-earlier obs group; they do not attend readouts",
+          "readout_group": "readout_attention_rules = {task_*: CAUSAL, obs_*: CAUSAL, readout_<own>: CAUSAL}: readout query groups additionally attend their own readout stream at the same or an earlier timestep ('only its own readout')",
+          "readout_key_visibility": "readout key groups are NOT globally read-only: they are attended by same-stream readout queries, causally. octo-base has a single readout stream (readouts={action:1}), so all readout groups here belong to that one stream",
+          "padding_semantics": "all 658 physical token rows remain query rows; generate_pad_attention_mask broadcasts token validity only over the key axis, so a false key_valid group is excluded as a key without deleting its query rows",
+          "bridge_validity": "task and readout keys are valid; wrist keys are invalid because the frozen Bridge workload supplies official zero padding with pad_mask_dict.image_wrist=false; primary_t0 is invalid only in the first-step history window",
+          "head_independent": "the allowed-block relation is identical across all attention heads; only Q/K values carry the head axis"
+        },
+        "represented_blocks_only": true,
+        "key_group_reuse_allowed": true,
+        "no_fabricated_topology": true
+      }
+    }
+  },
+  "operand_visibility": {
+    "fixed_build_time": [],
+    "runtime": [
+      "q",
+      "k",
+      "groups",
+      "blocks"
+    ]
+  },
+  "evidence": {
+    "shape": {
+      "l3_case": "cases/l3/robotics/octo_bridge_action_fidelity/full/meta.json",
+      "l3_meta_binding": {
+        "case_id": "octo_bridge_action_fidelity",
+        "input_id": "full",
+        "slot": "R1",
+        "model_recipe.model": "rail-berkeley/octo-base",
+        "model_recipe.revision": "39d6c88fdbbcf6f841481a7d732f68c612d04609"
+      },
+      "checkpoint": "rail-berkeley/octo-base",
+      "revision": "39d6c88fdbbcf6f841481a7d732f68c612d04609",
+      "topology_repository": "octo-models/octo",
+      "topology_revision": "37951e4e6d708fd76374f6e09e716763fe2673b1",
+      "topology_source": "octo/model/components/block_transformer.py (AttentionRule, generate_attention_mask, generate_pad_attention_mask) and octo/model/octo_module.py (task/observation/readout attention_rules and masks)",
+      "architecture": "Octo-Base transformer is ViT-B scale: token_embedding_size=768, num_heads=12, head_dim=64 (config.json @ 39d6c88 transformer_kwargs)",
+      "window_rule": "the frozen Bridge L3 protocol and octo-base config both use history_frames/window_size=2; first-step and steady-step retain the same two physical slots but differ in primary_t0 key validity"
+    },
+    "numerical_and_structural": [
+      {
+        "kind": "EXACT_OPERATOR",
+        "operand": "relation",
+        "source": "octo-models/octo@37951e4e6d708fd76374f6e09e716763fe2673b1 octo_module.py and block_transformer.py",
+        "claim": "block-structured attention over heterogeneous token groups combines the blockwise-causal structural rule with key-axis token validity; invalid Bridge history/camera groups remain physical query rows but are not represented as key blocks"
+      },
+      {
+        "kind": "EXACT_OPERATOR",
+        "operand": "Q,K",
+        "source": "octo-models/octo@37951e4e6d708fd76374f6e09e716763fe2673b1 transformer attention projections",
+        "claim": "Q and K are signed projected token activations; the dot product reduces over head_dim"
+      },
+      {
+        "kind": "EXACT_CONFIG",
+        "operand": "geometry",
+        "source": "rail-berkeley/octo-base config.json @ 39d6c88; octo vit_encoders.py/tokenizers.py @ 37951e4; frozen octo_bridge_debug_action_fidelity protocol",
+        "claim": "num_heads=12, head_dim=64; task=16, primary=256 and wrist=64 tokens per physical timestep, readout=1, horizon=2; Bridge wrist input is official masked zero padding"
+      },
+      {
+        "kind": "MATCHED_PAPER",
+        "operand": "scene",
+        "paper": "Octo: An Open-Source Generalist Robot Policy",
+        "url": "https://arxiv.org/abs/2405.12213",
+        "claim": "Octo tokenizes task and per-timestep observations into groups and applies a block-wise masked transformer with readout tokens"
+      }
+    ]
+  },
+  "generator_binding": {
+    "module": "kacobench.inputs.l1.case_generator",
+    "callable": "materialize_case_input",
+    "implementation_module": "kacobench.inputs.l1.indexed_dot_product",
+    "contract": "one caller-supplied seed deterministically generates one complete public payload"
+  },
+  "resolved_materialization": {
+    "manifest_header": {
+      "index_value_binding": "The token-group layout jointly produces the allowed-block relation (index) and the per-token projected Q/K rows (value). Neither is sampled independently of the other; a token's group membership fixes both which blocks it appears in and which rows carry it.",
+      "structural_contract": {
+        "relation": "octo_block_selected_qk",
+        "derivation": "allowed blocks are computed from the token-group kinds/timesteps by the Octo block-transformer attention rule and intersected with the source-backed key-validity mask; the relation is never stored as free data",
+        "attention_rule": {
+          "source_file": "octo/model/octo_module.py and octo/model/components/block_transformer.py @ 37951e4e6d708fd76374f6e09e716763fe2673b1",
+          "rule_semantics": "allow-list dicts resolved with AttentionRule.CAUSAL = other.timestep <= self.timestep; the task prefix carries timestep -1",
+          "task_prefix": "task_attention_rules = {task_*: CAUSAL}: task query groups attend only task key groups, never observations or readouts",
+          "observation_group": "observation_attention_rules = {task_*: CAUSAL, obs_*: CAUSAL}: obs query groups attend the full task prefix and any same-or-earlier obs group; they do not attend readouts",
+          "readout_group": "readout_attention_rules = {task_*: CAUSAL, obs_*: CAUSAL, readout_<own>: CAUSAL}: readout query groups additionally attend their own readout stream at the same or an earlier timestep ('only its own readout')",
+          "readout_key_visibility": "readout key groups are NOT globally read-only: they are attended by same-stream readout queries, causally. octo-base has a single readout stream (readouts={action:1}), so all readout groups here belong to that one stream",
+          "padding_semantics": "all 658 physical token rows remain query rows; generate_pad_attention_mask broadcasts token validity only over the key axis, so a false key_valid group is excluded as a key without deleting its query rows",
+          "bridge_validity": "task and readout keys are valid; wrist keys are invalid because the frozen Bridge workload supplies official zero padding with pad_mask_dict.image_wrist=false; primary_t0 is invalid only in the first-step history window",
+          "head_independent": "the allowed-block relation is identical across all attention heads; only Q/K values carry the head axis"
+        },
+        "represented_blocks_only": true,
+        "key_group_reuse_allowed": true,
+        "no_fabricated_topology": true
+      },
+      "source": {
+        "l3_case": "cases/l3/robotics/octo_bridge_action_fidelity/full/meta.json",
+        "l3_meta_binding": {
+          "case_id": "octo_bridge_action_fidelity",
+          "input_id": "full",
+          "slot": "R1",
+          "model_recipe.model": "rail-berkeley/octo-base",
+          "model_recipe.revision": "39d6c88fdbbcf6f841481a7d732f68c612d04609"
+        },
+        "checkpoint": "rail-berkeley/octo-base",
+        "revision": "39d6c88fdbbcf6f841481a7d732f68c612d04609",
+        "topology_repository": "octo-models/octo",
+        "topology_revision": "37951e4e6d708fd76374f6e09e716763fe2673b1",
+        "topology_source": "octo/model/components/block_transformer.py (AttentionRule, generate_attention_mask, generate_pad_attention_mask) and octo/model/octo_module.py (task/observation/readout attention_rules and masks)",
+        "architecture": "Octo-Base transformer is ViT-B scale: token_embedding_size=768, num_heads=12, head_dim=64 (config.json @ 39d6c88 transformer_kwargs)",
+        "window_rule": "the frozen Bridge L3 protocol and octo-base config both use history_frames/window_size=2; first-step and steady-step retain the same two physical slots but differ in primary_t0 key validity"
+      },
+      "evidence": [
+        {
+          "kind": "EXACT_OPERATOR",
+          "operand": "relation",
+          "source": "octo-models/octo@37951e4e6d708fd76374f6e09e716763fe2673b1 octo_module.py and block_transformer.py",
+          "claim": "block-structured attention over heterogeneous token groups combines the blockwise-causal structural rule with key-axis token validity; invalid Bridge history/camera groups remain physical query rows but are not represented as key blocks"
+        },
+        {
+          "kind": "EXACT_OPERATOR",
+          "operand": "Q,K",
+          "source": "octo-models/octo@37951e4e6d708fd76374f6e09e716763fe2673b1 transformer attention projections",
+          "claim": "Q and K are signed projected token activations; the dot product reduces over head_dim"
+        },
+        {
+          "kind": "EXACT_CONFIG",
+          "operand": "geometry",
+          "source": "rail-berkeley/octo-base config.json @ 39d6c88; octo vit_encoders.py/tokenizers.py @ 37951e4; frozen octo_bridge_debug_action_fidelity protocol",
+          "claim": "num_heads=12, head_dim=64; task=16, primary=256 and wrist=64 tokens per physical timestep, readout=1, horizon=2; Bridge wrist input is official masked zero padding"
+        },
+        {
+          "kind": "MATCHED_PAPER",
+          "operand": "scene",
+          "paper": "Octo: An Open-Source Generalist Robot Policy",
+          "url": "https://arxiv.org/abs/2405.12213",
+          "claim": "Octo tokenizes task and per-timestep observations into groups and applies a block-wise masked transformer with readout tokens"
+        }
+      ],
+      "cardinality_provenance": {
+        "status": "VERIFIED_FROM_PINNED_SOURCE",
+        "note": "Per-group token cardinalities, two-slot horizon, and key-validity patterns are derived from the pinned octo-base checkpoint, pinned Octo source, and frozen Bridge L3 protocol. They are not free benchmark choices.",
+        "task_tokens": {
+          "value": 16,
+          "source": "config.json @ 39d6c88 text_processor t5-base max_length=16, padding=max_length; language task tokenizer emits one padded prefix"
+        },
+        "primary_tokens_per_timestep": {
+          "value": 256,
+          "source": "primary ImageTokenizer/SmallStem16 (vit_encoders.py @ 37951e4, total stride 16) over frozen 256x256 image_primary -> 16x16=256 tokens; no token learner or CLS"
+        },
+        "wrist_tokens_per_timestep": {
+          "value": 64,
+          "source": "wrist ImageTokenizer/SmallStem16 over frozen 128x128 image_wrist -> 8x8=64 physical tokens; Bridge supplies official zero padding and pad_mask_dict.image_wrist=false"
+        },
+        "readout_tokens": {
+          "value": 1,
+          "source": "config.json @ 39d6c88 readouts={action:1}: one readout_action token per timestep"
+        },
+        "proprio_tokens": {
+          "value": 0,
+          "source": "the checkpoint has primary and wrist ImageTokenizers only; the Bridge proprio tensor is consumed by the L3 workload carrier but is not a transformer token group"
+        },
+        "timesteps": {
+          "value": 2,
+          "source": "config.json window_size=2 and frozen L3 history_frames=2"
+        },
+        "physical_tokens": {
+          "value": 658,
+          "formula": "16 + 2 * (256 + 64 + 1)"
+        },
+        "key_validity": {
+          "first_step": "task, readout_t0, primary_t1, readout_t1 valid; primary_t0 and both wrist groups invalid",
+          "steady_step": "task, both primary groups, and both readout groups valid; both wrist groups invalid"
+        }
+      }
+    },
+    "profile": {
+      "input_id": "IX-D01",
+      "label": "Octo heterogeneous block-selected QK",
+      "tensor_boundary": "per-head projected Q/K token rows plus the Octo allowed-block relation over token groups",
+      "generator": {
+        "kind": "octo_block_selected_qk",
+        "qk_distribution": "standard_normal_signed",
+        "parameter_provenance": "benchmark_materialization_choice"
+      },
+      "operands": {
+        "q": {
+          "dtype": "float32",
+          "shape": "[num_heads, num_tokens, head_dim]",
+          "role": "runtime"
+        },
+        "k": {
+          "dtype": "float32",
+          "shape": "[num_heads, num_tokens, head_dim]",
+          "role": "runtime"
+        }
+      },
+      "shapes": [
+        {
+          "shape_id": "history2_first_step",
+          "timesteps": 2,
+          "num_heads": 12,
+          "head_dim": 64,
+          "groups": [
+            {
+              "name": "task",
+              "kind": "task",
+              "timestep": null,
+              "size": 16,
+              "key_valid": true
+            },
+            {
+              "name": "primary_t0",
+              "kind": "obs",
+              "timestep": 0,
+              "size": 256,
+              "key_valid": false
+            },
+            {
+              "name": "wrist_t0",
+              "kind": "obs",
+              "timestep": 0,
+              "size": 64,
+              "key_valid": false
+            },
+            {
+              "name": "readout_t0",
+              "kind": "readout",
+              "timestep": 0,
+              "size": 1,
+              "key_valid": true
+            },
+            {
+              "name": "primary_t1",
+              "kind": "obs",
+              "timestep": 1,
+              "size": 256,
+              "key_valid": true
+            },
+            {
+              "name": "wrist_t1",
+              "kind": "obs",
+              "timestep": 1,
+              "size": 64,
+              "key_valid": false
+            },
+            {
+              "name": "readout_t1",
+              "kind": "readout",
+              "timestep": 1,
+              "size": 1,
+              "key_valid": true
+            }
+          ]
+        }
+      ]
+    },
+    "dependencies": []
+  },
+  "provenance": {
+    "source_profile_id": "IX-D01",
+    "source_shape_id": "history2_first_step",
+    "source_profile_label": "Octo heterogeneous block-selected QK"
+  }
+}

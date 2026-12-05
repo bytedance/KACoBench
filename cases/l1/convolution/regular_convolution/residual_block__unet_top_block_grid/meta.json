@@ -1,0 +1,252 @@
+{
+  "schema_version": 3,
+  "artifact_kind": "kaco_l1_case",
+  "level": "l1",
+  "family": "Convolution",
+  "problem_id": "regular_convolution",
+  "case_id": "residual_block__unet_top_block_grid",
+  "semantic_role": "residual_block",
+  "title": "Stable Diffusion residual-block convolution — unet_top_block_grid",
+  "public_operation": "Y[co] = sum_{ci,j} W[co,ci,j] * Xpad[ci, stride*.+j] (regular cross-channel convolution; groups=1)",
+  "tensor_boundary": "Stable Diffusion v1.4 ResnetBlock2D GroupNorm(32)+SiLU output X[1,320,64,64] and fixed W[320,320,3,3] into conv1 stride 1 pad 1",
+  "dtype": "float16",
+  "shape": {
+    "shape_id": "unet_top_block_grid",
+    "batch": 1,
+    "channels": 320,
+    "height": 64,
+    "width": 64
+  },
+  "numerical_and_structural_contract": {
+    "input": {
+      "generator": {
+        "kind": "groupnorm_silu_diffusion_2d",
+        "num_groups": 32,
+        "groupnorm_eps": 1e-05,
+        "spatial_correlation": 2.0,
+        "timestep_regime_scale": 0.5,
+        "parameter_provenance": "benchmark_materialization_choice",
+        "source_supported_properties": [
+          "exact GroupNorm(32)+SiLU boundary",
+          "diffusion activations change with timestep"
+        ],
+        "evidence": [
+          {
+            "paper": "Latent Diffusion Models",
+            "url": "https://arxiv.org/abs/2112.10752",
+            "claim": "latent diffusion uses a timestep-conditioned convolutional U-Net",
+            "qualification": "architecture; exact block order comes from pinned diffusers source"
+          },
+          {
+            "paper": "Q-Diffusion",
+            "url": "https://arxiv.org/abs/2302.04304",
+            "claim": "diffusion-model activation distributions change across timesteps",
+            "qualification": "matched architecture-class property; timestep scale is a benchmark choice"
+          }
+        ]
+      },
+      "weight": {
+        "kind": "iid_uniform_dense",
+        "half_range": "sqrt(1/(Cin*Kh*Kw))",
+        "fixed_for_operator": true,
+        "properties": [
+          "cross_channel",
+          "zero_centered",
+          "symmetric",
+          "fully_dense",
+          "not_low_rank"
+        ],
+        "parameter_provenance": "benchmark_materialization_choice",
+        "evidence": [
+          {
+            "paper": "Delving Deep into Rectifiers",
+            "url": "https://arxiv.org/abs/1502.01852",
+            "claim": "fan-in variance scaling motivates a scale-normalized dense kernel generator",
+            "qualification": "uniform law/constant are benchmark choices; no checkpoint histogram is claimed"
+          }
+        ]
+      },
+      "convolution": {
+        "kind": "regular_2d",
+        "in_channels": 320,
+        "out_channels": 320,
+        "groups": 1,
+        "kernel_size": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "padding_mode": "symmetric_zeros",
+        "padding": [
+          1,
+          1
+        ],
+        "bias": true,
+        "structure_provenance": "exact_source_operator",
+        "source_operator": "diffusers ResnetBlock2D conv1 consumes norm1(hidden_states) followed by SiLU; timestep embedding is injected only after conv1"
+      }
+    },
+    "case": {}
+  },
+  "operand_visibility": {
+    "fixed_build_time": [
+      "weight",
+      "bias",
+      "spatial_rank",
+      "conv_spec"
+    ],
+    "runtime": [
+      "x"
+    ]
+  },
+  "evidence": {
+    "shape": {
+      "l3_case": "cases/l3/vision/stable_diffusion_coco_clipscore/full/meta.json",
+      "artifact_sha256": "4bc58a5a63c3913f1c9c898579d47f93d85864c5db1db84f397aad95c54c7788",
+      "checkpoint": "CompVis/stable-diffusion-v1-4",
+      "revision": "133a221b8aa7292a167afc5127cb63fb5005638b",
+      "config_rule": "frozen 512x512 generation gives 64x64 latent grid; UNet block_out_channels starts at 320 and norm_num_groups=32"
+    },
+    "numerical_and_structural": [
+      {
+        "paper": "Latent Diffusion Models",
+        "url": "https://arxiv.org/abs/2112.10752",
+        "claim": "latent diffusion uses a timestep-conditioned convolutional U-Net",
+        "qualification": "architecture; exact block order comes from pinned diffusers source"
+      },
+      {
+        "paper": "Q-Diffusion",
+        "url": "https://arxiv.org/abs/2302.04304",
+        "claim": "diffusion-model activation distributions change across timesteps",
+        "qualification": "matched architecture-class property; timestep scale is a benchmark choice"
+      },
+      {
+        "paper": "Delving Deep into Rectifiers",
+        "url": "https://arxiv.org/abs/1502.01852",
+        "claim": "fan-in variance scaling motivates a scale-normalized dense kernel generator",
+        "qualification": "uniform law/constant are benchmark choices; no checkpoint histogram is claimed"
+      }
+    ]
+  },
+  "generator_binding": {
+    "module": "kacobench.inputs.l1.case_generator",
+    "callable": "materialize_case_input",
+    "implementation_module": "kacobench.inputs.l1.regular_convolution",
+    "contract": "one caller-supplied seed deterministically generates one complete public payload"
+  },
+  "resolved_materialization": {
+    "manifest_header": {
+      "materialization_note": "Case-authoring input materialization only. This artifact defines public X/W(/bias), source-backed shapes, dtypes, distributions, structural relations, and private seed derivation. It intentionally contains no reference, accuracy, candidate, timing, speedup, or aggregation policy. READY inputs are executable; BLOCKED inputs retain property/evidence contracts but have no shape or generator."
+    },
+    "profile": {
+      "input_id": "CV-R07",
+      "label": "Stable Diffusion residual-block convolution",
+      "materialization_status": "READY",
+      "spatial_rank": 2,
+      "tensor_boundary": "Stable Diffusion v1.4 ResnetBlock2D GroupNorm(32)+SiLU output X[1,320,64,64] and fixed W[320,320,3,3] into conv1 stride 1 pad 1",
+      "dtype": "float16",
+      "convolution": {
+        "kind": "regular_2d",
+        "in_channels": 320,
+        "out_channels": 320,
+        "groups": 1,
+        "kernel_size": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "padding_mode": "symmetric_zeros",
+        "padding": [
+          1,
+          1
+        ],
+        "bias": true,
+        "structure_provenance": "exact_source_operator",
+        "source_operator": "diffusers ResnetBlock2D conv1 consumes norm1(hidden_states) followed by SiLU; timestep embedding is injected only after conv1"
+      },
+      "generator": {
+        "kind": "groupnorm_silu_diffusion_2d",
+        "num_groups": 32,
+        "groupnorm_eps": 1e-05,
+        "spatial_correlation": 2.0,
+        "timestep_regime_scale": 0.5,
+        "parameter_provenance": "benchmark_materialization_choice",
+        "source_supported_properties": [
+          "exact GroupNorm(32)+SiLU boundary",
+          "diffusion activations change with timestep"
+        ],
+        "evidence": [
+          {
+            "paper": "Latent Diffusion Models",
+            "url": "https://arxiv.org/abs/2112.10752",
+            "claim": "latent diffusion uses a timestep-conditioned convolutional U-Net",
+            "qualification": "architecture; exact block order comes from pinned diffusers source"
+          },
+          {
+            "paper": "Q-Diffusion",
+            "url": "https://arxiv.org/abs/2302.04304",
+            "claim": "diffusion-model activation distributions change across timesteps",
+            "qualification": "matched architecture-class property; timestep scale is a benchmark choice"
+          }
+        ]
+      },
+      "weight": {
+        "kind": "iid_uniform_dense",
+        "half_range": "sqrt(1/(Cin*Kh*Kw))",
+        "fixed_for_operator": true,
+        "properties": [
+          "cross_channel",
+          "zero_centered",
+          "symmetric",
+          "fully_dense",
+          "not_low_rank"
+        ],
+        "parameter_provenance": "benchmark_materialization_choice",
+        "evidence": [
+          {
+            "paper": "Delving Deep into Rectifiers",
+            "url": "https://arxiv.org/abs/1502.01852",
+            "claim": "fan-in variance scaling motivates a scale-normalized dense kernel generator",
+            "qualification": "uniform law/constant are benchmark choices; no checkpoint histogram is claimed"
+          }
+        ]
+      },
+      "shape_source": {
+        "l3_case": "cases/l3/vision/stable_diffusion_coco_clipscore/full/meta.json",
+        "artifact_sha256": "4bc58a5a63c3913f1c9c898579d47f93d85864c5db1db84f397aad95c54c7788",
+        "checkpoint": "CompVis/stable-diffusion-v1-4",
+        "revision": "133a221b8aa7292a167afc5127cb63fb5005638b",
+        "config_rule": "frozen 512x512 generation gives 64x64 latent grid; UNet block_out_channels starts at 320 and norm_num_groups=32"
+      },
+      "shapes": [
+        {
+          "shape_id": "unet_top_block_grid",
+          "batch": 1,
+          "channels": 320,
+          "height": 64,
+          "width": 64
+        }
+      ]
+    },
+    "dependencies": []
+  },
+  "provenance": {
+    "source_profile_id": "CV-R07",
+    "source_shape_id": "unet_top_block_grid",
+    "source_profile_label": "Stable Diffusion residual-block convolution"
+  }
+}

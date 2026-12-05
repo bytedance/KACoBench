@@ -1,0 +1,26 @@
+{
+  "case_id": "matrix_state_update",
+  "family": "persistent_state_update",
+  "input_id": "matrix_memory_sequence",
+  "internal_depth_scoring_input_count": 3,
+  "packages": [
+    {
+      "activations_file_sha256": "a7db8e6daf369685f7a260e541f8e17675c2c58a349a721df10d3681ccf3bfdd",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "matrix_state_update",
+      "input_id": "matrix_memory_sequence",
+      "manifest_sha256": "ef7d5807fa47135cdd128b2c8745e33f1677ec45f7e3c182cd84e21b0859365c",
+      "package_id": "qwen35_matrix_state_update_bf16_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "T1-1:qwen-qwen3.5-0.8b:matrix_state_update",
+      "states_file_sha256": "4c1f5ed8f55fcfe7c5d725b31fb8c1fdbbe311b13e58fe0ace8496db2681eec6",
+      "weights_file_sha256": null
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 1
+}

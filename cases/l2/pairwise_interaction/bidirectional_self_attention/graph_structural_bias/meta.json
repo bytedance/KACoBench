@@ -1,0 +1,161 @@
+{
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "problem_id": "bidirectional_self_attention",
+  "failure_score": 0.0,
+  "family": "pairwise_interaction",
+  "formal_input_panel": {
+    "aggregation_policy": "EQUAL_WEIGHT_DEPTH_THEN_EQUAL_WEIGHT_SOURCE",
+    "depth_selection_policy": "EXPLICIT_SHALLOW_MIDDLE_DEEP_FIRST_MIDDLE_LAST_NO_DUPLICATION",
+    "internal_depth_scoring_input_count": 3,
+    "materialized_source_slots": [
+      "C1"
+    ],
+    "panel_schema": "kaco_l2_formal_input_panel_v1",
+    "payload_contract": {
+      "activations.pt": "REQUIRED",
+      "states.pt": "REQUIRED_IFF_BOUNDARY_HAS_STATE",
+      "weights.pt": "REQUIRED_IFF_BOUNDARY_HAS_CHECKPOINT_PARAMETERS"
+    },
+    "schema": "kaco_l2_formal_input_panel_case_declaration_v1",
+    "selected_source_slots": [
+      "C1"
+    ],
+    "source_coverage_status": "MATERIALIZED",
+    "source_package_count": 1,
+    "source_packages": [
+      {
+        "asset_package": "graphormer_bidirectional_core_fp32_v1_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "19e7a73876a24918ff025e2b275e05e04e4cdd8c7920b568acd56efdc40e439d",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "bidirectional_self_attention",
+          "input_id": "graph_structural_bias",
+          "manifest_sha256": "b4914fa5c60754b8074e85f10932d823ced7def05dcb11573898ca7f90f0ca7a",
+          "package_id": "graphormer_bidirectional_core_fp32_v1_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "C1:Graphormer:bidirectional_self_attention:graph_structural_bias",
+          "states_file_sha256": null,
+          "weights_file_sha256": null
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "84b25647d0eaf21e7bb9bddf45e62ca33936f561256ae12311f215ad2f12332d",
+          "status": "PASS"
+        },
+        "package_id": "graphormer_bidirectional_core_fp32_v1_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": false
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": null,
+            "execution_rank": 11,
+            "model_layer_index": 11,
+            "module_path": "encoder.graph_encoder.layers[11].self_attn",
+            "stack": "encoder"
+          },
+          "middle": {
+            "axis_geometry": null,
+            "execution_rank": 6,
+            "model_layer_index": 6,
+            "module_path": "encoder.graph_encoder.layers[6].self_attn",
+            "stack": "encoder"
+          },
+          "shallow": {
+            "axis_geometry": null,
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "encoder.graph_encoder.layers[0].self_attn",
+            "stack": "encoder"
+          }
+        },
+        "source_id": "C1:Graphormer:bidirectional_self_attention:graph_structural_bias"
+      }
+    ]
+  },
+  "formal_input_status": "MATERIALIZED",
+  "generator": "frozen_pairwise",
+  "case_id": "graph_structural_bias",
+  "input_kind": "real_slice",
+  "level": "l2",
+  "operation": "bidirectional_self_attention",
+  "parameters": {
+    "operation": "bidirectional_self_attention"
+  },
+  "recipe": {
+    "compatibility_instance": {
+      "observation_index": 0,
+      "package_id": "graphormer_bidirectional_core_layer0_fp32_v1",
+      "source_id": "C1:Graphormer:bidirectional_self_attention:graph_structural_bias"
+    },
+    "expected_observation_indices": [
+      0,
+      1,
+      2
+    ],
+    "fixture_role": "materialized_observation_bundle_v3",
+    "manifest": "manifest.json",
+    "operation": "bidirectional_self_attention",
+    "public_proxy": {
+      "dtype": "bfloat16",
+      "formal_scoring_allowed": false,
+      "generator": "frozen_pairwise",
+      "parameters": {
+        "batch_size": 1,
+        "head_dim": 16,
+        "heads": 4,
+        "hidden_size": 64,
+        "input_profile": "graph_structural_bias",
+        "operation": "bidirectional_self_attention",
+        "seq_len": 12
+      },
+      "purpose": "ABI_DEBUG_ONLY"
+    },
+    "schema": "kaco_l2_materialized_observation_v3",
+    "source_packages": [
+      {
+        "asset_package": "graphormer_bidirectional_core_layer0_fp32_v1",
+        "eligible_layer_rank": 0,
+        "hook_boundary": "same-forward prepared per-head Q/K/V and official graph structural additive bias through global non-causal attention; output is context immediately before out_proj",
+        "model_layer_index": 0,
+        "module_path": "encoder.graph_encoder.layers[0].self_attn",
+        "package_id": "graphormer_bidirectional_core_layer0_fp32_v1",
+        "source_id": "C1:Graphormer:bidirectional_self_attention:graph_structural_bias"
+      },
+      {
+        "asset_package": "graphormer_bidirectional_core_layer6_fp32_v1",
+        "eligible_layer_rank": 6,
+        "hook_boundary": "same-forward prepared per-head Q/K/V and official graph structural additive bias through global non-causal attention; output is context immediately before out_proj",
+        "model_layer_index": 6,
+        "module_path": "encoder.graph_encoder.layers[6].self_attn",
+        "package_id": "graphormer_bidirectional_core_layer6_fp32_v1",
+        "source_id": "C1:Graphormer:bidirectional_self_attention:graph_structural_bias"
+      },
+      {
+        "asset_package": "graphormer_bidirectional_core_layer11_fp32_v1",
+        "eligible_layer_rank": 11,
+        "hook_boundary": "same-forward prepared per-head Q/K/V and official graph structural additive bias through global non-causal attention; output is context immediately before out_proj",
+        "model_layer_index": 11,
+        "module_path": "encoder.graph_encoder.layers[11].self_attn",
+        "package_id": "graphormer_bidirectional_core_layer11_fp32_v1",
+        "source_id": "C1:Graphormer:bidirectional_self_attention:graph_structural_bias"
+      }
+    ]
+  },
+  "reference_dtype": "fp32",
+  "runner": "frozen_pairwise_reference",
+  "score_weight": 1.0,
+  "source": "C1 Graphormer real PCQM4Mv2 forward; complete frozen L3 phase FP32 precision context",
+  "track": ""
+}

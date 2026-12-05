@@ -1,0 +1,44 @@
+{
+  "problem_id": "stable_diffusion_coco_clipscore",
+  "case_id": "full",
+  "slot": "V5",
+  "level": "l3",
+  "family": "vision",
+  "input_kind": "real_checkpoint",
+  "quality_mode": "task_accuracy",
+  "metric_direction": "higher_is_better",
+  "runner": "frozen_diffusion_pipeline_generate",
+  "generator": null,
+  "seed": 20260820,
+  "reference_dtype": "fp16",
+  "parameters": {"model_config": {"task": "frozen_diffusion_generate"}, "phase": "pipeline_generate", "batch_size": 1, "height": 512, "width": 512, "num_inference_steps": 50, "guidance_scale": 7.5},
+  "model_recipe": {"model": "CompVis/stable-diffusion-v1-4", "revision": "133a221b8aa7292a167afc5127cb63fb5005638b", "loader": "diffusers.StableDiffusionPipeline", "dtype": "float16", "trust_remote_code": false},
+  "eval": {
+    "tasks": ["COCO_caption_text_to_image"],
+    "protocol": {
+      "generation": {"height": 512, "width": 512, "num_inference_steps": 50, "guidance_scale": 7.5, "hidden_latent": "CPU_torch_Generator_seed_mod_2^63_minus_1_randn_1x4x64x64_fp32"},
+      "carrier": "strict_json_sample_id_and_base64_RGB_PNG_512",
+      "trusted_scorer": {"implementation": "normalized_CLIP_image_text_cosine_clamped_nonnegative_times_100", "model": "openai/clip-vit-large-patch14", "revision": "32bd64288804d66eefd0ccbe215aa642df71cc41"},
+      "metric": "mean_CLIPScore"
+    },
+    "dataset_asset": {
+      "dataset_key": "coco_t2i_clipscore",
+      "input": {"path": "scoring_inputs.jsonl", "rows": 256},
+      "reference": {"path": "evaluator_only/scoring_references.jsonl", "rows": 256, "evaluator_only": true},
+      "selection": "existing frozen source order; all 64 rows from each of four prompt-length quartiles"
+    },
+    "self_check_fixture": {
+      "kind": "stable_diffusion",
+      "dataset_key": "coco_caption_panels",
+      "max_examples": 8,
+      "source": "COCO train2017 caption proxy: first 8 in frozen order",
+      "files": {
+        "inputs": "t2i_proxy_inputs.jsonl",
+        "references": "t2i_proxy_references.jsonl"
+      }
+    }
+  },
+  "failure_score": 0.0,
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "score_weight": 1.0
+}

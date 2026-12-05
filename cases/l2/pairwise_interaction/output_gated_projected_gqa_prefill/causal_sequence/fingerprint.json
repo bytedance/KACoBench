@@ -1,0 +1,26 @@
+{
+  "case_id": "output_gated_projected_gqa_prefill",
+  "family": "pairwise_interaction",
+  "input_id": "causal_sequence",
+  "internal_depth_scoring_input_count": 3,
+  "packages": [
+    {
+      "activations_file_sha256": "ca805f1482b9759ef6dff525b11c4bc410eb179a2225a04c33f7df16c98ff969",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "output_gated_projected_gqa_prefill",
+      "input_id": "causal_sequence",
+      "manifest_sha256": "658d2daecdd8f35bd18385ec097987d50ba63bf77be63729966bcf13e0f796ec",
+      "package_id": "qwen35_output_gated_projected_gqa_prefill_bf16_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "T1-1:qwen-qwen3.5-0.8b:output_gated_projected_gqa_prefill",
+      "states_file_sha256": null,
+      "weights_file_sha256": "4a5494aa383b844883301d453a9524bc4f7d302a501313cfc47f504bb9585bdb"
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 1
+}

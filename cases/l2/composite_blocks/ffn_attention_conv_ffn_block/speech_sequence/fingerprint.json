@@ -1,0 +1,26 @@
+{
+  "case_id": "ffn_attention_conv_ffn_block",
+  "family": "composite_blocks",
+  "input_id": "speech_sequence",
+  "internal_depth_scoring_input_count": 3,
+  "packages": [
+    {
+      "activations_file_sha256": "4093ade4dfaa9021171432768dd3418df880622b0116f2c578dd696513b46464",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "ffn_attention_conv_ffn_block",
+      "input_id": "speech_sequence",
+      "manifest_sha256": "b1a39e38ad844334918188b449c9fa074958c9f3931bc1045dbc97b545aed5a4",
+      "package_id": "seamless_a3_ffn_attention_conv_ffn_block_speech_sequence_fp32_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "A3:seamless-m4t-v2-large:ffn_attention_conv_ffn_block:speech_sequence",
+      "states_file_sha256": null,
+      "weights_file_sha256": "8d53e4f02bba14b8751c70942d682654e675ed71bfffa317fd24c1b6dddf9fe9"
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 1
+}

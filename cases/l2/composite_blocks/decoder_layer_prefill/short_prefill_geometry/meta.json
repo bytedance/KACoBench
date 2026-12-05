@@ -1,0 +1,116 @@
+{
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "problem_id": "decoder_layer_prefill",
+  "failure_score": 0.0,
+  "family": "composite_blocks",
+  "formal_input_panel": {
+    "aggregation_policy": "EQUAL_WEIGHT_DEPTH_THEN_EQUAL_WEIGHT_SOURCE",
+    "depth_selection_policy": "EXPLICIT_SHALLOW_MIDDLE_DEEP_FIRST_MIDDLE_LAST_NO_DUPLICATION",
+    "internal_depth_scoring_input_count": 3,
+    "materialized_source_slots": [
+      "T3-2"
+    ],
+    "panel_schema": "kaco_l2_formal_input_panel_v1",
+    "payload_contract": {
+      "activations.pt": "REQUIRED",
+      "states.pt": "REQUIRED_IFF_BOUNDARY_HAS_STATE",
+      "weights.pt": "REQUIRED_IFF_BOUNDARY_HAS_CHECKPOINT_PARAMETERS"
+    },
+    "schema": "kaco_l2_formal_input_panel_case_declaration_v1",
+    "selected_source_slots": [
+      "T3-2"
+    ],
+    "source_coverage_status": "MATERIALIZED",
+    "source_package_count": 1,
+    "source_packages": [
+      {
+        "asset_package": "qwen18_t3_2_decoder_layer_prefill_short_bf16_v1_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "df024ad06b128ba75054eca1e5d80c5549ab20ef8f83a906d90a95897c153f00",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "decoder_layer_prefill",
+          "input_id": "short_prefill_geometry",
+          "manifest_sha256": "a8ed0a6867ee264ebe3652703fadeea81449cda67a59700964076bc49cee971b",
+          "package_id": "qwen18_t3_2_decoder_layer_prefill_short_bf16_v1_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "T3-2:Qwen-Qwen-1_8B:decoder_layer_prefill:short_prefill_geometry",
+          "states_file_sha256": null,
+          "weights_file_sha256": "b0e805ee0b30912f5d3d2ee67030cd53c349f5858f87810075947dba48316ddb"
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "0c77f15f45026d8d6f4448279165c2537cef0549053acd96d5900b8171af322e",
+          "status": "PASS"
+        },
+        "package_id": "qwen18_t3_2_decoder_layer_prefill_short_bf16_v1_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": true
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": "short",
+            "execution_rank": 23,
+            "model_layer_index": 23,
+            "module_path": "transformer.h.23",
+            "stack": "decoder"
+          },
+          "middle": {
+            "axis_geometry": "short",
+            "execution_rank": 12,
+            "model_layer_index": 12,
+            "module_path": "transformer.h.12",
+            "stack": "decoder"
+          },
+          "shallow": {
+            "axis_geometry": "short",
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "transformer.h.0",
+            "stack": "decoder"
+          }
+        },
+        "source_id": "T3-2:Qwen-Qwen-1_8B:decoder_layer_prefill:short_prefill_geometry"
+      }
+    ]
+  },
+  "formal_input_status": "MATERIALIZED",
+  "formal_source_slots": [
+    "T3-2"
+  ],
+  "generator": "frozen_qwen18_decoder_layer",
+  "case_id": "short_prefill_geometry",
+  "input_kind": "random",
+  "level": "l2",
+  "operation": "qwen18_decoder_layer_prefill",
+  "parameters": {
+    "batch_size": 1,
+    "heads": 4,
+    "hidden_size": 64,
+    "intermediate_size": 160,
+    "norm_eps": 1e-06,
+    "operation": "qwen18_decoder_layer_prefill",
+    "operator_seed": 271828,
+    "rope_theta": 1000000.0,
+    "seq_len": 16
+  },
+  "public_proxy_only": true,
+  "reference_dtype": "bf16",
+  "runner": "frozen_qwen18_decoder_layer_reference",
+  "score_weight": 1.0,
+  "seed": 26700,
+  "source": "frozen Qwen-1.8B CNN/DailyMail formal source package; public proxy is ABI-only",
+  "track": "",
+  "workload_geometry_policy": "docs/l2_materialization_cli.md#qwen-18b-workload-selection",
+  "workload_geometry_status": "WORKLOAD_GEOMETRY_LOCKED"
+}

@@ -1,0 +1,78 @@
+{
+  "problem_id": "voxtral_mmau",
+  "case_id": "full",
+  "slot": "A2",
+  "level": "l3",
+  "family": "audio",
+  "input_kind": "real_checkpoint",
+  "quality_mode": "task_accuracy",
+  "metric_direction": "higher_is_better",
+  "runner": "frozen_audio_mc_generate",
+  "generator": null,
+  "seed": 20260820,
+  "reference_dtype": "bf16",
+  "parameters": {
+    "model_config": {
+      "task": "frozen_audio_mc_generate"
+    },
+    "phase": "audio_mc_generate",
+    "batch_size": 1,
+    "do_sample": false,
+    "max_new_tokens": 32
+  },
+  "model_recipe": {
+    "model": "mistralai/Voxtral-Mini-3B-2507",
+    "revision": "3060fe34b35ba5d44202ce9ff3c097642914f8f3",
+    "loader": "transformers.VoxtralForConditionalGeneration",
+    "processor": "transformers.AutoProcessor.apply_chat_template",
+    "dtype": "bfloat16",
+    "trust_remote_code": false,
+    "size_exception": "APPROVED_SIZE_EXCEPTION"
+  },
+  "eval": {
+    "tasks": [
+      "MMAU_test_mini"
+    ],
+    "protocol": {
+      "prompt": "fixed_audio_mc_exact_choice_text_v1",
+      "generation": {
+        "do_sample": false,
+        "max_new_tokens": 32
+      },
+      "carrier": "bounded_generated_token_ids_with_prompt_prefix",
+      "matcher": "official_MMAU_lowercase_Unicode_word_token_set",
+      "metric": "multiple_choice_accuracy_with_speech_sound_music_components"
+    },
+    "dataset_asset": {
+      "dataset_key": "mmau_v05_15_25_test_mini_full",
+      "input": {
+        "bytes": 132994,
+        "relative_path": "scoring_panel/inputs_270.jsonl",
+        "rows": 270
+      },
+      "reference": {
+        "bytes": 73065,
+        "evaluator_only": true,
+        "relative_path": "scoring_panel/references_270.jsonl",
+        "rows": 270
+      }
+    },
+    "final_panel": {
+      "final_panel_size": 270,
+      "panel_selection_rule": "first 90 source-order rows within each official MMAU task: speech, sound, and music"
+    },
+    "self_check_fixture": {
+      "kind": "voxtral",
+      "dataset_key": "mmau_v05_15_25_test_mini_full",
+      "max_examples": 24,
+      "source": "MMAU test-mini outside the formal panel; first 8 per speech/sound/music",
+      "files": {
+        "inputs": "mmau_inputs.jsonl",
+        "references": "mmau_references.jsonl"
+      }
+    }
+  },
+  "failure_score": 0.0,
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "score_weight": 1.0
+}

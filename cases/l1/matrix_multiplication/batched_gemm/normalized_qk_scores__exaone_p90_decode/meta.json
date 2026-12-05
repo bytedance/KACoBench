@@ -1,0 +1,306 @@
+{
+  "schema_version": 3,
+  "artifact_kind": "kaco_l1_case",
+  "level": "l1",
+  "family": "Matrix Multiplication",
+  "problem_id": "batched_gemm",
+  "case_id": "normalized_qk_scores__exaone_p90_decode",
+  "semantic_role": "normalized_qk_scores",
+  "title": "EXAONE QK-norm GQA scores decode — exaone_p90_decode",
+  "public_operation": "S = Q @ K^T",
+  "tensor_boundary": "current per-head QK-normalized query row x transposed per-head QK-normalized key rows after appending the current key; scale/mask/softmax are outside this public product",
+  "dtype": "bfloat16",
+  "shape": {
+    "shape_id": "exaone_p90_decode",
+    "hq": 32,
+    "hkv": 8,
+    "m": 1,
+    "past_len": 250,
+    "l": 251,
+    "d": 64
+  },
+  "numerical_and_structural_contract": {
+    "input": {
+      "operand_left": {
+        "role": "Q",
+        "kind": "attention_query_signed_heavy_tail",
+        "tail_probability": 0.02,
+        "tail_scale": 6.0,
+        "parameter_provenance": "benchmark_materialization_choice",
+        "properties": [
+          "signed",
+          "zero_centered",
+          "heavy_tailed",
+          "per_head_row_rms_normalized"
+        ],
+        "evidence": [
+          {
+            "paper": "SparQ Attention",
+            "url": "https://arxiv.org/abs/2312.04985",
+            "claim": "query dot products are dominated by a few large-magnitude components, i.e. queries carry a heavy-tailed magnitude profile"
+          },
+          {
+            "paper": "EXAONE 4.0",
+            "url": "https://arxiv.org/abs/2507.11407",
+            "claim": "EXAONE 4.0 applies RMS normalization after the Q projection",
+            "qualification": "architecture property; unit affine is a benchmark choice"
+          }
+        ]
+      },
+      "operand_right": {
+        "role": "K",
+        "kind": "attention_key_persistent_channels",
+        "outlier_channels": 8,
+        "outlier_gain_min": 4.0,
+        "outlier_gain_max": 8.0,
+        "parameter_provenance": "benchmark_materialization_choice",
+        "properties": [
+          "signed",
+          "zero_centered",
+          "persistent_channel_outliers",
+          "per_head_row_rms_normalized"
+        ],
+        "evidence": [
+          {
+            "paper": "KIVI",
+            "url": "https://arxiv.org/abs/2402.02750",
+            "claim": "key cache exhibits persistent per-channel outliers, motivating per-channel key quantization"
+          },
+          {
+            "paper": "EXAONE 4.0",
+            "url": "https://arxiv.org/abs/2507.11407",
+            "claim": "EXAONE 4.0 applies RMS normalization after the K projection",
+            "qualification": "architecture property; unit affine is a benchmark choice"
+          }
+        ]
+      },
+      "head_sharing": {
+        "hq": 32,
+        "hkv": 8,
+        "group_size": 4,
+        "physical_operand": "right",
+        "shared_operand": "K",
+        "mechanism": "compact_hkv_with_query_to_kv_map"
+      },
+      "architecture": {
+        "family": "exaone",
+        "class": "Exaone4ForCausalLM",
+        "attention": "grouped_query_attention_with_qk_norm",
+        "kv_head_sharing": true,
+        "hq": 32,
+        "hkv": 8,
+        "group_size": 4,
+        "head_dim": 64,
+        "hidden_size": 2048,
+        "rms_norm_eps": 1e-05,
+        "note": "Per-head RMSNorm on Q and K before RoPE; batch-1 autoregressive decode has one current query row (M=1). Learned RMSNorm scale is a checkpoint weight."
+      }
+    },
+    "case": {
+      "head_sharing_contract": {
+        "mechanism": "grouped_query_attention",
+        "physical_kv_operand": "right",
+        "mapping": "query_head_to_kv_head[h] = floor(h / (Hq/Hkv))",
+        "storage": "compact_hkv_no_physical_replication",
+        "note": "The right operand (K for QK, V for PV) is physically materialized with only Hkv heads; each group of Hq/Hkv query heads addresses one shared physical K/V head through the explicit mapping. Multi-head attention is the degenerate case Hq == Hkv (group size 1)."
+      }
+    }
+  },
+  "operand_visibility": {
+    "fixed_build_time": [
+      "product",
+      "hq",
+      "hkv"
+    ],
+    "runtime": [
+      "left",
+      "right_physical"
+    ]
+  },
+  "evidence": {
+    "shape": {
+      "l3_case": "cases/l3/text/exaone_humaneval_decode/humaneval_official_full_164/meta.json",
+      "checkpoint": "LGAI-EXAONE/EXAONE-4.0-1.2B",
+      "revision": "3abf2810673c7c0778df64a73c2d52eab32d91c4",
+      "config_id": "exaone_4_1_2b",
+      "dataset_input_sha256": "83446b43341715949b20ec705a9258a9faec262071f74d2ab936aa26de57c757",
+      "dataset_rows": 164,
+      "prompt_id": "humaneval_official_prompt_v1",
+      "tokenizer_files_sha256": {
+        "tokenizer_config.json": "541bbf1dcafbe5e26b015eacdb785a2758e99f9a15e3b7fd548866311e62eda7",
+        "tokenizer.json": "523b110391fc95d5c90ee3eaa05d65d21da1ef25b5766254307aceda9eb24a5b"
+      },
+      "prompt_abi": "prompt_humaneval(row): frozen official prompt field verbatim; pinned tokenizer default call; effective unpadded input length P",
+      "ordered_prompt_length_sha256": "84abe3636009193c70a25df6e4cb108b80120fa706f85fcc16414f27b9d37ed1",
+      "config_rule": "hidden 2048; 32 query heads; 8 KV heads; head_dim 64; GQA group size 4 with per-head QK-norm",
+      "workload_statistic": "164-row official HumanEval humaneval_official_prompt_v1 prompt token-count nearest-rank (ceil(q*N), 1-based) p10/p90 prompt length P = 81/250; the first incremental decode call consumes one current token with past_len = P and appends its K/V before QK/PV, so M = 1 and the public right-operand length is prompt_length + 1 = 82/251; ordered prompt-length SHA-256 84abe3636009193c70a25df6e4cb108b80120fa706f85fcc16414f27b9d37ed1"
+    },
+    "numerical_and_structural": [
+      {
+        "paper": "SparQ Attention",
+        "url": "https://arxiv.org/abs/2312.04985",
+        "claim": "query dot products are dominated by a few large-magnitude components, i.e. queries carry a heavy-tailed magnitude profile"
+      },
+      {
+        "paper": "EXAONE 4.0",
+        "url": "https://arxiv.org/abs/2507.11407",
+        "claim": "EXAONE 4.0 applies RMS normalization after the Q projection",
+        "qualification": "architecture property; unit affine is a benchmark choice"
+      },
+      {
+        "paper": "KIVI",
+        "url": "https://arxiv.org/abs/2402.02750",
+        "claim": "key cache exhibits persistent per-channel outliers, motivating per-channel key quantization"
+      },
+      {
+        "paper": "EXAONE 4.0",
+        "url": "https://arxiv.org/abs/2507.11407",
+        "claim": "EXAONE 4.0 applies RMS normalization after the K projection",
+        "qualification": "architecture property; unit affine is a benchmark choice"
+      }
+    ]
+  },
+  "generator_binding": {
+    "module": "kacobench.inputs.l1.case_generator",
+    "callable": "materialize_case_input",
+    "implementation_module": "kacobench.inputs.l1.batched_gemm",
+    "contract": "one caller-supplied seed deterministically generates one complete public payload"
+  },
+  "resolved_materialization": {
+    "manifest_header": {
+      "head_sharing_contract": {
+        "mechanism": "grouped_query_attention",
+        "physical_kv_operand": "right",
+        "mapping": "query_head_to_kv_head[h] = floor(h / (Hq/Hkv))",
+        "storage": "compact_hkv_no_physical_replication",
+        "note": "The right operand (K for QK, V for PV) is physically materialized with only Hkv heads; each group of Hq/Hkv query heads addresses one shared physical K/V head through the explicit mapping. Multi-head attention is the degenerate case Hq == Hkv (group size 1)."
+      }
+    },
+    "profile": {
+      "input_id": "MM-B06",
+      "label": "EXAONE QK-norm GQA scores decode",
+      "product": "qk_scores",
+      "public_operation": "S = Q @ K^T",
+      "tensor_boundary": "current per-head QK-normalized query row x transposed per-head QK-normalized key rows after appending the current key; scale/mask/softmax are outside this public product",
+      "dtype": "bfloat16",
+      "materialization_status": "READY",
+      "head_sharing": {
+        "hq": 32,
+        "hkv": 8,
+        "group_size": 4,
+        "physical_operand": "right",
+        "shared_operand": "K",
+        "mechanism": "compact_hkv_with_query_to_kv_map"
+      },
+      "architecture": {
+        "family": "exaone",
+        "class": "Exaone4ForCausalLM",
+        "attention": "grouped_query_attention_with_qk_norm",
+        "kv_head_sharing": true,
+        "hq": 32,
+        "hkv": 8,
+        "group_size": 4,
+        "head_dim": 64,
+        "hidden_size": 2048,
+        "rms_norm_eps": 1e-05,
+        "note": "Per-head RMSNorm on Q and K before RoPE; batch-1 autoregressive decode has one current query row (M=1). Learned RMSNorm scale is a checkpoint weight."
+      },
+      "boundary_normalization": {
+        "kind": "per_head_row_rmsnorm",
+        "axis": "head_dim",
+        "eps": 1e-05,
+        "affine": "unit",
+        "affine_provenance": "benchmark_materialization_choice",
+        "qualification": "EXAONE supports the Q/K RMSNorm boundary; unit affine is a benchmark materialization choice, not a checkpoint gamma measurement"
+      },
+      "formula": "per head row: q_hat = q * rsqrt(mean(q^2, dim=head_dim) + 1e-5); k_hat similarly; S[h] = q_hat[h] @ k_hat[h]^T. EXAONE supplies the Q/K RMSNorm property; the materializer selects unit affine because checkpoint gamma is not loaded.",
+      "operand_left": {
+        "role": "Q",
+        "kind": "attention_query_signed_heavy_tail",
+        "tail_probability": 0.02,
+        "tail_scale": 6.0,
+        "parameter_provenance": "benchmark_materialization_choice",
+        "properties": [
+          "signed",
+          "zero_centered",
+          "heavy_tailed",
+          "per_head_row_rms_normalized"
+        ],
+        "evidence": [
+          {
+            "paper": "SparQ Attention",
+            "url": "https://arxiv.org/abs/2312.04985",
+            "claim": "query dot products are dominated by a few large-magnitude components, i.e. queries carry a heavy-tailed magnitude profile"
+          },
+          {
+            "paper": "EXAONE 4.0",
+            "url": "https://arxiv.org/abs/2507.11407",
+            "claim": "EXAONE 4.0 applies RMS normalization after the Q projection",
+            "qualification": "architecture property; unit affine is a benchmark choice"
+          }
+        ]
+      },
+      "operand_right": {
+        "role": "K",
+        "kind": "attention_key_persistent_channels",
+        "outlier_channels": 8,
+        "outlier_gain_min": 4.0,
+        "outlier_gain_max": 8.0,
+        "parameter_provenance": "benchmark_materialization_choice",
+        "properties": [
+          "signed",
+          "zero_centered",
+          "persistent_channel_outliers",
+          "per_head_row_rms_normalized"
+        ],
+        "evidence": [
+          {
+            "paper": "KIVI",
+            "url": "https://arxiv.org/abs/2402.02750",
+            "claim": "key cache exhibits persistent per-channel outliers, motivating per-channel key quantization"
+          },
+          {
+            "paper": "EXAONE 4.0",
+            "url": "https://arxiv.org/abs/2507.11407",
+            "claim": "EXAONE 4.0 applies RMS normalization after the K projection",
+            "qualification": "architecture property; unit affine is a benchmark choice"
+          }
+        ]
+      },
+      "shape_source": {
+        "l3_case": "cases/l3/text/exaone_humaneval_decode/humaneval_official_full_164/meta.json",
+        "checkpoint": "LGAI-EXAONE/EXAONE-4.0-1.2B",
+        "revision": "3abf2810673c7c0778df64a73c2d52eab32d91c4",
+        "config_id": "exaone_4_1_2b",
+        "dataset_input_sha256": "83446b43341715949b20ec705a9258a9faec262071f74d2ab936aa26de57c757",
+        "dataset_rows": 164,
+        "prompt_id": "humaneval_official_prompt_v1",
+        "tokenizer_files_sha256": {
+          "tokenizer_config.json": "541bbf1dcafbe5e26b015eacdb785a2758e99f9a15e3b7fd548866311e62eda7",
+          "tokenizer.json": "523b110391fc95d5c90ee3eaa05d65d21da1ef25b5766254307aceda9eb24a5b"
+        },
+        "prompt_abi": "prompt_humaneval(row): frozen official prompt field verbatim; pinned tokenizer default call; effective unpadded input length P",
+        "ordered_prompt_length_sha256": "84abe3636009193c70a25df6e4cb108b80120fa706f85fcc16414f27b9d37ed1",
+        "config_rule": "hidden 2048; 32 query heads; 8 KV heads; head_dim 64; GQA group size 4 with per-head QK-norm",
+        "workload_statistic": "164-row official HumanEval humaneval_official_prompt_v1 prompt token-count nearest-rank (ceil(q*N), 1-based) p10/p90 prompt length P = 81/250; the first incremental decode call consumes one current token with past_len = P and appends its K/V before QK/PV, so M = 1 and the public right-operand length is prompt_length + 1 = 82/251; ordered prompt-length SHA-256 84abe3636009193c70a25df6e4cb108b80120fa706f85fcc16414f27b9d37ed1"
+      },
+      "shapes": [
+        {
+          "shape_id": "exaone_p90_decode",
+          "hq": 32,
+          "hkv": 8,
+          "m": 1,
+          "past_len": 250,
+          "l": 251,
+          "d": 64
+        }
+      ]
+    },
+    "dependencies": []
+  },
+  "provenance": {
+    "source_profile_id": "MM-B06",
+    "source_shape_id": "exaone_p90_decode",
+    "source_profile_label": "EXAONE QK-norm GQA scores decode"
+  }
+}

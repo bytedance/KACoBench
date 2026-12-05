@@ -1,0 +1,45 @@
+{
+  "problem_id": "dnabert_human_enhancers",
+  "case_id": "full",
+  "slot": "B1",
+  "level": "l3",
+  "family": "biology",
+  "input_kind": "real_checkpoint",
+  "quality_mode": "task_accuracy",
+  "metric_direction": "higher_is_better",
+  "runner": "frozen_sequence_embedding_reference",
+  "generator": null,
+  "seed": 20260820,
+  "reference_dtype": "fp32",
+  "parameters": {"model_config": {"config_id": "dna_bert_3", "model_family": "bert", "task": "frozen_sequence_knn", "architecture": "AutoModelForMaskedLM"}, "phase": "embedding_forward", "embedding_dim": 768, "batch_size": 1},
+  "model_recipe": {"model": "zhihan1996/DNA_bert_3", "revision": "6531a531c2fba495bc9bf4ec6518f99ed0032fb1", "loader": "transformers.AutoModelForMaskedLM", "dtype": "fp32", "trust_remote_code": true},
+  "eval": {
+    "tasks": ["human_enhancer_classification"],
+    "protocol": {"processor": "overlapping_3mers_then_checkpoint_BertTokenizer_do_lower_case_false", "embedding": "last_hidden_state_CLS_L2_normalized", "knn_k": 20, "temperature": 0.07, "carrier": "finite_CLS_embedding_tensor", "metric": "matthews_correlation_coefficient"},
+    "dataset_asset": {
+      "dataset_key": "genomic_benchmarks_v1_human_enhancers_cohn",
+      "reference_bank": {
+        "input": {"relative_path": "train_bank_inputs.jsonl", "rows": 20843},
+        "reference": {"relative_path": "train_bank_labels.jsonl", "rows": 20843, "evaluator_only": true}
+      },
+      "scoring": {
+        "input": {"relative_path": "test_scoring_inputs.jsonl", "rows": 6948},
+        "reference": {"relative_path": "test_scoring_labels.jsonl", "rows": 6948, "evaluator_only": true}
+      }
+    },
+    "self_check_fixture": {
+      "kind": "dnabert",
+      "dataset_key": "genomic_benchmarks_v1_human_enhancers_cohn",
+      "max_examples": 256,
+      "bank_per_class": 128,
+      "source": "Human enhancers train: disjoint bank and query prefixes per class",
+      "files": {
+        "inputs": "train_bank_inputs.jsonl",
+        "references": "train_bank_labels.jsonl"
+      }
+    }
+  },
+  "failure_score": -1.0,
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "score_weight": 1.0
+}

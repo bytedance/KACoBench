@@ -1,0 +1,167 @@
+{
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "problem_id": "headwise_state_scan",
+  "failure_score": 0.0,
+  "family": "persistent_state_update",
+  "formal_input_panel": {
+    "aggregation_policy": "EQUAL_WEIGHT_DEPTH_THEN_EQUAL_WEIGHT_SOURCE",
+    "depth_selection_policy": "EXPLICIT_SHALLOW_MIDDLE_DEEP_FIRST_MIDDLE_LAST_NO_DUPLICATION",
+    "internal_depth_scoring_input_count": 3,
+    "materialized_source_slots": [
+      "T2-1"
+    ],
+    "panel_schema": "kaco_l2_formal_input_panel_v1",
+    "payload_contract": {
+      "activations.pt": "REQUIRED",
+      "states.pt": "REQUIRED_IFF_BOUNDARY_HAS_STATE",
+      "weights.pt": "REQUIRED_IFF_BOUNDARY_HAS_CHECKPOINT_PARAMETERS"
+    },
+    "schema": "kaco_l2_formal_input_panel_case_declaration_v1",
+    "selected_source_slots": [
+      "T2-1"
+    ],
+    "source_coverage_status": "MATERIALIZED",
+    "source_package_count": 1,
+    "source_packages": [
+      {
+        "asset_package": "granite4_headwise_state_scan_bf16_v1_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "0c439569bb4774ba622ccff4eb4eb953c348c0f2dd9b4650fb8567a7b1c2f610",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "headwise_state_scan",
+          "input_id": "head_organized_chunk",
+          "manifest_sha256": "fbee5e35fae7d27350c625c04812b9f756a395bd3ebbefca9f767eeb2d82bca3",
+          "package_id": "granite4_headwise_state_scan_bf16_v1_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "T2-1:ibm-granite-4.0-h-350m:headwise_state_scan",
+          "states_file_sha256": "8ae646d3371a165fdf4d160bcb8089816d3a63ced59aaf9ce4e8645e5df9be9e",
+          "weights_file_sha256": "f7b4c1a429ccc485759cd55c84597c0b0a810d9a46f30b3291b895b14a0b8691"
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "bc815495c5b88d515705481e789845c8f9b3e2b03371e8e7fed3354ce1374264",
+          "status": "PASS"
+        },
+        "package_id": "granite4_headwise_state_scan_bf16_v1_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": true,
+          "weights.pt": true
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": "full_prompt_sequence",
+            "execution_rank": 27,
+            "model_layer_index": 31,
+            "module_path": "model.layers.31.mamba",
+            "stack": "decoder"
+          },
+          "middle": {
+            "axis_geometry": "full_prompt_sequence",
+            "execution_rank": 14,
+            "model_layer_index": 16,
+            "module_path": "model.layers.16.mamba",
+            "stack": "decoder"
+          },
+          "shallow": {
+            "axis_geometry": "full_prompt_sequence",
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "model.layers.0.mamba",
+            "stack": "decoder"
+          }
+        },
+        "source_id": "T2-1:ibm-granite-4.0-h-350m:headwise_state_scan"
+      }
+    ]
+  },
+  "formal_input_status": "MATERIALIZED",
+  "generator": "frozen_persistent_state",
+  "case_id": "head_organized_chunk",
+  "input_kind": "real_slice",
+  "level": "l2",
+  "operation": "headwise_state_scan",
+  "parameters": {
+    "operation": "headwise_state_scan"
+  },
+  "recipe": {
+    "compatibility_instance": {
+      "observation_index": 0,
+      "package_id": "granite4_headwise_state_scan_layer16_bf16_v1",
+      "source_id": "T2-1:ibm-granite-4.0-h-350m:headwise_state_scan"
+    },
+    "expected_observation_indices": [
+      0,
+      1,
+      2
+    ],
+    "fixture_role": "materialized_observation_bundle_v3",
+    "manifest": "manifest.json",
+    "operation": "headwise_state_scan",
+    "public_proxy": {
+      "dtype": "bfloat16",
+      "formal_scoring_allowed": false,
+      "generator": "frozen_persistent_state",
+      "parameters": {
+        "batch_size": 1,
+        "chunk_size": 4,
+        "head_dim": 8,
+        "heads": 4,
+        "hidden_size": 64,
+        "kernel_size": 4,
+        "kv_heads": 2,
+        "kv_len": 16,
+        "norm_eps": 1e-05,
+        "num_groups": 1,
+        "operation": "headwise_state_scan",
+        "scale": 0.0625,
+        "seq_len": 16,
+        "state_size": 8
+      },
+      "purpose": "ABI-only debug input; never used for formal baseline or scoring"
+    },
+    "source_packages": [
+      {
+        "asset_package": "granite4_headwise_state_scan_layer0_bf16_v1",
+        "eligible_layer_rank": 0,
+        "hook_boundary": "selected GraniteMoeHybridMambaLayer after in-projection and causal x/B/C convolution; capture prepared x, raw dt, grouped B/C, fixed A/D/dt-bias and effective initial/final SSD state",
+        "model_layer_index": 0,
+        "module_path": "model.layers.0.mamba",
+        "package_id": "granite4_headwise_state_scan_layer0_bf16_v1",
+        "source_id": "T2-1:ibm-granite-4.0-h-350m:headwise_state_scan"
+      },
+      {
+        "asset_package": "granite4_headwise_state_scan_layer16_bf16_v1",
+        "eligible_layer_rank": 14,
+        "hook_boundary": "selected GraniteMoeHybridMambaLayer after in-projection and causal x/B/C convolution; capture prepared x, raw dt, grouped B/C, fixed A/D/dt-bias and effective initial/final SSD state",
+        "model_layer_index": 16,
+        "module_path": "model.layers.16.mamba",
+        "package_id": "granite4_headwise_state_scan_layer16_bf16_v1",
+        "source_id": "T2-1:ibm-granite-4.0-h-350m:headwise_state_scan"
+      },
+      {
+        "asset_package": "granite4_headwise_state_scan_layer31_bf16_v1",
+        "eligible_layer_rank": 27,
+        "hook_boundary": "selected GraniteMoeHybridMambaLayer after in-projection and causal x/B/C convolution; capture prepared x, raw dt, grouped B/C, fixed A/D/dt-bias and effective initial/final SSD state",
+        "model_layer_index": 31,
+        "module_path": "model.layers.31.mamba",
+        "package_id": "granite4_headwise_state_scan_layer31_bf16_v1",
+        "source_id": "T2-1:ibm-granite-4.0-h-350m:headwise_state_scan"
+      }
+    ]
+  },
+  "reference_dtype": "bf16",
+  "runner": "frozen_persistent_state_reference",
+  "score_weight": 1.0,
+  "source": "ibm-granite/granite-4.0-h-350m@3b17b717b8f2f5d305b0a92c1491e239aeda19c8 T2-1 real HotpotQA prefill forwards",
+  "track": ""
+}

@@ -1,0 +1,109 @@
+{
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "problem_id": "decomposed_2d_relative_position_attention",
+  "failure_score": 0.0,
+  "family": "pairwise_interaction",
+  "formal_input_panel": {
+    "aggregation_policy": "EQUAL_WEIGHT_DEPTH_THEN_EQUAL_WEIGHT_SOURCE",
+    "depth_selection_policy": "EXPLICIT_SHALLOW_MIDDLE_DEEP_FIRST_MIDDLE_LAST_NO_DUPLICATION",
+    "internal_depth_scoring_input_count": 3,
+    "materialized_source_slots": [
+      "M1-1"
+    ],
+    "panel_schema": "kaco_l2_formal_input_panel_v1",
+    "payload_contract": {
+      "activations.pt": "REQUIRED",
+      "states.pt": "REQUIRED_IFF_BOUNDARY_HAS_STATE",
+      "weights.pt": "REQUIRED_IFF_BOUNDARY_HAS_CHECKPOINT_PARAMETERS"
+    },
+    "schema": "kaco_l2_formal_input_panel_case_declaration_v1",
+    "selected_source_slots": [
+      "M1-1"
+    ],
+    "source_coverage_status": "MATERIALIZED",
+    "source_package_count": 1,
+    "source_packages": [
+      {
+        "asset_package": "deepseek_ocr_m1_1_decomposed_2d_relative_position_attention_windowed_nondivisible_grid_bf16_autocast_v1_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "2b2dc7bd0960838ec0828801ab71d8dc3ed3e457e45d78b628a677f255018860",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "decomposed_2d_relative_position_attention",
+          "input_id": "windowed_nondivisible_grid",
+          "manifest_sha256": "e5dfc5a8b18b390055b9f8da8ca8eda62d4320bb40c29c2cc7b4457cf128b200",
+          "package_id": "deepseek_ocr_m1_1_decomposed_2d_relative_position_attention_windowed_nondivisible_grid_bf16_autocast_v1_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "M1-1:DeepSeek-OCR:decomposed_2d_relative_position_attention:windowed_nondivisible_grid",
+          "states_file_sha256": null,
+          "weights_file_sha256": "8bd9941670edb197db8c8c6fb7d5a342ccf63d5f4f72dadd1170cc46b3e60995"
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "d5f589a1645fef05395ba7165ad7648df19f0718ebc5e45e96939b120a1b6b18",
+          "status": "PASS"
+        },
+        "package_id": "deepseek_ocr_m1_1_decomposed_2d_relative_position_attention_windowed_nondivisible_grid_bf16_autocast_v1_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": true
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": "sam_window_grid_32x32",
+            "execution_rank": 7,
+            "model_layer_index": 10,
+            "module_path": "model.sam_model.blocks.10.attn",
+            "stack": "encoder"
+          },
+          "middle": {
+            "axis_geometry": "sam_window_grid_32x32",
+            "execution_rank": 4,
+            "model_layer_index": 6,
+            "module_path": "model.sam_model.blocks.6.attn",
+            "stack": "encoder"
+          },
+          "shallow": {
+            "axis_geometry": "sam_window_grid_32x32",
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "model.sam_model.blocks.0.attn",
+            "stack": "encoder"
+          }
+        },
+        "source_id": "M1-1:DeepSeek-OCR:decomposed_2d_relative_position_attention:windowed_nondivisible_grid"
+      }
+    ]
+  },
+  "formal_input_status": "MATERIALIZED",
+  "generator": "frozen_pairwise",
+  "case_id": "windowed_nondivisible_grid",
+  "input_kind": "random",
+  "level": "l2",
+  "operation": "decomposed_2d_relative_position_attention",
+  "parameters": {
+    "batch_size": 2,
+    "head_dim": 8,
+    "heads": 4,
+    "height": 15,
+    "hidden_size": 32,
+    "operation": "decomposed_2d_relative_position_attention",
+    "width": 17,
+    "window_size": 14
+  },
+  "reference_dtype": "bf16",
+  "runner": "frozen_pairwise_reference",
+  "score_weight": 1.0,
+  "seed": 2860,
+  "source": "DeepSeek OCR SAM windowed attention architecture proxy",
+  "track": ""
+}

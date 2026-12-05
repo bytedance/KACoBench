@@ -1,0 +1,117 @@
+{
+  "problem_id": "whisper_large_v3_asr",
+  "case_id": "librispeech_test_clean_full",
+  "slot": "A1",
+  "level": "l3",
+  "family": "audio",
+  "input_kind": "real_checkpoint",
+  "quality_mode": "task_accuracy",
+  "metric_direction": "lower_is_better",
+  "runner": "seq2seq_asr_reference",
+  "generator": null,
+  "seed": 20260820,
+  "reference_dtype": "fp16",
+  "parameters": {
+    "model_config": {
+      "config_id": "whisper_large_v3",
+      "model_family": "whisper",
+      "task": "librispeech_whisper_asr",
+      "architecture": "WhisperForConditionalGeneration"
+    },
+    "batch_size": 1,
+    "phase": "seq2seq_generate"
+  },
+  "model_recipe": {
+    "model": "openai/whisper-large-v3",
+    "revision": "06f233fe06e710322aca913c1bc4249a0d71fce1",
+    "dtype": "fp16",
+    "trust_remote_code": false
+  },
+  "eval": {
+    "tasks": [
+      "librispeech_asr"
+    ],
+    "protocol": {
+      "metric": "kaco_upper_space_corpus_wer_v1",
+      "aggregation": "micro_word_error_rate",
+      "processor": {
+        "sampling_rate": 16000,
+        "language": "en",
+        "task": "transcribe"
+      },
+      "generation": {
+        "do_sample": false,
+        "num_beams": 1,
+        "max_new_tokens": 444,
+        "forced_decoder_ids": [
+          [
+            1,
+            50259
+          ],
+          [
+            2,
+            50360
+          ],
+          [
+            3,
+            50364
+          ]
+        ]
+      },
+      "decoder_contract": {
+        "total_decoder_cap": 448,
+        "decoder_prefix_tokens": 4,
+        "max_new_tokens": 444
+      },
+      "carrier": "bounded_generated_token_ids",
+      "trusted_reducer": "kaco_upper_space_corpus_wer_v1"
+    },
+    "max_examples": null,
+    "dataset_asset": {
+      "dataset_key": "librispeech_clean_train_proxy_test_scoring",
+      "source_revision": "71cacbfb7e2354c4226d01e70d77d5fca3d04ba1",
+      "selected_rows": 2620,
+      "input": {
+        "relative_path": "librispeech_test_clean_inputs.jsonl",
+        "rows": 2620,
+        "bytes": 532081,
+        "contains_labels": false
+      },
+      "reference": {
+        "relative_path": "librispeech_test_clean_references.jsonl",
+        "rows": 2620,
+        "bytes": 399494,
+        "evaluator_only": true
+      },
+      "audio_sidecar": {
+        "relative_path": "librispeech_test_clean.audio.json",
+        "records": 2620,
+        "bytes": 1020930
+      }
+    },
+    "processor_binding": {
+      "repository": "openai/whisper-large-v3",
+      "revision": "06f233fe06e710322aca913c1bc4249a0d71fce1",
+      "feature_size": 128
+    },
+    "final_panel": {
+      "final_panel_size": 500,
+      "panel_selection_rule": "first 500 LibriSpeech test-clean rows in the pinned physical source order",
+      "loader_max_examples": 500
+    },
+    "self_check_fixture": {
+      "kind": "whisper",
+      "dataset_key": "librispeech_clean_train_proxy_test_scoring",
+      "max_examples": 16,
+      "source": "LibriSpeech train.100 public transcripts",
+      "files": {
+        "inputs": "librispeech_train100_proxy_inputs.jsonl",
+        "references": "librispeech_train100_proxy_references.jsonl",
+        "audio_sidecar": "librispeech_train100_proxy.audio.json"
+      }
+    }
+  },
+  "failure_score": 1.0,
+  "aggregation": "micro_corpus_wer",
+  "score_weight": 1.0
+}

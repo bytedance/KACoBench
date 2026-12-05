@@ -1,0 +1,159 @@
+{
+  "schema_version": 3,
+  "artifact_kind": "kaco_l1_case",
+  "level": "l1",
+  "family": "Matrix Multiplication",
+  "problem_id": "dense_gemm",
+  "case_id": "ffn_output_projection__internimage_stage3_modal_area",
+  "semantic_role": "ffn_output_projection",
+  "title": "InternImage post-GELU FFN output projection — internimage_stage3_modal_area",
+  "public_operation": "C = A @ B",
+  "tensor_boundary": "exact GELU output x FFN fc2 weight; bias excluded",
+  "dtype": "float32",
+  "shape": {
+    "shape_id": "internimage_stage3_modal_area",
+    "m": 352,
+    "k": 2048,
+    "n": 512
+  },
+  "numerical_and_structural_contract": {
+    "input": {
+      "generator": {
+        "kind": "post_gelu_gaussian_mixture",
+        "tail_probability": 0.02,
+        "tail_scale": 6.0,
+        "gelu_approximation": "none",
+        "parameter_provenance": "benchmark_materialization_choice",
+        "evidence": [
+          {
+            "paper": "NoisyQuant",
+            "url": "https://arxiv.org/abs/2211.16056",
+            "claim": "asymmetric heavy-tailed post-GELU activation at vision-transformer FFN fc2 input"
+          }
+        ]
+      },
+      "weight": {
+        "kind": "iid_normal_dense",
+        "std": "1/sqrt(K)",
+        "fixed_for_operator": true,
+        "properties": [
+          "zero_centered",
+          "symmetric",
+          "Gaussian",
+          "fully_dense"
+        ],
+        "parameter_provenance": "benchmark_materialization_choice",
+        "evidence": [
+          {
+            "paper": "EQ-Net",
+            "url": "https://arxiv.org/abs/2308.07650",
+            "claim": "DNN weights often conform to Gaussian or Laplace value distributions; this benchmark selects the Gaussian branch"
+          }
+        ]
+      }
+    },
+    "case": {}
+  },
+  "operand_visibility": {
+    "fixed_build_time": [
+      "b"
+    ],
+    "runtime": [
+      "a"
+    ]
+  },
+  "evidence": {
+    "shape": {
+      "l3_case": "cases/l3/vision/internimage_t_ade20k/full/meta.json",
+      "checkpoint": "OpenGVLab/InternImage:upernet_internimage_t_512_160k_ade20k.pth",
+      "revision": "code=31c962dc6c1ceb23e580772f7daaa6944694fbe6;weights=e605869a3b119d8a815830455c47b16f64387cd3",
+      "dataset_input_sha256": "8b0e21421f3b1acc094c20bb76ff31b66b6cf16436e66b6b1f4df570f45a02ad",
+      "dataset_rows": 2000,
+      "config_rule": "formal keep-ratio resize to (2048,512), ceil each side to a multiple of 32; two stride-2 stem convolutions; stage channels 64*2^stage; mlp_ratio=4",
+      "workload_statistic": "complete 2000-row frozen ADE20K validation panel; modal aligned feature-grid area is 512x704 or 704x512 (995/2000 rows), hence M=22528 at stride 4 and M=352 at stride 32"
+    },
+    "numerical_and_structural": [
+      {
+        "paper": "NoisyQuant",
+        "url": "https://arxiv.org/abs/2211.16056",
+        "claim": "asymmetric heavy-tailed post-GELU activation at vision-transformer FFN fc2 input"
+      },
+      {
+        "paper": "EQ-Net",
+        "url": "https://arxiv.org/abs/2308.07650",
+        "claim": "DNN weights often conform to Gaussian or Laplace value distributions; this benchmark selects the Gaussian branch"
+      }
+    ]
+  },
+  "generator_binding": {
+    "module": "kacobench.inputs.l1.case_generator",
+    "callable": "materialize_case_input",
+    "implementation_module": "kacobench.inputs.l1.dense_gemm",
+    "contract": "one caller-supplied seed deterministically generates one complete public payload"
+  },
+  "resolved_materialization": {
+    "manifest_header": {},
+    "profile": {
+      "input_id": "MM-D05",
+      "label": "InternImage post-GELU FFN output projection",
+      "tensor_boundary": "exact GELU output x FFN fc2 weight; bias excluded",
+      "dtype": "float32",
+      "generator": {
+        "kind": "post_gelu_gaussian_mixture",
+        "tail_probability": 0.02,
+        "tail_scale": 6.0,
+        "gelu_approximation": "none",
+        "parameter_provenance": "benchmark_materialization_choice",
+        "evidence": [
+          {
+            "paper": "NoisyQuant",
+            "url": "https://arxiv.org/abs/2211.16056",
+            "claim": "asymmetric heavy-tailed post-GELU activation at vision-transformer FFN fc2 input"
+          }
+        ]
+      },
+      "weight": {
+        "kind": "iid_normal_dense",
+        "std": "1/sqrt(K)",
+        "fixed_for_operator": true,
+        "properties": [
+          "zero_centered",
+          "symmetric",
+          "Gaussian",
+          "fully_dense"
+        ],
+        "parameter_provenance": "benchmark_materialization_choice",
+        "evidence": [
+          {
+            "paper": "EQ-Net",
+            "url": "https://arxiv.org/abs/2308.07650",
+            "claim": "DNN weights often conform to Gaussian or Laplace value distributions; this benchmark selects the Gaussian branch"
+          }
+        ]
+      },
+      "shape_source": {
+        "l3_case": "cases/l3/vision/internimage_t_ade20k/full/meta.json",
+        "checkpoint": "OpenGVLab/InternImage:upernet_internimage_t_512_160k_ade20k.pth",
+        "revision": "code=31c962dc6c1ceb23e580772f7daaa6944694fbe6;weights=e605869a3b119d8a815830455c47b16f64387cd3",
+        "dataset_input_sha256": "8b0e21421f3b1acc094c20bb76ff31b66b6cf16436e66b6b1f4df570f45a02ad",
+        "dataset_rows": 2000,
+        "config_rule": "formal keep-ratio resize to (2048,512), ceil each side to a multiple of 32; two stride-2 stem convolutions; stage channels 64*2^stage; mlp_ratio=4",
+        "workload_statistic": "complete 2000-row frozen ADE20K validation panel; modal aligned feature-grid area is 512x704 or 704x512 (995/2000 rows), hence M=22528 at stride 4 and M=352 at stride 32"
+      },
+      "shapes": [
+        {
+          "shape_id": "internimage_stage3_modal_area",
+          "m": 352,
+          "k": 2048,
+          "n": 512
+        }
+      ]
+    },
+    "dependencies": []
+  },
+  "provenance": {
+    "source_profile_id": "MM-D05",
+    "source_shape_id": "internimage_stage3_modal_area",
+    "source_profile_label": "InternImage post-GELU FFN output projection"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "case_id": "grouped_query_decode",
+  "family": "pairwise_interaction",
+  "input_id": "standard_scale",
+  "internal_depth_scoring_input_count": 9,
+  "packages": [
+    {
+      "activations_file_sha256": "d800eaead509cd7ddd2da58544395848aa39a4d17bf230dfb8a55d850d1be2a7",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "grouped_query_decode",
+      "input_id": "standard_scale",
+      "manifest_sha256": "0c5d8cc0a62908b7705c7718575502303854f45559af2e30c70b70d3eaaa9600",
+      "package_id": "voxtral_a2_grouped_query_decode_standard_scale_bf16_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "A2:mistralai-Voxtral-Mini-3B-2507:grouped_query_decode:standard_scale",
+      "states_file_sha256": "f46b679cce88b1d9307dea54b249e13ac4b3b656c1da5d9faf4df2cb671e8a3b",
+      "weights_file_sha256": null
+    },
+    {
+      "activations_file_sha256": "f036d03ac921b67381dcefac43243ed381cb84f8b7cbeecb5379f0564932f720",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "grouped_query_decode",
+      "input_id": "standard_scale",
+      "manifest_sha256": "f51d0ac715651977bb5f24b349774b7138faf54666ff109d828bcd2a4637611d",
+      "package_id": "qwen_grouped_query_decode_standard_scale_bf16_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "T1-1:qwen3.5-0.8b:grouped_query_decode:standard_scale",
+      "states_file_sha256": "31b12242e9360d8039e9d9daa23e5b56dd2761321febe5d28696b2e3094dc51e",
+      "weights_file_sha256": null
+    },
+    {
+      "activations_file_sha256": "1d97ca5a1d78ba7951264efc4878628c92b50ffb803d3343fc9641c70f9f85f4",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "grouped_query_decode",
+      "input_id": "standard_scale",
+      "manifest_sha256": "73f5d8dc8c79f2dc38df8d3360540c00cb9c8d98263f327484651902c91899aa",
+      "package_id": "longvila_vd1_grouped_query_decode_standard_scale_fp16_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "VD1:LongVILA-1.5B-256f:grouped_query_decode:standard_scale",
+      "states_file_sha256": "5380d8e6793d2d892dde3467ca9d240b56ea108daea4bc11416cf594cef488ca",
+      "weights_file_sha256": null
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 3
+}

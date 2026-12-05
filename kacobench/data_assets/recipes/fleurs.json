@@ -1,0 +1,13 @@
+{
+  "repository": "google/fleurs",
+  "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+  "source_files": {
+    "README.md": {},
+    "data/de_de/train.tsv": {},
+    "data/de_de/test.tsv": {},
+    "data/en_us/train.tsv": {},
+    "data/en_us/test.tsv": {},
+    "data/de_de/audio/train.tar.gz": {},
+    "data/de_de/audio/test.tar.gz": {}
+  }
+}

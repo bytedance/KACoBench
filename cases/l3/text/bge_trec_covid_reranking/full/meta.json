@@ -1,0 +1,65 @@
+{
+  "problem_id": "bge_trec_covid_reranking",
+  "case_id": "full",
+  "slot": "T6",
+  "level": "l3",
+  "family": "text",
+  "input_kind": "real_checkpoint",
+  "quality_mode": "task_accuracy",
+  "metric_direction": "higher_is_better",
+  "runner": "crossencoder_rerank_reference",
+  "generator": null,
+  "seed": 20260820,
+  "reference_dtype": "fp32",
+  "parameters": {
+    "model_config": {
+      "config_id": "bge_reranker_large",
+      "model_family": "xlm_roberta",
+      "architecture": "XLMRobertaForSequenceClassification",
+      "task": "crossencoder_rerank",
+      "vocab_size": 250002,
+      "num_labels": 1
+    },
+    "batch_size": 32,
+    "max_length": 512,
+    "phase": "forward"
+  },
+  "model_recipe": {
+    "model": "BAAI/bge-reranker-large",
+    "revision": "55611d7bca2a7133960a6d3b71e083071bbfc312",
+    "dtype": "fp32",
+    "trust_remote_code": false
+  },
+  "eval": {
+    "self_check_fixture": {
+      "kind": "bge",
+      "source": "first 5 frozen TREC-COVID query groups, excluded from formal scoring",
+      "dataset_key": "beir_trec_covid_anserini_bm25_top100",
+      "max_examples": 5,
+      "files": {
+        "inputs": "processed/trec_covid_rerank_inputs.jsonl",
+        "references": "processed/trec_covid_rerank_references.jsonl"
+      }
+    },
+    "tasks": ["trec_covid_reranking"],
+    "max_examples": 45,
+    "protocol": {
+      "phase": "forward",
+      "processor": "AutoTokenizer(query,document,padding,truncation,max_length=512)",
+      "carrier": "ordered_finite_pair_scores",
+      "trusted_reducer": "graded_exponential_gain_ndcg_at_10",
+      "metric": "ndcg@10"
+    }
+  },
+  "dataset_asset": {
+    "key": "beir_trec_covid_anserini_bm25_top100",
+    "manifest": {"path": "beir_trec_covid_anserini_bm25_top100.manifest.json"},
+    "input": {"relative_path": "processed/trec_covid_rerank_inputs.jsonl", "rows": 5000, "contains_labels": false},
+    "reference": {"relative_path": "processed/trec_covid_rerank_references.jsonl", "rows": 5000, "evaluator_only": true},
+    "candidate_top_k": 100,
+    "query_count": 50
+  },
+  "failure_score": 0.0,
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "score_weight": 1.0
+}

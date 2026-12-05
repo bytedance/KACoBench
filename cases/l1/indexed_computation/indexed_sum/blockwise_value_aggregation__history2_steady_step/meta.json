@@ -1,0 +1,378 @@
+{
+  "schema_version": 3,
+  "artifact_kind": "kaco_l1_case",
+  "level": "l1",
+  "family": "Indexed Computation",
+  "problem_id": "indexed_sum",
+  "case_id": "blockwise_value_aggregation__history2_steady_step",
+  "semantic_role": "blockwise_value_aggregation",
+  "title": "Octo blockwise normalized value aggregation — history2_steady_step",
+  "public_operation": "out[d] = sum over allowed sources s of weight[d,s] * value[s]",
+  "tensor_boundary": "per-destination softmax weights over Octo-allowed sources, per-head value rows, and the destination relation",
+  "dtype": "float32",
+  "shape": {
+    "shape_id": "history2_steady_step",
+    "timesteps": 2,
+    "num_heads": 12,
+    "head_dim": 64,
+    "groups": [
+      {
+        "name": "task",
+        "kind": "task",
+        "timestep": null,
+        "size": 16,
+        "key_valid": true
+      },
+      {
+        "name": "primary_t0",
+        "kind": "obs",
+        "timestep": 0,
+        "size": 256,
+        "key_valid": true
+      },
+      {
+        "name": "wrist_t0",
+        "kind": "obs",
+        "timestep": 0,
+        "size": 64,
+        "key_valid": false
+      },
+      {
+        "name": "readout_t0",
+        "kind": "readout",
+        "timestep": 0,
+        "size": 1,
+        "key_valid": true
+      },
+      {
+        "name": "primary_t1",
+        "kind": "obs",
+        "timestep": 1,
+        "size": 256,
+        "key_valid": true
+      },
+      {
+        "name": "wrist_t1",
+        "kind": "obs",
+        "timestep": 1,
+        "size": 64,
+        "key_valid": false
+      },
+      {
+        "name": "readout_t1",
+        "kind": "readout",
+        "timestep": 1,
+        "size": 1,
+        "key_valid": true
+      }
+    ]
+  },
+  "numerical_and_structural_contract": {
+    "input": {
+      "operands": {
+        "weights": {
+          "dtype": "float32",
+          "shape": "[num_heads, num_allowed_pairs]",
+          "role": "runtime",
+          "properties": [
+            "nonnegative",
+            "per_destination_sum_one"
+          ]
+        },
+        "values": {
+          "dtype": "float32",
+          "shape": "[num_heads, num_tokens, head_dim]",
+          "role": "runtime",
+          "properties": [
+            "signed"
+          ]
+        },
+        "destinations": {
+          "kind": "csr",
+          "shape": "[num_tokens] offsets over num_allowed_pairs source indices"
+        }
+      },
+      "generator": {
+        "kind": "octo_blockwise_softmax_aggregation",
+        "qk_distribution": "standard_normal_signed",
+        "value_distribution": "standard_normal_signed",
+        "score_scale": "1/sqrt(head_dim)",
+        "parameter_provenance": "benchmark_materialization_choice"
+      },
+      "structural_contract": {
+        "relation": "octo_block_selected_qk",
+        "reuses": "IX-D01 structural rule intersected with the same source-backed key-validity mask",
+        "weights_from": "blockwise-masked softmax over allowed QK scores (real normalization path)",
+        "weight_semantics": "nonnegative; exactly normalized to sum to 1 over each destination's allowed sources",
+        "variable_fan_in": true,
+        "head_independent_relation": true,
+        "represented_pairs_only": true
+      }
+    },
+    "case": {
+      "index_value_binding": "For IX-S01 the Octo token-group layout jointly produces the destination relation (index), the softmax weights (formed from allowed QK scores through the real normalization path), and the value rows. For IX-S02 one router+top-k pass jointly produces the per-token expert ownership (index/destinations), the routed weights, and the route-aligned expert-output values. In neither profile is the weight or value sampled independently of the destination relation."
+    }
+  },
+  "operand_visibility": {
+    "fixed_build_time": [],
+    "runtime": [
+      "weights",
+      "values",
+      "source_indices_or_expert_ids",
+      "destination_relation"
+    ]
+  },
+  "evidence": {
+    "shape": {
+      "l3_case": "cases/l3/robotics/octo_bridge_action_fidelity/full/meta.json",
+      "l3_meta_binding": {
+        "case_id": "octo_bridge_action_fidelity",
+        "input_id": "full",
+        "slot": "R1",
+        "model_recipe.model": "rail-berkeley/octo-base",
+        "model_recipe.revision": "39d6c88fdbbcf6f841481a7d732f68c612d04609"
+      },
+      "checkpoint": "rail-berkeley/octo-base",
+      "revision": "39d6c88fdbbcf6f841481a7d732f68c612d04609",
+      "topology_repository": "octo-models/octo",
+      "topology_revision": "37951e4e6d708fd76374f6e09e716763fe2673b1",
+      "architecture": "Octo-Base ViT-B scale: token_embedding_size=768, num_heads=12, head_dim=64 (config.json @ 39d6c88)"
+    },
+    "numerical_and_structural": [
+      {
+        "kind": "EXACT_OPERATOR",
+        "operand": "relation",
+        "source": "octo-models/octo@37951e4e6d708fd76374f6e09e716763fe2673b1 octo_module.py + block_transformer.py",
+        "claim": "the blockwise-causal structural relation is intersected with key-axis token validity; invalid Bridge history/camera groups remain destinations but never appear among allowed sources"
+      },
+      {
+        "kind": "EXACT_OPERATOR",
+        "operand": "weights",
+        "source": "attention softmax over the masked allowed set",
+        "claim": "attention probabilities are nonnegative and sum to one over each destination's allowed sources"
+      },
+      {
+        "kind": "EXACT_OPERATOR",
+        "operand": "values",
+        "source": "value projection",
+        "claim": "value rows are signed projected activations"
+      },
+      {
+        "kind": "EXACT_CONFIG",
+        "operand": "geometry",
+        "source": "rail-berkeley/octo-base config.json @ 39d6c88; octo vit_encoders.py/tokenizers.py @ 37951e4; frozen octo_bridge_debug_action_fidelity protocol",
+        "claim": "num_heads=12, head_dim=64; task=16, primary=256 and wrist=64 tokens per physical timestep, readout=1, horizon=2; Bridge wrist input is official masked zero padding"
+      },
+      {
+        "kind": "MATCHED_PAPER",
+        "operand": "scene",
+        "paper": "Octo: An Open-Source Generalist Robot Policy",
+        "url": "https://arxiv.org/abs/2405.12213",
+        "claim": "Octo aggregates values with block-wise masked attention over task/observation/readout token groups"
+      }
+    ]
+  },
+  "generator_binding": {
+    "module": "kacobench.inputs.l1.case_generator",
+    "callable": "materialize_case_input",
+    "implementation_module": "kacobench.inputs.l1.indexed_sum",
+    "contract": "one caller-supplied seed deterministically generates one complete public payload"
+  },
+  "resolved_materialization": {
+    "manifest_header": {
+      "index_value_binding": "For IX-S01 the Octo token-group layout jointly produces the destination relation (index), the softmax weights (formed from allowed QK scores through the real normalization path), and the value rows. For IX-S02 one router+top-k pass jointly produces the per-token expert ownership (index/destinations), the routed weights, and the route-aligned expert-output values. In neither profile is the weight or value sampled independently of the destination relation."
+    },
+    "profile": {
+      "input_id": "IX-S01",
+      "label": "Octo blockwise normalized value aggregation",
+      "tensor_boundary": "per-destination softmax weights over Octo-allowed sources, per-head value rows, and the destination relation",
+      "structural_contract": {
+        "relation": "octo_block_selected_qk",
+        "reuses": "IX-D01 structural rule intersected with the same source-backed key-validity mask",
+        "weights_from": "blockwise-masked softmax over allowed QK scores (real normalization path)",
+        "weight_semantics": "nonnegative; exactly normalized to sum to 1 over each destination's allowed sources",
+        "variable_fan_in": true,
+        "head_independent_relation": true,
+        "represented_pairs_only": true
+      },
+      "generator": {
+        "kind": "octo_blockwise_softmax_aggregation",
+        "qk_distribution": "standard_normal_signed",
+        "value_distribution": "standard_normal_signed",
+        "score_scale": "1/sqrt(head_dim)",
+        "parameter_provenance": "benchmark_materialization_choice"
+      },
+      "operands": {
+        "weights": {
+          "dtype": "float32",
+          "shape": "[num_heads, num_allowed_pairs]",
+          "role": "runtime",
+          "properties": [
+            "nonnegative",
+            "per_destination_sum_one"
+          ]
+        },
+        "values": {
+          "dtype": "float32",
+          "shape": "[num_heads, num_tokens, head_dim]",
+          "role": "runtime",
+          "properties": [
+            "signed"
+          ]
+        },
+        "destinations": {
+          "kind": "csr",
+          "shape": "[num_tokens] offsets over num_allowed_pairs source indices"
+        }
+      },
+      "source": {
+        "l3_case": "cases/l3/robotics/octo_bridge_action_fidelity/full/meta.json",
+        "l3_meta_binding": {
+          "case_id": "octo_bridge_action_fidelity",
+          "input_id": "full",
+          "slot": "R1",
+          "model_recipe.model": "rail-berkeley/octo-base",
+          "model_recipe.revision": "39d6c88fdbbcf6f841481a7d732f68c612d04609"
+        },
+        "checkpoint": "rail-berkeley/octo-base",
+        "revision": "39d6c88fdbbcf6f841481a7d732f68c612d04609",
+        "topology_repository": "octo-models/octo",
+        "topology_revision": "37951e4e6d708fd76374f6e09e716763fe2673b1",
+        "architecture": "Octo-Base ViT-B scale: token_embedding_size=768, num_heads=12, head_dim=64 (config.json @ 39d6c88)"
+      },
+      "evidence": [
+        {
+          "kind": "EXACT_OPERATOR",
+          "operand": "relation",
+          "source": "octo-models/octo@37951e4e6d708fd76374f6e09e716763fe2673b1 octo_module.py + block_transformer.py",
+          "claim": "the blockwise-causal structural relation is intersected with key-axis token validity; invalid Bridge history/camera groups remain destinations but never appear among allowed sources"
+        },
+        {
+          "kind": "EXACT_OPERATOR",
+          "operand": "weights",
+          "source": "attention softmax over the masked allowed set",
+          "claim": "attention probabilities are nonnegative and sum to one over each destination's allowed sources"
+        },
+        {
+          "kind": "EXACT_OPERATOR",
+          "operand": "values",
+          "source": "value projection",
+          "claim": "value rows are signed projected activations"
+        },
+        {
+          "kind": "EXACT_CONFIG",
+          "operand": "geometry",
+          "source": "rail-berkeley/octo-base config.json @ 39d6c88; octo vit_encoders.py/tokenizers.py @ 37951e4; frozen octo_bridge_debug_action_fidelity protocol",
+          "claim": "num_heads=12, head_dim=64; task=16, primary=256 and wrist=64 tokens per physical timestep, readout=1, horizon=2; Bridge wrist input is official masked zero padding"
+        },
+        {
+          "kind": "MATCHED_PAPER",
+          "operand": "scene",
+          "paper": "Octo: An Open-Source Generalist Robot Policy",
+          "url": "https://arxiv.org/abs/2405.12213",
+          "claim": "Octo aggregates values with block-wise masked attention over task/observation/readout token groups"
+        }
+      ],
+      "cardinality_provenance": {
+        "status": "VERIFIED_FROM_PINNED_SOURCE",
+        "task_tokens": {
+          "value": 16,
+          "source": "config.json @ 39d6c88 text_processor t5-base max_length=16, padding=max_length"
+        },
+        "primary_tokens_per_timestep": {
+          "value": 256,
+          "source": "primary ImageTokenizer/SmallStem16 (vit_encoders.py @ 37951e4, total stride 16) over frozen 256x256 image_primary -> 16x16=256; no token learner or CLS"
+        },
+        "wrist_tokens_per_timestep": {
+          "value": 64,
+          "source": "wrist ImageTokenizer/SmallStem16 over frozen 128x128 image_wrist -> 8x8=64 physical tokens; Bridge supplies official zero padding and pad_mask_dict.image_wrist=false"
+        },
+        "readout_tokens": {
+          "value": 1,
+          "source": "config.json @ 39d6c88 readouts={action:1}"
+        },
+        "proprio_tokens": {
+          "value": 0,
+          "source": "the checkpoint has primary and wrist ImageTokenizers only; the Bridge proprio tensor is not a transformer token group"
+        },
+        "timesteps": {
+          "value": 2,
+          "source": "config.json window_size=2 and frozen L3 history_frames=2"
+        },
+        "physical_tokens": {
+          "value": 658,
+          "formula": "16 + 2 * (256 + 64 + 1)"
+        },
+        "key_validity": {
+          "first_step": "task, readout_t0, primary_t1, readout_t1 valid; primary_t0 and both wrist groups invalid",
+          "steady_step": "task, both primary groups, and both readout groups valid; both wrist groups invalid"
+        }
+      },
+      "shapes": [
+        {
+          "shape_id": "history2_steady_step",
+          "timesteps": 2,
+          "num_heads": 12,
+          "head_dim": 64,
+          "groups": [
+            {
+              "name": "task",
+              "kind": "task",
+              "timestep": null,
+              "size": 16,
+              "key_valid": true
+            },
+            {
+              "name": "primary_t0",
+              "kind": "obs",
+              "timestep": 0,
+              "size": 256,
+              "key_valid": true
+            },
+            {
+              "name": "wrist_t0",
+              "kind": "obs",
+              "timestep": 0,
+              "size": 64,
+              "key_valid": false
+            },
+            {
+              "name": "readout_t0",
+              "kind": "readout",
+              "timestep": 0,
+              "size": 1,
+              "key_valid": true
+            },
+            {
+              "name": "primary_t1",
+              "kind": "obs",
+              "timestep": 1,
+              "size": 256,
+              "key_valid": true
+            },
+            {
+              "name": "wrist_t1",
+              "kind": "obs",
+              "timestep": 1,
+              "size": 64,
+              "key_valid": false
+            },
+            {
+              "name": "readout_t1",
+              "kind": "readout",
+              "timestep": 1,
+              "size": 1,
+              "key_valid": true
+            }
+          ]
+        }
+      ]
+    },
+    "dependencies": []
+  },
+  "provenance": {
+    "source_profile_id": "IX-S01",
+    "source_shape_id": "history2_steady_step",
+    "source_profile_label": "Octo blockwise normalized value aggregation"
+  }
+}

@@ -1,0 +1,357 @@
+{
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "problem_id": "gelu_feed_forward",
+  "failure_score": 0.0,
+  "family": "positionwise_channel_transform",
+  "formal_input_panel": {
+    "aggregation_policy": "EQUAL_WEIGHT_DEPTH_THEN_EQUAL_WEIGHT_SOURCE",
+    "depth_selection_policy": "EXPLICIT_SHALLOW_MIDDLE_DEEP_FIRST_MIDDLE_LAST_NO_DUPLICATION",
+    "internal_depth_scoring_input_count": 6,
+    "materialized_source_slots": [
+      "B3",
+      "T2-2"
+    ],
+    "panel_schema": "kaco_l2_formal_input_panel_v1",
+    "payload_contract": {
+      "activations.pt": "REQUIRED",
+      "states.pt": "REQUIRED_IFF_BOUNDARY_HAS_STATE",
+      "weights.pt": "REQUIRED_IFF_BOUNDARY_HAS_CHECKPOINT_PARAMETERS"
+    },
+    "schema": "kaco_l2_formal_input_panel_case_declaration_v1",
+    "selected_source_slots": [
+      "B3",
+      "T2-2"
+    ],
+    "source_coverage_status": "MATERIALIZED",
+    "source_package_count": 2,
+    "source_packages": [
+      {
+        "asset_package": "protgpt2_b3_gelu_feed_forward_gelu_new_fp32_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "d8772498d93c57b0f88fb237bac17d2f51f00c4f8c496f91f8ee54adfbeab9db",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "gelu_feed_forward",
+          "input_id": "gelu_new",
+          "manifest_sha256": "349c4c64c92fb66be94602b7eefba37be6c12ca94169a7e0ba8ca1cdd2c0c0b3",
+          "package_id": "protgpt2_b3_gelu_feed_forward_gelu_new_fp32_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "B3:nferruz-ProtGPT2:gelu_feed_forward:gelu_new",
+          "states_file_sha256": null,
+          "weights_file_sha256": "b1e235557e4c560184f9bdd7b520797bc77b749a35680c6a62cf0f466f1dc651"
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "692f80cfbb6d0df432b098fef97d927d1b2fe54a77da850b480c1dd88ed29eaf",
+          "status": "PASS"
+        },
+        "package_id": "protgpt2_b3_gelu_feed_forward_gelu_new_fp32_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": true
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": null,
+            "execution_rank": 35,
+            "model_layer_index": 35,
+            "module_path": "transformer.h.35.mlp",
+            "stack": null
+          },
+          "middle": {
+            "axis_geometry": null,
+            "execution_rank": 18,
+            "model_layer_index": 18,
+            "module_path": "transformer.h.18.mlp",
+            "stack": null
+          },
+          "shallow": {
+            "axis_geometry": null,
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "transformer.h.0.mlp",
+            "stack": null
+          }
+        },
+        "source_id": "B3:nferruz-ProtGPT2:gelu_feed_forward:gelu_new"
+      },
+      {
+        "asset_package": "gptneo_t2_2_gelu_feed_forward_gelu_new_fp32_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "2d810959d68bd71e148253becc7879933bdd0a35f71373cc2d712016d64c7b8d",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "gelu_feed_forward",
+          "input_id": "gelu_new",
+          "manifest_sha256": "c48aa758eb2f4114032a7efd614a46d0f0c249aad4af9a382bf95d72c83bba61",
+          "package_id": "gptneo_t2_2_gelu_feed_forward_gelu_new_fp32_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "T2-2:EleutherAI-gpt-neo-2.7B:gelu_feed_forward:gelu_new",
+          "states_file_sha256": null,
+          "weights_file_sha256": "1ff6b18896a1743e315b9bce93dcc1ae456ebcb1ec644e6e8ca3e007774a9141"
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "a8014268beff7a12c981022f0435ae07313c1c806fc273f5dfd8e5ff05d25072",
+          "status": "PASS"
+        },
+        "package_id": "gptneo_t2_2_gelu_feed_forward_gelu_new_fp32_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": true
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": null,
+            "execution_rank": 31,
+            "model_layer_index": 31,
+            "module_path": "transformer.h.31.mlp",
+            "stack": null
+          },
+          "middle": {
+            "axis_geometry": null,
+            "execution_rank": 16,
+            "model_layer_index": 16,
+            "module_path": "transformer.h.16.mlp",
+            "stack": null
+          },
+          "shallow": {
+            "axis_geometry": null,
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "transformer.h.0.mlp",
+            "stack": null
+          }
+        },
+        "source_id": "T2-2:EleutherAI-gpt-neo-2.7B:gelu_feed_forward:gelu_new"
+      }
+    ]
+  },
+  "formal_input_status": "MATERIALIZED",
+  "generator": "frozen_positionwise",
+  "case_id": "gelu_new",
+  "input_kind": "real_slice",
+  "level": "l2",
+  "operation": "gelu_feed_forward",
+  "parameters": {
+    "activation_variant": "gelu_new",
+    "operation": "gelu_feed_forward"
+  },
+  "recipe": {
+    "compatibility_instance": {
+      "observation_index": 0,
+      "package_id": "gptneo_gelu_feed_forward_gelu_new_layer0_bf16_v1",
+      "source_id": "T2-2:EleutherAI-gpt-neo-2.7B:gelu_feed_forward:gelu_new"
+    },
+    "expected_observation_indices": [
+      0,
+      1,
+      2
+    ],
+    "fixture_role": "materialized_observation_bundle_v3",
+    "manifest": "manifest.json",
+    "operation": "gelu_feed_forward",
+    "public_proxy": {
+      "dtype": "bfloat16",
+      "formal_scoring_allowed": false,
+      "generator": "frozen_positionwise",
+      "parameters": {
+        "activation_variant": "gelu_new",
+        "batch_size": 2,
+        "hidden_size": 64,
+        "intermediate_size": 256,
+        "operation": "gelu_feed_forward",
+        "out_features": 64,
+        "seq_len": 32
+      },
+      "purpose": "ABI-only debug input; never used for formal baseline or scoring"
+    },
+    "source_packages": [
+      {
+        "asset_package": "protgpt2_gelu_feed_forward_gelu_new_layer0_bf16_v1",
+        "dynamic_tensor_hashes": [
+          {
+            "activations.x": "3eb18a06a72c260ea9be9d3a7e0108b82bf95a320400b85d2979504c02bc4565"
+          },
+          {
+            "activations.x": "d963c7bf74fa442d04e272f9508398651dd2281e6ed65977060591113c215dee"
+          },
+          {
+            "activations.x": "a5592f13abdfd5784a9750fba756f94a0700239f3e09728d029e9ff53b9780db"
+          }
+        ],
+        "eligible_layer_rank": 0,
+        "hook_boundary": "post-ln_2 activation into one checkpoint-native GPT2MLP call: biased Conv1D c_fc 1280->5120, gelu_new (tanh) activation, biased Conv1D c_proj 5120->1280; output captured immediately before the residual addition, inference dropout identity",
+        "manifest_sha256": "315e7d55ad368e2d71e911b2d399128314c31584c1f180e9759c9bd969ea9f74",
+        "model_layer_index": 0,
+        "module_path": "transformer.h.0.mlp",
+        "observation_file_sha256": [
+          "a9c17cc026f5442e2be55c08b0621b15228aaf7b01bcca4018343e1b2ea9c1a3",
+          "c99271dad072090007ce3ff2e692723239d1decefe322c94cc2ece85f3696130",
+          "28dad1d9d67a5b738983c3636c78ea85fe857c02a116dd6309ac22ba34fd7589"
+        ],
+        "package_id": "protgpt2_gelu_feed_forward_gelu_new_layer0_bf16_v1",
+        "source_id": "B3:nferruz-ProtGPT2:gelu_feed_forward:gelu_new",
+        "weights_asset_package": "protgpt2_gelu_feed_forward_weights_layer0_bf16_v1"
+      },
+      {
+        "asset_package": "protgpt2_gelu_feed_forward_gelu_new_layer18_bf16_v1",
+        "dynamic_tensor_hashes": [
+          {
+            "activations.x": "ab4d98c7d7087011a3118e8b4489e0072d04c303eeeffe5e314941b8b41042ad"
+          },
+          {
+            "activations.x": "c4b72e3ef3b54de352d618e2523a3f998353c4e07158011871fd30ac7cce54e2"
+          },
+          {
+            "activations.x": "93340bc9cb82542afa6837c967438933170f41f6dce70d640ce38976d9923d63"
+          }
+        ],
+        "eligible_layer_rank": 18,
+        "hook_boundary": "post-ln_2 activation into one checkpoint-native GPT2MLP call: biased Conv1D c_fc 1280->5120, gelu_new (tanh) activation, biased Conv1D c_proj 5120->1280; output captured immediately before the residual addition, inference dropout identity",
+        "manifest_sha256": "e8e183cf4b43cb64fafa2d79281e3bc7de4c0814c57593d53faacab5e87a68b2",
+        "model_layer_index": 18,
+        "module_path": "transformer.h.18.mlp",
+        "observation_file_sha256": [
+          "2042a087fa22d2c6d230deddcc42fe53c0e73eac0a5f50d3fce28c0124400a99",
+          "db891e2b63689841262eeeb216045f975e132ac201cf9e6a9d35bbd98b30bbd1",
+          "9ef85bac6e8e3e1cde11fe0d9a09e2fd0328950740b414aa6aff3083155a653e"
+        ],
+        "package_id": "protgpt2_gelu_feed_forward_gelu_new_layer18_bf16_v1",
+        "source_id": "B3:nferruz-ProtGPT2:gelu_feed_forward:gelu_new",
+        "weights_asset_package": "protgpt2_gelu_feed_forward_weights_layer18_bf16_v1"
+      },
+      {
+        "asset_package": "protgpt2_gelu_feed_forward_gelu_new_layer35_bf16_v1",
+        "dynamic_tensor_hashes": [
+          {
+            "activations.x": "1267c14c4faa55a3d491375696dae3e7e8a6e8d83b9603625bcece1baf70ad37"
+          },
+          {
+            "activations.x": "019d8203dbd5b0ece2a88844dfbae1e6e4f55593187228df24d1ecb1b49ffb9c"
+          },
+          {
+            "activations.x": "f63fdb3d7ff7b55b17b40c584fa8572f94af8761cedd683d101b0700926df219"
+          }
+        ],
+        "eligible_layer_rank": 35,
+        "hook_boundary": "post-ln_2 activation into one checkpoint-native GPT2MLP call: biased Conv1D c_fc 1280->5120, gelu_new (tanh) activation, biased Conv1D c_proj 5120->1280; output captured immediately before the residual addition, inference dropout identity",
+        "manifest_sha256": "bd235e7be24b84293f008e046591e7cbb07a7244a6390163f51b8a0fdd9f95eb",
+        "model_layer_index": 35,
+        "module_path": "transformer.h.35.mlp",
+        "observation_file_sha256": [
+          "e6db3175a44cfad0973c8ddc3ae51a41dcf73033484f9be0e47e86312e837e76",
+          "a03f80b2d156abce240abd546dc8678c4f8ef3ad315e9188ab18855d47f9dbf5",
+          "864d7160597d20783e380346aab709a2cfa01459d8316923738dd98bb883b265"
+        ],
+        "package_id": "protgpt2_gelu_feed_forward_gelu_new_layer35_bf16_v1",
+        "source_id": "B3:nferruz-ProtGPT2:gelu_feed_forward:gelu_new",
+        "weights_asset_package": "protgpt2_gelu_feed_forward_weights_layer35_bf16_v1"
+      },
+      {
+        "asset_package": "gptneo_gelu_feed_forward_gelu_new_layer0_bf16_v1",
+        "dynamic_tensor_hashes": [
+          {
+            "activations.x": "1e07cd0a27faab1e5845a0d759839cf4e7bdb9c41da120dd253d98369439fcdd"
+          },
+          {
+            "activations.x": "098069ba5067fecff6325ccb7ce8f0f0427f1414a834b6d00962a68b2d8f14fe"
+          },
+          {
+            "activations.x": "0adddaa0aef42016dfd4552bf85f80dd81d7d40a6acb2970f5e91e9ae2e2860a"
+          }
+        ],
+        "eligible_layer_rank": 0,
+        "hook_boundary": "post-ln_2 hidden states into one checkpoint-native GPTNeoMLP call: biased nn.Linear c_fc 2560->10240, gelu_new (tanh) activation, biased nn.Linear c_proj 10240->2560; output captured immediately before the residual addition, inference dropout identity",
+        "manifest_sha256": "1fce572075676ecaea5e06dc263f925e7c2b5e32fe12a693d105ac876b042b10",
+        "model_layer_index": 0,
+        "module_path": "transformer.h.0.mlp",
+        "observation_file_sha256": [
+          "dc68fd8b74b2ec054dc07bc2ed20a23f551c6edf5197bc82f5da8182a550e4ca",
+          "1fdfed96b8dc057ed3913472ca78a45ad28fd9ca6c338b58bcbe3f9efb19c399",
+          "edcc76b4b303d10dafd5757aa3b9d7e09537293244dc7dc5c291a5cdb9c96cdc"
+        ],
+        "package_id": "gptneo_gelu_feed_forward_gelu_new_layer0_bf16_v1",
+        "source_id": "T2-2:EleutherAI-gpt-neo-2.7B:gelu_feed_forward:gelu_new",
+        "weights_asset_package": "gptneo_gelu_feed_forward_weights_layer0_bf16_v1"
+      },
+      {
+        "asset_package": "gptneo_gelu_feed_forward_gelu_new_layer16_bf16_v1",
+        "dynamic_tensor_hashes": [
+          {
+            "activations.x": "053f1fc8574b63b6b77ff413f13c248286ab3a331f8e43c90d71e9f3c1b1ce0b"
+          },
+          {
+            "activations.x": "ea1b874fb7601e61d61711724c64d1eb9a9fc14debdd7d3f654eca3a85fb4817"
+          },
+          {
+            "activations.x": "5d25df542e4f3c1973c03ec0f7419389dd4a10a740b80fe3407ff862a8f77c2a"
+          }
+        ],
+        "eligible_layer_rank": 16,
+        "hook_boundary": "post-ln_2 hidden states into one checkpoint-native GPTNeoMLP call: biased nn.Linear c_fc 2560->10240, gelu_new (tanh) activation, biased nn.Linear c_proj 10240->2560; output captured immediately before the residual addition, inference dropout identity",
+        "manifest_sha256": "1395cf323c2f20695ec93bf826683acd31bc311ecfa368810a212bc43f65c870",
+        "model_layer_index": 16,
+        "module_path": "transformer.h.16.mlp",
+        "observation_file_sha256": [
+          "be8977c6e891d2c5ea2defc97df15bb10127d0af314bfd9fb68690e5180ce114",
+          "ab99560c8a4b931e03c643b2ca7c3d4cb9a526ef946dad716eb33343ce8e3f7c",
+          "ffa426e8c23486620087cde82d589626b43bb31666a8e2ff8a217827484ccec6"
+        ],
+        "package_id": "gptneo_gelu_feed_forward_gelu_new_layer16_bf16_v1",
+        "source_id": "T2-2:EleutherAI-gpt-neo-2.7B:gelu_feed_forward:gelu_new",
+        "weights_asset_package": "gptneo_gelu_feed_forward_weights_layer16_bf16_v1"
+      },
+      {
+        "asset_package": "gptneo_gelu_feed_forward_gelu_new_layer31_bf16_v1",
+        "dynamic_tensor_hashes": [
+          {
+            "activations.x": "e36c1130b06aff96798ccb8667b7f3ff0ceac1157bebb46b7cc1da62f06e6f6f"
+          },
+          {
+            "activations.x": "e9d9f8c12ce780f94befafab9e1d3c687897bf65145e50d395c860af7e044f8d"
+          },
+          {
+            "activations.x": "e2bc605d5555637befbff1dc7e230bb2511560d732d74d4b57cda50d59e9e340"
+          }
+        ],
+        "eligible_layer_rank": 31,
+        "hook_boundary": "post-ln_2 hidden states into one checkpoint-native GPTNeoMLP call: biased nn.Linear c_fc 2560->10240, gelu_new (tanh) activation, biased nn.Linear c_proj 10240->2560; output captured immediately before the residual addition, inference dropout identity",
+        "manifest_sha256": "952a88a19f83386fade6839812a856ddc64ee4f65a4a809dfbb1365cf38beaf8",
+        "model_layer_index": 31,
+        "module_path": "transformer.h.31.mlp",
+        "observation_file_sha256": [
+          "ae5459417c40432aa95d7d6c7598894ec35909789d30a5880a1963070d28c527",
+          "e1fbf04ca380093254b239b898e8de7fc680a0dae372b0e601845391e1fc1947",
+          "96fcab8d25c98f0ded7cfd3c6d0d778224183b97e76f3dac9e6c8ef5501498e4"
+        ],
+        "package_id": "gptneo_gelu_feed_forward_gelu_new_layer31_bf16_v1",
+        "source_id": "T2-2:EleutherAI-gpt-neo-2.7B:gelu_feed_forward:gelu_new",
+        "weights_asset_package": "gptneo_gelu_feed_forward_weights_layer31_bf16_v1"
+      }
+    ]
+  },
+  "reference_dtype": "bf16",
+  "runner": "frozen_positionwise_reference",
+  "score_weight": 1.0,
+  "source": "ProtGPT2@ff981fc96771d6f6d3b6453f94772d3cb6c7b90b + GPT-Neo-2.7B@e24fa291132763e59f4a5422741b424fb5d59056 real input-only forwards",
+  "track": ""
+}

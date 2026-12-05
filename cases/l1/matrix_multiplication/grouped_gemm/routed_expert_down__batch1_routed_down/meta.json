@@ -1,0 +1,1120 @@
+{
+  "schema_version": 3,
+  "artifact_kind": "kaco_l1_case",
+  "level": "l1",
+  "family": "Matrix Multiplication",
+  "problem_id": "grouped_gemm",
+  "case_id": "routed_expert_down__batch1_routed_down",
+  "semantic_role": "routed_expert_down",
+  "title": "DeepSeek-OCR routed-expert down — batch1_routed_down",
+  "public_operation": "C_e = A_e @ B_e for each active routed expert group e",
+  "tensor_boundary": "post-SwiGLU routed-expert activation x one routed-expert down weight, materialized once per active expert group",
+  "dtype": "bfloat16",
+  "shape": {
+    "shape_id": "batch1_routed_down",
+    "active_experts": 6,
+    "m": 1,
+    "k": 896,
+    "n": 1280
+  },
+  "numerical_and_structural_contract": {
+    "input": {
+      "generator": {
+        "kind": "post_swiglu_independent_mixture",
+        "tail_probability": 0.015,
+        "tail_scale": 6.0,
+        "gate_up_independent": true,
+        "runtime_operand_sharing": "each active expert owns its own post-SwiGLU row because its gate/up weights differ",
+        "parameter_provenance": "benchmark_materialization_choice",
+        "evidence": [
+          {
+            "paper": "Scaling FP8 training to trillion-token LLMs",
+            "url": "https://arxiv.org/abs/2409.12517",
+            "claim": "SwiGLU multiplicative outlier amplification at the final/down linear input",
+            "qualification": "architecture-class, not checkpoint measurement"
+          }
+        ]
+      },
+      "weight": {
+        "kind": "iid_uniform_dense",
+        "half_range": "sqrt(3/K)",
+        "fixed_for_operator": true,
+        "independent_per_expert": true,
+        "independent_per_operator_role": true,
+        "materialized_groups": "active_only",
+        "properties": [
+          "zero_centered",
+          "symmetric",
+          "flat_value_density",
+          "fully_dense",
+          "fan_in_scaled",
+          "no_low_rank_or_sparse_or_special_spectrum"
+        ],
+        "parameter_provenance": "benchmark_materialization_choice",
+        "evidence": [
+          {
+            "kind": "source_operator",
+            "source": "pinned DeepSeek-OCR DeepseekV2MLP expert linear layers",
+            "claim": "the public B operand is an ordinary learned dense expert linear weight; no sparse, low-rank, or special-spectrum contract is present",
+            "qualification": "topology only; the iid uniform law and scale are benchmark choices, not checkpoint measurements"
+          }
+        ]
+      },
+      "occupancy": {
+        "n_groups": 64,
+        "num_experts_per_tok": 6,
+        "active_groups": 6,
+        "empty_groups": 58,
+        "rows_per_active_group": 1,
+        "total_active_rows": 6,
+        "active_group_indices": [
+          4,
+          12,
+          23,
+          31,
+          45,
+          59
+        ],
+        "descriptor_note": "router/dispatch/combine are outside the public operation; the realized sparse occupancy is stored explicitly as 64 group descriptors with segment offsets and validated as 6 active single-row groups + 58 empty.",
+        "group_descriptors": [
+          {
+            "group_index": 0,
+            "active": false,
+            "rows": 0,
+            "row_start": 0,
+            "row_end": 0
+          },
+          {
+            "group_index": 1,
+            "active": false,
+            "rows": 0,
+            "row_start": 0,
+            "row_end": 0
+          },
+          {
+            "group_index": 2,
+            "active": false,
+            "rows": 0,
+            "row_start": 0,
+            "row_end": 0
+          },
+          {
+            "group_index": 3,
+            "active": false,
+            "rows": 0,
+            "row_start": 0,
+            "row_end": 0
+          },
+          {
+            "group_index": 4,
+            "active": true,
+            "rows": 1,
+            "row_start": 0,
+            "row_end": 1
+          },
+          {
+            "group_index": 5,
+            "active": false,
+            "rows": 0,
+            "row_start": 1,
+            "row_end": 1
+          },
+          {
+            "group_index": 6,
+            "active": false,
+            "rows": 0,
+            "row_start": 1,
+            "row_end": 1
+          },
+          {
+            "group_index": 7,
+            "active": false,
+            "rows": 0,
+            "row_start": 1,
+            "row_end": 1
+          },
+          {
+            "group_index": 8,
+            "active": false,
+            "rows": 0,
+            "row_start": 1,
+            "row_end": 1
+          },
+          {
+            "group_index": 9,
+            "active": false,
+            "rows": 0,
+            "row_start": 1,
+            "row_end": 1
+          },
+          {
+            "group_index": 10,
+            "active": false,
+            "rows": 0,
+            "row_start": 1,
+            "row_end": 1
+          },
+          {
+            "group_index": 11,
+            "active": false,
+            "rows": 0,
+            "row_start": 1,
+            "row_end": 1
+          },
+          {
+            "group_index": 12,
+            "active": true,
+            "rows": 1,
+            "row_start": 1,
+            "row_end": 2
+          },
+          {
+            "group_index": 13,
+            "active": false,
+            "rows": 0,
+            "row_start": 2,
+            "row_end": 2
+          },
+          {
+            "group_index": 14,
+            "active": false,
+            "rows": 0,
+            "row_start": 2,
+            "row_end": 2
+          },
+          {
+            "group_index": 15,
+            "active": false,
+            "rows": 0,
+            "row_start": 2,
+            "row_end": 2
+          },
+          {
+            "group_index": 16,
+            "active": false,
+            "rows": 0,
+            "row_start": 2,
+            "row_end": 2
+          },
+          {
+            "group_index": 17,
+            "active": false,
+            "rows": 0,
+            "row_start": 2,
+            "row_end": 2
+          },
+          {
+            "group_index": 18,
+            "active": false,
+            "rows": 0,
+            "row_start": 2,
+            "row_end": 2
+          },
+          {
+            "group_index": 19,
+            "active": false,
+            "rows": 0,
+            "row_start": 2,
+            "row_end": 2
+          },
+          {
+            "group_index": 20,
+            "active": false,
+            "rows": 0,
+            "row_start": 2,
+            "row_end": 2
+          },
+          {
+            "group_index": 21,
+            "active": false,
+            "rows": 0,
+            "row_start": 2,
+            "row_end": 2
+          },
+          {
+            "group_index": 22,
+            "active": false,
+            "rows": 0,
+            "row_start": 2,
+            "row_end": 2
+          },
+          {
+            "group_index": 23,
+            "active": true,
+            "rows": 1,
+            "row_start": 2,
+            "row_end": 3
+          },
+          {
+            "group_index": 24,
+            "active": false,
+            "rows": 0,
+            "row_start": 3,
+            "row_end": 3
+          },
+          {
+            "group_index": 25,
+            "active": false,
+            "rows": 0,
+            "row_start": 3,
+            "row_end": 3
+          },
+          {
+            "group_index": 26,
+            "active": false,
+            "rows": 0,
+            "row_start": 3,
+            "row_end": 3
+          },
+          {
+            "group_index": 27,
+            "active": false,
+            "rows": 0,
+            "row_start": 3,
+            "row_end": 3
+          },
+          {
+            "group_index": 28,
+            "active": false,
+            "rows": 0,
+            "row_start": 3,
+            "row_end": 3
+          },
+          {
+            "group_index": 29,
+            "active": false,
+            "rows": 0,
+            "row_start": 3,
+            "row_end": 3
+          },
+          {
+            "group_index": 30,
+            "active": false,
+            "rows": 0,
+            "row_start": 3,
+            "row_end": 3
+          },
+          {
+            "group_index": 31,
+            "active": true,
+            "rows": 1,
+            "row_start": 3,
+            "row_end": 4
+          },
+          {
+            "group_index": 32,
+            "active": false,
+            "rows": 0,
+            "row_start": 4,
+            "row_end": 4
+          },
+          {
+            "group_index": 33,
+            "active": false,
+            "rows": 0,
+            "row_start": 4,
+            "row_end": 4
+          },
+          {
+            "group_index": 34,
+            "active": false,
+            "rows": 0,
+            "row_start": 4,
+            "row_end": 4
+          },
+          {
+            "group_index": 35,
+            "active": false,
+            "rows": 0,
+            "row_start": 4,
+            "row_end": 4
+          },
+          {
+            "group_index": 36,
+            "active": false,
+            "rows": 0,
+            "row_start": 4,
+            "row_end": 4
+          },
+          {
+            "group_index": 37,
+            "active": false,
+            "rows": 0,
+            "row_start": 4,
+            "row_end": 4
+          },
+          {
+            "group_index": 38,
+            "active": false,
+            "rows": 0,
+            "row_start": 4,
+            "row_end": 4
+          },
+          {
+            "group_index": 39,
+            "active": false,
+            "rows": 0,
+            "row_start": 4,
+            "row_end": 4
+          },
+          {
+            "group_index": 40,
+            "active": false,
+            "rows": 0,
+            "row_start": 4,
+            "row_end": 4
+          },
+          {
+            "group_index": 41,
+            "active": false,
+            "rows": 0,
+            "row_start": 4,
+            "row_end": 4
+          },
+          {
+            "group_index": 42,
+            "active": false,
+            "rows": 0,
+            "row_start": 4,
+            "row_end": 4
+          },
+          {
+            "group_index": 43,
+            "active": false,
+            "rows": 0,
+            "row_start": 4,
+            "row_end": 4
+          },
+          {
+            "group_index": 44,
+            "active": false,
+            "rows": 0,
+            "row_start": 4,
+            "row_end": 4
+          },
+          {
+            "group_index": 45,
+            "active": true,
+            "rows": 1,
+            "row_start": 4,
+            "row_end": 5
+          },
+          {
+            "group_index": 46,
+            "active": false,
+            "rows": 0,
+            "row_start": 5,
+            "row_end": 5
+          },
+          {
+            "group_index": 47,
+            "active": false,
+            "rows": 0,
+            "row_start": 5,
+            "row_end": 5
+          },
+          {
+            "group_index": 48,
+            "active": false,
+            "rows": 0,
+            "row_start": 5,
+            "row_end": 5
+          },
+          {
+            "group_index": 49,
+            "active": false,
+            "rows": 0,
+            "row_start": 5,
+            "row_end": 5
+          },
+          {
+            "group_index": 50,
+            "active": false,
+            "rows": 0,
+            "row_start": 5,
+            "row_end": 5
+          },
+          {
+            "group_index": 51,
+            "active": false,
+            "rows": 0,
+            "row_start": 5,
+            "row_end": 5
+          },
+          {
+            "group_index": 52,
+            "active": false,
+            "rows": 0,
+            "row_start": 5,
+            "row_end": 5
+          },
+          {
+            "group_index": 53,
+            "active": false,
+            "rows": 0,
+            "row_start": 5,
+            "row_end": 5
+          },
+          {
+            "group_index": 54,
+            "active": false,
+            "rows": 0,
+            "row_start": 5,
+            "row_end": 5
+          },
+          {
+            "group_index": 55,
+            "active": false,
+            "rows": 0,
+            "row_start": 5,
+            "row_end": 5
+          },
+          {
+            "group_index": 56,
+            "active": false,
+            "rows": 0,
+            "row_start": 5,
+            "row_end": 5
+          },
+          {
+            "group_index": 57,
+            "active": false,
+            "rows": 0,
+            "row_start": 5,
+            "row_end": 5
+          },
+          {
+            "group_index": 58,
+            "active": false,
+            "rows": 0,
+            "row_start": 5,
+            "row_end": 5
+          },
+          {
+            "group_index": 59,
+            "active": true,
+            "rows": 1,
+            "row_start": 5,
+            "row_end": 6
+          },
+          {
+            "group_index": 60,
+            "active": false,
+            "rows": 0,
+            "row_start": 6,
+            "row_end": 6
+          },
+          {
+            "group_index": 61,
+            "active": false,
+            "rows": 0,
+            "row_start": 6,
+            "row_end": 6
+          },
+          {
+            "group_index": 62,
+            "active": false,
+            "rows": 0,
+            "row_start": 6,
+            "row_end": 6
+          },
+          {
+            "group_index": 63,
+            "active": false,
+            "rows": 0,
+            "row_start": 6,
+            "row_end": 6
+          }
+        ]
+      },
+      "operator_roles": [
+        "down"
+      ]
+    },
+    "case": {}
+  },
+  "operand_visibility": {
+    "fixed_build_time": [
+      "experts[].group_index",
+      "experts[].operator_role",
+      "experts[].b"
+    ],
+    "runtime": [
+      "experts[].group_index",
+      "experts[].operator_role",
+      "experts[].a"
+    ]
+  },
+  "evidence": {
+    "shape": {
+      "l3_case": "cases/l3/multimodal/deepseek_ocr_olmocr/full/meta.json",
+      "checkpoint": "deepseek-ai/DeepSeek-OCR",
+      "revision": "9f30c71f441d010e5429c532364a86705536c53a",
+      "config_rule": "hidden_size=1280; moe_intermediate_size=896; n_routed_experts=64; num_experts_per_tok=6; each active expert down projection maps its 896-wide post-SwiGLU activation back to 1280; batch-1 decode single row"
+    },
+    "numerical_and_structural": [
+      {
+        "paper": "Scaling FP8 training to trillion-token LLMs",
+        "url": "https://arxiv.org/abs/2409.12517",
+        "claim": "SwiGLU multiplicative outlier amplification at the final/down linear input",
+        "qualification": "architecture-class, not checkpoint measurement"
+      },
+      {
+        "kind": "source_operator",
+        "source": "pinned DeepSeek-OCR DeepseekV2MLP expert linear layers",
+        "claim": "the public B operand is an ordinary learned dense expert linear weight; no sparse, low-rank, or special-spectrum contract is present",
+        "qualification": "topology only; the iid uniform law and scale are benchmark choices, not checkpoint measurements"
+      }
+    ]
+  },
+  "generator_binding": {
+    "module": "kacobench.inputs.l1.case_generator",
+    "callable": "materialize_case_input",
+    "implementation_module": "kacobench.inputs.l1.grouped_gemm",
+    "contract": "one caller-supplied seed deterministically generates one complete public payload"
+  },
+  "resolved_materialization": {
+    "manifest_header": {
+      "boundary_note": "Only the per-active-group dense products are public. Router scores, top-k selection, dispatch, and combine are outside the operation; their realized 6-of-64 occupancy is retained as input structure."
+    },
+    "profile": {
+      "input_id": "MM-G02",
+      "label": "DeepSeek-OCR routed-expert down",
+      "tensor_boundary": "post-SwiGLU routed-expert activation x one routed-expert down weight, materialized once per active expert group",
+      "dtype": "bfloat16",
+      "materialization_status": "READY",
+      "operator_roles": [
+        "down"
+      ],
+      "generator": {
+        "kind": "post_swiglu_independent_mixture",
+        "tail_probability": 0.015,
+        "tail_scale": 6.0,
+        "gate_up_independent": true,
+        "runtime_operand_sharing": "each active expert owns its own post-SwiGLU row because its gate/up weights differ",
+        "parameter_provenance": "benchmark_materialization_choice",
+        "evidence": [
+          {
+            "paper": "Scaling FP8 training to trillion-token LLMs",
+            "url": "https://arxiv.org/abs/2409.12517",
+            "claim": "SwiGLU multiplicative outlier amplification at the final/down linear input",
+            "qualification": "architecture-class, not checkpoint measurement"
+          }
+        ]
+      },
+      "weight": {
+        "kind": "iid_uniform_dense",
+        "half_range": "sqrt(3/K)",
+        "fixed_for_operator": true,
+        "independent_per_expert": true,
+        "independent_per_operator_role": true,
+        "materialized_groups": "active_only",
+        "properties": [
+          "zero_centered",
+          "symmetric",
+          "flat_value_density",
+          "fully_dense",
+          "fan_in_scaled",
+          "no_low_rank_or_sparse_or_special_spectrum"
+        ],
+        "parameter_provenance": "benchmark_materialization_choice",
+        "evidence": [
+          {
+            "kind": "source_operator",
+            "source": "pinned DeepSeek-OCR DeepseekV2MLP expert linear layers",
+            "claim": "the public B operand is an ordinary learned dense expert linear weight; no sparse, low-rank, or special-spectrum contract is present",
+            "qualification": "topology only; the iid uniform law and scale are benchmark choices, not checkpoint measurements"
+          }
+        ]
+      },
+      "shape_source": {
+        "l3_case": "cases/l3/multimodal/deepseek_ocr_olmocr/full/meta.json",
+        "checkpoint": "deepseek-ai/DeepSeek-OCR",
+        "revision": "9f30c71f441d010e5429c532364a86705536c53a",
+        "config_rule": "hidden_size=1280; moe_intermediate_size=896; n_routed_experts=64; num_experts_per_tok=6; each active expert down projection maps its 896-wide post-SwiGLU activation back to 1280; batch-1 decode single row"
+      },
+      "occupancy": {
+        "n_groups": 64,
+        "num_experts_per_tok": 6,
+        "active_groups": 6,
+        "empty_groups": 58,
+        "rows_per_active_group": 1,
+        "total_active_rows": 6,
+        "active_group_indices": [
+          4,
+          12,
+          23,
+          31,
+          45,
+          59
+        ],
+        "descriptor_note": "router/dispatch/combine are outside the public operation; the realized sparse occupancy is stored explicitly as 64 group descriptors with segment offsets and validated as 6 active single-row groups + 58 empty.",
+        "group_descriptors": [
+          {
+            "group_index": 0,
+            "active": false,
+            "rows": 0,
+            "row_start": 0,
+            "row_end": 0
+          },
+          {
+            "group_index": 1,
+            "active": false,
+            "rows": 0,
+            "row_start": 0,
+            "row_end": 0
+          },
+          {
+            "group_index": 2,
+            "active": false,
+            "rows": 0,
+            "row_start": 0,
+            "row_end": 0
+          },
+          {
+            "group_index": 3,
+            "active": false,
+            "rows": 0,
+            "row_start": 0,
+            "row_end": 0
+          },
+          {
+            "group_index": 4,
+            "active": true,
+            "rows": 1,
+            "row_start": 0,
+            "row_end": 1
+          },
+          {
+            "group_index": 5,
+            "active": false,
+            "rows": 0,
+            "row_start": 1,
+            "row_end": 1
+          },
+          {
+            "group_index": 6,
+            "active": false,
+            "rows": 0,
+            "row_start": 1,
+            "row_end": 1
+          },
+          {
+            "group_index": 7,
+            "active": false,
+            "rows": 0,
+            "row_start": 1,
+            "row_end": 1
+          },
+          {
+            "group_index": 8,
+            "active": false,
+            "rows": 0,
+            "row_start": 1,
+            "row_end": 1
+          },
+          {
+            "group_index": 9,
+            "active": false,
+            "rows": 0,
+            "row_start": 1,
+            "row_end": 1
+          },
+          {
+            "group_index": 10,
+            "active": false,
+            "rows": 0,
+            "row_start": 1,
+            "row_end": 1
+          },
+          {
+            "group_index": 11,
+            "active": false,
+            "rows": 0,
+            "row_start": 1,
+            "row_end": 1
+          },
+          {
+            "group_index": 12,
+            "active": true,
+            "rows": 1,
+            "row_start": 1,
+            "row_end": 2
+          },
+          {
+            "group_index": 13,
+            "active": false,
+            "rows": 0,
+            "row_start": 2,
+            "row_end": 2
+          },
+          {
+            "group_index": 14,
+            "active": false,
+            "rows": 0,
+            "row_start": 2,
+            "row_end": 2
+          },
+          {
+            "group_index": 15,
+            "active": false,
+            "rows": 0,
+            "row_start": 2,
+            "row_end": 2
+          },
+          {
+            "group_index": 16,
+            "active": false,
+            "rows": 0,
+            "row_start": 2,
+            "row_end": 2
+          },
+          {
+            "group_index": 17,
+            "active": false,
+            "rows": 0,
+            "row_start": 2,
+            "row_end": 2
+          },
+          {
+            "group_index": 18,
+            "active": false,
+            "rows": 0,
+            "row_start": 2,
+            "row_end": 2
+          },
+          {
+            "group_index": 19,
+            "active": false,
+            "rows": 0,
+            "row_start": 2,
+            "row_end": 2
+          },
+          {
+            "group_index": 20,
+            "active": false,
+            "rows": 0,
+            "row_start": 2,
+            "row_end": 2
+          },
+          {
+            "group_index": 21,
+            "active": false,
+            "rows": 0,
+            "row_start": 2,
+            "row_end": 2
+          },
+          {
+            "group_index": 22,
+            "active": false,
+            "rows": 0,
+            "row_start": 2,
+            "row_end": 2
+          },
+          {
+            "group_index": 23,
+            "active": true,
+            "rows": 1,
+            "row_start": 2,
+            "row_end": 3
+          },
+          {
+            "group_index": 24,
+            "active": false,
+            "rows": 0,
+            "row_start": 3,
+            "row_end": 3
+          },
+          {
+            "group_index": 25,
+            "active": false,
+            "rows": 0,
+            "row_start": 3,
+            "row_end": 3
+          },
+          {
+            "group_index": 26,
+            "active": false,
+            "rows": 0,
+            "row_start": 3,
+            "row_end": 3
+          },
+          {
+            "group_index": 27,
+            "active": false,
+            "rows": 0,
+            "row_start": 3,
+            "row_end": 3
+          },
+          {
+            "group_index": 28,
+            "active": false,
+            "rows": 0,
+            "row_start": 3,
+            "row_end": 3
+          },
+          {
+            "group_index": 29,
+            "active": false,
+            "rows": 0,
+            "row_start": 3,
+            "row_end": 3
+          },
+          {
+            "group_index": 30,
+            "active": false,
+            "rows": 0,
+            "row_start": 3,
+            "row_end": 3
+          },
+          {
+            "group_index": 31,
+            "active": true,
+            "rows": 1,
+            "row_start": 3,
+            "row_end": 4
+          },
+          {
+            "group_index": 32,
+            "active": false,
+            "rows": 0,
+            "row_start": 4,
+            "row_end": 4
+          },
+          {
+            "group_index": 33,
+            "active": false,
+            "rows": 0,
+            "row_start": 4,
+            "row_end": 4
+          },
+          {
+            "group_index": 34,
+            "active": false,
+            "rows": 0,
+            "row_start": 4,
+            "row_end": 4
+          },
+          {
+            "group_index": 35,
+            "active": false,
+            "rows": 0,
+            "row_start": 4,
+            "row_end": 4
+          },
+          {
+            "group_index": 36,
+            "active": false,
+            "rows": 0,
+            "row_start": 4,
+            "row_end": 4
+          },
+          {
+            "group_index": 37,
+            "active": false,
+            "rows": 0,
+            "row_start": 4,
+            "row_end": 4
+          },
+          {
+            "group_index": 38,
+            "active": false,
+            "rows": 0,
+            "row_start": 4,
+            "row_end": 4
+          },
+          {
+            "group_index": 39,
+            "active": false,
+            "rows": 0,
+            "row_start": 4,
+            "row_end": 4
+          },
+          {
+            "group_index": 40,
+            "active": false,
+            "rows": 0,
+            "row_start": 4,
+            "row_end": 4
+          },
+          {
+            "group_index": 41,
+            "active": false,
+            "rows": 0,
+            "row_start": 4,
+            "row_end": 4
+          },
+          {
+            "group_index": 42,
+            "active": false,
+            "rows": 0,
+            "row_start": 4,
+            "row_end": 4
+          },
+          {
+            "group_index": 43,
+            "active": false,
+            "rows": 0,
+            "row_start": 4,
+            "row_end": 4
+          },
+          {
+            "group_index": 44,
+            "active": false,
+            "rows": 0,
+            "row_start": 4,
+            "row_end": 4
+          },
+          {
+            "group_index": 45,
+            "active": true,
+            "rows": 1,
+            "row_start": 4,
+            "row_end": 5
+          },
+          {
+            "group_index": 46,
+            "active": false,
+            "rows": 0,
+            "row_start": 5,
+            "row_end": 5
+          },
+          {
+            "group_index": 47,
+            "active": false,
+            "rows": 0,
+            "row_start": 5,
+            "row_end": 5
+          },
+          {
+            "group_index": 48,
+            "active": false,
+            "rows": 0,
+            "row_start": 5,
+            "row_end": 5
+          },
+          {
+            "group_index": 49,
+            "active": false,
+            "rows": 0,
+            "row_start": 5,
+            "row_end": 5
+          },
+          {
+            "group_index": 50,
+            "active": false,
+            "rows": 0,
+            "row_start": 5,
+            "row_end": 5
+          },
+          {
+            "group_index": 51,
+            "active": false,
+            "rows": 0,
+            "row_start": 5,
+            "row_end": 5
+          },
+          {
+            "group_index": 52,
+            "active": false,
+            "rows": 0,
+            "row_start": 5,
+            "row_end": 5
+          },
+          {
+            "group_index": 53,
+            "active": false,
+            "rows": 0,
+            "row_start": 5,
+            "row_end": 5
+          },
+          {
+            "group_index": 54,
+            "active": false,
+            "rows": 0,
+            "row_start": 5,
+            "row_end": 5
+          },
+          {
+            "group_index": 55,
+            "active": false,
+            "rows": 0,
+            "row_start": 5,
+            "row_end": 5
+          },
+          {
+            "group_index": 56,
+            "active": false,
+            "rows": 0,
+            "row_start": 5,
+            "row_end": 5
+          },
+          {
+            "group_index": 57,
+            "active": false,
+            "rows": 0,
+            "row_start": 5,
+            "row_end": 5
+          },
+          {
+            "group_index": 58,
+            "active": false,
+            "rows": 0,
+            "row_start": 5,
+            "row_end": 5
+          },
+          {
+            "group_index": 59,
+            "active": true,
+            "rows": 1,
+            "row_start": 5,
+            "row_end": 6
+          },
+          {
+            "group_index": 60,
+            "active": false,
+            "rows": 0,
+            "row_start": 6,
+            "row_end": 6
+          },
+          {
+            "group_index": 61,
+            "active": false,
+            "rows": 0,
+            "row_start": 6,
+            "row_end": 6
+          },
+          {
+            "group_index": 62,
+            "active": false,
+            "rows": 0,
+            "row_start": 6,
+            "row_end": 6
+          },
+          {
+            "group_index": 63,
+            "active": false,
+            "rows": 0,
+            "row_start": 6,
+            "row_end": 6
+          }
+        ]
+      },
+      "shapes": [
+        {
+          "shape_id": "batch1_routed_down",
+          "active_experts": 6,
+          "m": 1,
+          "k": 896,
+          "n": 1280
+        }
+      ]
+    },
+    "dependencies": []
+  },
+  "provenance": {
+    "source_profile_id": "MM-G02",
+    "source_shape_id": "batch1_routed_down",
+    "source_profile_label": "DeepSeek-OCR routed-expert down"
+  }
+}

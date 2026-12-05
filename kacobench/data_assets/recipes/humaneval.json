@@ -1,0 +1,21 @@
+{
+  "repository": "openai/human-eval",
+  "revision": "6d43fb980f9fee3c892a914eda09951f772ad10d",
+  "files": {
+    "HumanEval.jsonl.gz": {
+      "source_path": "data/HumanEval.jsonl.gz"
+    },
+    "LICENSE": {
+      "source_path": "LICENSE"
+    },
+    "data.py": {
+      "source_path": "human_eval/data.py"
+    },
+    "evaluation.py": {
+      "source_path": "human_eval/evaluation.py"
+    },
+    "execution.py": {
+      "source_path": "human_eval/execution.py"
+    }
+  }
+}

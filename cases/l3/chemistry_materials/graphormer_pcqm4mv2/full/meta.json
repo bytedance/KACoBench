@@ -1,0 +1,55 @@
+{
+  "problem_id": "graphormer_pcqm4mv2",
+  "case_id": "full",
+  "slot": "C1",
+  "level": "l3",
+  "family": "chemistry_materials",
+  "input_kind": "real_checkpoint",
+  "quality_mode": "task_accuracy",
+  "metric_direction": "lower_is_better",
+  "runner": "graph_property_regression_reference",
+  "generator": null,
+  "operation": "graph_property_regression",
+  "seed": 20260820,
+  "reference_dtype": "fp32",
+  "parameters": {
+    "model_config": {
+      "config_id": "graphormer_pcqm4mv2",
+      "model_family": "graphormer",
+      "architecture": "GraphormerModel",
+      "task": "graph_property_regression"
+    },
+    "phase": "graph_property_regression_forward",
+    "batch_size": 1,
+    "target": "HOMO-LUMO_gap_eV"
+  },
+  "model_recipe": {"model": "microsoft/Graphormer:checkpoint_best_pcqm4mv2.pt", "revision": "b8ef0317f45714ab41d6089b5f8d7fc48ed45242", "checkpoint_sha256": "6121f14b199b7220291c076ba13928c6c5aa0bd59cc1643854d459ccaaeb3b3b", "loader": "kacobench.evaluation.l3.graphormer_runtime.graphormer_torch", "execution_mode": "faithful_Microsoft_source_with_minimal_fairseq_shims", "dtype": "float32", "trust_remote_code": true},
+  "eval": {
+    "self_check_fixture": {
+      "kind": "graphormer",
+      "source": "first 128 labeled PCQM4Mv2 train molecules in official split order",
+      "dataset_key": "pcqm4mv2_train_proxy",
+      "max_examples": 128,
+      "files": {
+        "inputs": "train_proxy.jsonl"
+      }
+    },
+    "tasks": ["pcqm4mv2_valid_hash_panel_4096"],
+    "protocol": {
+      "processor": "shared_Graphormer_RDKit_OGB_compatible_graph_preprocess",
+      "worker_input": "seven_label_free_Graphormer_tensors",
+      "carrier": "finite_float64_one_regression_scalar_per_graph",
+      "metric": "mean_absolute_error_eV"
+    },
+    "dataset_manifest": {"filename": "ogb_pcqm4mv2_valid_4096.manifest.json", "bytes": 3514, "sha256": "698978aea84216a5020059560fc8bd7ea8d2dc229ac603fd353f8da02655fcab"},
+    "dataset_asset": {
+      "dataset_key": "ogb_pcqm4mv2_valid_4096",
+      "inputs": {"relative_path": "processed/pcqm4mv2_valid_inputs.jsonl", "rows": 4096},
+      "references": {"relative_path": "processed/pcqm4mv2_valid_references.jsonl", "rows": 4096, "evaluator_only": true},
+      "selection_commitment_sha256": "ba6d6dfcfc11862a92d2dc55c5ea20f97de77de77a8f913eeb288200b4d89880"
+    }
+  },
+  "failure_score": 0.0,
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "score_weight": 1.0
+}

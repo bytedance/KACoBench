@@ -1,0 +1,109 @@
+{
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "problem_id": "cross_attention_fixed_kv_reuse",
+  "failure_score": 0.0,
+  "family": "pairwise_interaction",
+  "formal_input_panel": {
+    "aggregation_policy": "EQUAL_WEIGHT_DEPTH_THEN_EQUAL_WEIGHT_SOURCE",
+    "depth_selection_policy": "EXPLICIT_SHALLOW_MIDDLE_DEEP_FIRST_MIDDLE_LAST_NO_DUPLICATION",
+    "internal_depth_scoring_input_count": 3,
+    "materialized_source_slots": [
+      "A1"
+    ],
+    "panel_schema": "kaco_l2_formal_input_panel_v1",
+    "payload_contract": {
+      "activations.pt": "REQUIRED",
+      "states.pt": "REQUIRED_IFF_BOUNDARY_HAS_STATE",
+      "weights.pt": "REQUIRED_IFF_BOUNDARY_HAS_CHECKPOINT_PARAMETERS"
+    },
+    "schema": "kaco_l2_formal_input_panel_case_declaration_v1",
+    "selected_source_slots": [
+      "A1"
+    ],
+    "source_coverage_status": "MATERIALIZED",
+    "source_package_count": 1,
+    "source_packages": [
+      {
+        "asset_package": "whisper_a1_cross_attention_fixed_kv_reuse_fp16_v1_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "007a20bb70d787bde149722940ca2ad6d6a08d40063dfb9db60db676e5494c6d",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "cross_attention_fixed_kv_reuse",
+          "input_id": "encoder_memory",
+          "manifest_sha256": "a5f1b3f0926cd26b29ebdf84743c0f548bd000680b2a01cf0c139fa1ae1bde6d",
+          "package_id": "whisper_a1_cross_attention_fixed_kv_reuse_fp16_v1_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "A1:Whisper-large-v3:cross_attention_fixed_kv_reuse:encoder_memory",
+          "states_file_sha256": "3b115622b39fcbc5acff1c0732c7fed0063efbf2ead2ef6980cc041a2af61ee1",
+          "weights_file_sha256": "bd2324fc31523f9397ec61ecac763c115178b0bf629d4d5053fdf1424d3826f4"
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "7704c8d27a7cfca78404a5038ec555741e76583e84fa6b15cd8a5cbd23798953",
+          "status": "PASS"
+        },
+        "package_id": "whisper_a1_cross_attention_fixed_kv_reuse_fp16_v1_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": true,
+          "weights.pt": true
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": null,
+            "execution_rank": 31,
+            "model_layer_index": 31,
+            "module_path": "model.model.decoder.layers.31.encoder_attn",
+            "stack": "decoder"
+          },
+          "middle": {
+            "axis_geometry": null,
+            "execution_rank": 16,
+            "model_layer_index": 16,
+            "module_path": "model.model.decoder.layers.16.encoder_attn",
+            "stack": "decoder"
+          },
+          "shallow": {
+            "axis_geometry": null,
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "model.model.decoder.layers.0.encoder_attn",
+            "stack": "decoder"
+          }
+        },
+        "source_id": "A1:Whisper-large-v3:cross_attention_fixed_kv_reuse:encoder_memory"
+      }
+    ]
+  },
+  "formal_input_status": "MATERIALIZED",
+  "generator": "frozen_pairwise",
+  "case_id": "encoder_memory",
+  "input_kind": "random",
+  "level": "l2",
+  "operation": "cross_attention_fixed_kv_reuse",
+  "parameters": {
+    "batch_size": 2,
+    "head_dim": 16,
+    "heads": 4,
+    "hidden_size": 64,
+    "kv_len": 13,
+    "norm_eps": 1e-05,
+    "operation": "cross_attention_fixed_kv_reuse",
+    "seq_len": 4
+  },
+  "reference_dtype": "bf16",
+  "runner": "frozen_pairwise_reference",
+  "score_weight": 1.0,
+  "seed": 2608,
+  "source": "generated_tensor",
+  "track": ""
+}

@@ -1,0 +1,26 @@
+{
+  "case_id": "headwise_state_mixer_prefill",
+  "family": "persistent_state_update",
+  "input_id": "sequence_prefill",
+  "internal_depth_scoring_input_count": 3,
+  "packages": [
+    {
+      "activations_file_sha256": "79479a0cac6ca16deb01ad68d9980bcd5d2b812eebfe75628488692a71e7af97",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "headwise_state_mixer_prefill",
+      "input_id": "sequence_prefill",
+      "manifest_sha256": "55281dc6cd96c77fd5bdbe130d7caf4a13899cee88b778c17d796728bad1258c",
+      "package_id": "granite4_headwise_state_mixer_prefill_bf16_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "T2-1:ibm-granite-4.0-h-350m:headwise_state_mixer_prefill",
+      "states_file_sha256": null,
+      "weights_file_sha256": "1a2d0f701c0a0512c74de3b64d303a6a3b8d9350649acc777f044a3d2fa32b86"
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 1
+}

@@ -1,0 +1,122 @@
+{
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "card_options": {
+    "parameter_provenance": "MatterGen atom_update ranks 0, 2 and 3 using checkpoint radial projection/scale parameters and one legal iteration-900 denoiser state."
+  },
+  "problem_id": "radial_edge_modulated_neighbor_sum",
+  "failure_score": 0.0,
+  "family": "irregular_neighborhood_aggregation",
+  "formal_input_panel": {
+    "aggregation_policy": "EQUAL_WEIGHT_DEPTH_THEN_EQUAL_WEIGHT_SOURCE",
+    "depth_selection_policy": "EXPLICIT_SHALLOW_MIDDLE_DEEP_FIRST_MIDDLE_LAST_NO_DUPLICATION",
+    "internal_depth_scoring_input_count": 3,
+    "materialized_source_slots": [
+      "C2"
+    ],
+    "panel_schema": "kaco_l2_formal_input_panel_v1",
+    "payload_contract": {
+      "activations.pt": "REQUIRED",
+      "states.pt": "REQUIRED_IFF_BOUNDARY_HAS_STATE",
+      "weights.pt": "REQUIRED_IFF_BOUNDARY_HAS_CHECKPOINT_PARAMETERS"
+    },
+    "schema": "kaco_l2_formal_input_panel_case_declaration_v1",
+    "selected_source_slots": [
+      "C2"
+    ],
+    "source_coverage_status": "MATERIALIZED",
+    "source_package_count": 1,
+    "source_packages": [
+      {
+        "asset_package": "mattergen_c2_radial_edge_modulated_neighbor_sum_fp32_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "487ffa7387b48feb5b957f470d9e2082ea5cc62d9944a6ff84b2b2c677ca5ace",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "radial_edge_modulated_neighbor_sum",
+          "input_id": "periodic_crystal_graph",
+          "manifest_sha256": "8dbd6f03f7f26c360e83de226ef3026e6ff2f5a080508b35765d8ed289db2df5",
+          "package_id": "mattergen_c2_radial_edge_modulated_neighbor_sum_fp32_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "C2:microsoft-mattergen-base:radial_edge_modulated_neighbor_sum",
+          "states_file_sha256": null,
+          "weights_file_sha256": "0b4b8ae5ad15f51528142bca06a7a15b6f5a3b4af2344eac2fff1d2085c4c54a"
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "e27a5f448b78aefc5584b4c857a04de39c7e568d2a45d3ad42df35442d536699",
+          "status": "PASS"
+        },
+        "package_id": "mattergen_c2_radial_edge_modulated_neighbor_sum_fp32_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": true
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": "periodic_crystal_graph",
+            "execution_rank": 3,
+            "model_layer_index": 3,
+            "module_path": "gemnet.int_blocks.3.atom_update",
+            "stack": null
+          },
+          "middle": {
+            "axis_geometry": "periodic_crystal_graph",
+            "execution_rank": 2,
+            "model_layer_index": 2,
+            "module_path": "gemnet.int_blocks.2.atom_update",
+            "stack": null
+          },
+          "shallow": {
+            "axis_geometry": "periodic_crystal_graph",
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "gemnet.int_blocks.0.atom_update",
+            "stack": null
+          }
+        },
+        "source_id": "C2:microsoft-mattergen-base:radial_edge_modulated_neighbor_sum"
+      }
+    ]
+  },
+  "formal_input_status": "MATERIALIZED",
+  "generator": "frozen_structural",
+  "case_id": "periodic_crystal_graph",
+  "input_kind": "real_slice",
+  "level": "l2",
+  "operation": "radial_edge_modulated_neighbor_sum",
+  "parameters": {
+    "hidden_size": 24,
+    "operation": "radial_edge_modulated_neighbor_sum",
+    "seq_len": 8
+  },
+  "recipe": {
+    "fixture_role": "materialized_observation_bundle_v3",
+    "formal_input_kind": "materialized_real_forward",
+    "operation": "radial_edge_modulated_neighbor_sum",
+    "public_proxy": {
+      "dtype": "float32",
+      "formal_scoring_allowed": false,
+      "generator": "frozen_structural",
+      "parameters": {
+        "hidden_size": 24,
+        "operation": "radial_edge_modulated_neighbor_sum",
+        "seq_len": 8
+      },
+      "purpose": "ABI_DEBUG_ONLY"
+    }
+  },
+  "reference_dtype": "fp32",
+  "runner": "frozen_structural_reference",
+  "score_weight": 1.0,
+  "source": "MatterGen C2 iteration-900 first-corrector-entry GemNetTDenoiser.forward",
+  "track": ""
+}

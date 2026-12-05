@@ -1,0 +1,26 @@
+{
+  "case_id": "projected_rope_gqa_decode_cache_update",
+  "family": "pairwise_interaction",
+  "input_id": "packed_qkv_mha",
+  "internal_depth_scoring_input_count": 3,
+  "packages": [
+    {
+      "activations_file_sha256": "cb5de1276906ef15a9c97a086e3e2725f3e905e7ce701175eaf3bedced6d2c9b",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "projected_rope_gqa_decode_cache_update",
+      "input_id": "packed_qkv_mha",
+      "manifest_sha256": "42cf6463dde253810deaf22f52e37bdf5ba389fa2bec12e1e0d15d312515e195",
+      "package_id": "qwen18_t3_2_projected_rope_gqa_decode_cache_update_packed_qkv_mha_bf16_v2_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "T3-2:Qwen-Qwen-1_8B:projected_rope_gqa_decode_cache_update:packed_qkv_mha",
+      "states_file_sha256": "4e88634d43de4afcb0bd6fbc3af2a9b4d9d5be009df0d36dcb550bde90a1037d",
+      "weights_file_sha256": "21438029ac269fd2be085ddebe73ca2e17dd3c82d0ada6064ba1880b3b370694"
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 1
+}

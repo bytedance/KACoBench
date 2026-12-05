@@ -1,0 +1,72 @@
+{
+  "problem_id": "mattergen_base_denoiser",
+  "case_id": "interface",
+  "slot": "C2",
+  "level": "l3",
+  "family": "chemistry_materials",
+  "input_kind": "real_checkpoint",
+  "quality_mode": "task_accuracy",
+  "metric_direction": "lower_is_better",
+  "runner": "mattergen_denoiser_reference",
+  "generator": null,
+  "seed": 20260820,
+  "reference_dtype": "fp32",
+  "parameters": {"phase": "GemNetTDenoiser.forward", "batch_size": 8, "model_config": {"task": "GemNetTDenoiser.forward"}},
+  "model_recipe": {
+    "model": "microsoft/mattergen:checkpoints/mattergen_base",
+    "revision": "ea430eab64b80855029c2941b9fda15f245a771a",
+    "loader": "official_MatterGenCheckpointInfo_CrystalGenerator_model",
+    "source_repository": "https://github.com/microsoft/mattergen.git",
+    "source_tag": "v1.0.3",
+    "source_revision": "842ffe735f7d06cec89d56aa23d9f001e1124b30",
+    "expected_parameter_count": 44562043,
+    "dtype": "fp32",
+    "trust_remote_code": false
+  },
+  "eval": {
+    "protocol": {
+      "input_fields": ["pos", "cell", "atomic_numbers", "num_atoms", "num_nodes", "batch", "ptr", "timestep"],
+      "output_fields": ["pos", "cell", "atomic_numbers"],
+      "carrier": "bounded_strict_json_shapes_and_flat_float_values",
+      "formal_metric": "maximum_three_head_relative_l2",
+      "formal_panel": {
+        "dataset_key": "mattergen_denoiser_panel",
+        "iterations_one_based": [100, 500, 900],
+        "call_role": "first corrector-entry denoiser call",
+        "batch_size": 8,
+        "input": {
+          "relative_path": "formal_inputs.npz",
+          "allow_pickle": false,
+          "array_count": 31
+        },
+        "reference": {
+          "relative_path": "evaluator_only/formal_references.npz",
+          "allow_pickle": false,
+          "array_count": 9,
+          "evaluator_only": true
+        }
+      },
+      "self_check_panel": {
+        "dataset_key": "mattergen_denoiser_panel",
+        "iteration_one_based": 300,
+        "call_role": "first corrector-entry denoiser call",
+        "batch_size": 8,
+        "independent_from_formal": true,
+        "input": {
+          "relative_path": "self_check_inputs.npz",
+          "allow_pickle": false,
+          "array_count": 12
+        },
+        "reference": {
+          "relative_path": "evaluator_only/self_check_references.npz",
+          "allow_pickle": false,
+          "array_count": 3,
+          "evaluator_only": true
+        }
+      }
+    }
+  },
+  "failure_score": 0.0,
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "score_weight": 1.0
+}

@@ -1,0 +1,90 @@
+{
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "problem_id": "temporal_pack_projector",
+  "failure_score": 0.0,
+  "family": "regular_neighborhood_mixing",
+  "formal_input_panel": {
+    "aggregation_policy": "EQUAL_WEIGHT_DEPTH_THEN_EQUAL_WEIGHT_SOURCE",
+    "depth_selection_policy": "EXPLICIT_SHALLOW_MIDDLE_DEEP_FIRST_MIDDLE_LAST_NO_DUPLICATION",
+    "internal_depth_scoring_input_count": 1,
+    "materialized_source_slots": [
+      "A2"
+    ],
+    "panel_schema": "kaco_l2_formal_input_panel_v1",
+    "payload_contract": {
+      "activations.pt": "REQUIRED",
+      "states.pt": "REQUIRED_IFF_BOUNDARY_HAS_STATE",
+      "weights.pt": "REQUIRED_IFF_BOUNDARY_HAS_CHECKPOINT_PARAMETERS"
+    },
+    "schema": "kaco_l2_formal_input_panel_case_declaration_v1",
+    "selected_source_slots": [
+      "A2"
+    ],
+    "source_coverage_status": "MATERIALIZED",
+    "source_package_count": 1,
+    "source_packages": [
+      {
+        "asset_package": "voxtral_a2_temporal_pack_projector_four_step_pack_bf16_v1_panel_v1",
+        "available_depth_roles": [
+          "shallow"
+        ],
+        "depth_scoring_input_count": 1,
+        "fingerprint": {
+          "activations_file_sha256": "b99b75de9cc407456942216c95d991da0333cef4227e4c078d204ccbe84feea7",
+          "available_depth_roles": [
+            "shallow"
+          ],
+          "case_id": "temporal_pack_projector",
+          "input_id": "four_step_pack",
+          "manifest_sha256": "67a5effac72116f2031771a0f49d0f6bab4f85ea852cdaa9e05e00720dffce94",
+          "package_id": "voxtral_a2_temporal_pack_projector_four_step_pack_bf16_v1_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "A2:mistralai-Voxtral-Mini-3B-2507:temporal_pack_projector:four_step_pack",
+          "states_file_sha256": null,
+          "weights_file_sha256": "af71704d33df3d48fcc38fa1c96513652dbcdb4f475501f517e94db1d0811657"
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "62da346f538dd6feadafad8c4fd0ddafb9c4d075edfbf1d9e89140dfd86c8536",
+          "status": "PASS"
+        },
+        "package_id": "voxtral_a2_temporal_pack_projector_four_step_pack_bf16_v1_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": true
+        },
+        "selected_modules": {
+          "shallow": {
+            "axis_geometry": "temporal_pack_4_input_len_1500",
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "multi_modal_projector",
+            "stack": null
+          }
+        },
+        "source_id": "A2:mistralai-Voxtral-Mini-3B-2507:temporal_pack_projector:four_step_pack"
+      }
+    ]
+  },
+  "formal_input_status": "MATERIALIZED",
+  "generator": "frozen_structural",
+  "case_id": "four_step_pack",
+  "input_kind": "random",
+  "level": "l2",
+  "operation": "temporal_pack_projector",
+  "parameters": {
+    "batch_size": 2,
+    "compute_dtype_policy": "source_dtype",
+    "hidden_size": 24,
+    "kernel_size": 4,
+    "operation": "temporal_pack_projector",
+    "out_features": 32,
+    "seq_len": 16
+  },
+  "reference_dtype": "bf16",
+  "runner": "frozen_structural_reference",
+  "score_weight": 1.0,
+  "seed": 2802,
+  "source": "generated_tensor",
+  "track": ""
+}

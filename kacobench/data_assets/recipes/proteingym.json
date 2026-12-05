@@ -1,0 +1,43 @@
+{
+  "repository": "https://github.com/OATML-Markslab/ProteinGym",
+  "release": "PG_v1.3",
+  "release_tag_object": "495ba8e77bac0a81aef05fbc2e31ec12fc0733c2",
+  "release_commit": "1f8de974dead8ff7501eff087b725d14a965e9f9",
+  "hf_repository": "https://huggingface.co/datasets/OATML-Markslab/ProteinGym_v1",
+  "hf_revision": "1ea2aa10a328cc085b64328e790c54755fe32b10",
+  "reference": {
+    "path": "DMS_substitutions.csv",
+    "url": "https://raw.githubusercontent.com/OATML-Markslab/ProteinGym/1f8de974dead8ff7501eff087b725d14a965e9f9/reference_files/DMS_substitutions.csv"
+  },
+  "license": {
+    "path": "LICENSE",
+    "url": "https://raw.githubusercontent.com/OATML-Markslab/ProteinGym/1f8de974dead8ff7501eff087b725d14a965e9f9/LICENSE"
+  },
+  "shards": [
+    {
+      "path": "train-00000-of-00005.parquet",
+      "url": "https://huggingface.co/datasets/OATML-Markslab/ProteinGym_v1/resolve/1ea2aa10a328cc085b64328e790c54755fe32b10/DMS_substitutions/train-00000-of-00005.parquet",
+      "rows": 493154
+    },
+    {
+      "path": "train-00001-of-00005.parquet",
+      "url": "https://huggingface.co/datasets/OATML-Markslab/ProteinGym_v1/resolve/1ea2aa10a328cc085b64328e790c54755fe32b10/DMS_substitutions/train-00001-of-00005.parquet",
+      "rows": 493154
+    },
+    {
+      "path": "train-00002-of-00005.parquet",
+      "url": "https://huggingface.co/datasets/OATML-Markslab/ProteinGym_v1/resolve/1ea2aa10a328cc085b64328e790c54755fe32b10/DMS_substitutions/train-00002-of-00005.parquet",
+      "rows": 493153
+    },
+    {
+      "path": "train-00003-of-00005.parquet",
+      "url": "https://huggingface.co/datasets/OATML-Markslab/ProteinGym_v1/resolve/1ea2aa10a328cc085b64328e790c54755fe32b10/DMS_substitutions/train-00003-of-00005.parquet",
+      "rows": 493153
+    },
+    {
+      "path": "train-00004-of-00005.parquet",
+      "url": "https://huggingface.co/datasets/OATML-Markslab/ProteinGym_v1/resolve/1ea2aa10a328cc085b64328e790c54755fe32b10/DMS_substitutions/train-00004-of-00005.parquet",
+      "rows": 493153
+    }
+  ]
+}

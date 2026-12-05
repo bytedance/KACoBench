@@ -1,0 +1,24 @@
+{
+  "case_id": "strided_attention_adapter",
+  "family": "composite_blocks",
+  "input_id": "subsampled_sequence",
+  "internal_depth_scoring_input_count": 1,
+  "packages": [
+    {
+      "activations_file_sha256": "d467825573485674ef7260937c705a4d2c62f1d7244c6c0c7d21faf4d08a2cb4",
+      "available_depth_roles": [
+        "shallow"
+      ],
+      "case_id": "strided_attention_adapter",
+      "input_id": "subsampled_sequence",
+      "manifest_sha256": "df60413251423de83be325de5d5d55a70f6ca42aba1fedfb3dc61d8b87c86f93",
+      "package_id": "seamless_a3_strided_attention_adapter_subsampled_sequence_fp32_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "A3:seamless-m4t-v2-large:strided_attention_adapter:subsampled_sequence",
+      "states_file_sha256": null,
+      "weights_file_sha256": "8c55ed57b7e4f9a3798ae59f6258f1541aaa982ad0902fffb9bb590cf648911a"
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 1
+}

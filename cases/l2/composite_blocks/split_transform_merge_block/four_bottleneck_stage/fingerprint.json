@@ -1,0 +1,24 @@
+{
+  "case_id": "split_transform_merge_block",
+  "family": "composite_blocks",
+  "input_id": "four_bottleneck_stage",
+  "internal_depth_scoring_input_count": 1,
+  "packages": [
+    {
+      "activations_file_sha256": "9148cf37bf59481a7cb8468bc76a95e15536a2cb28368a37a2e4d915469befd6",
+      "available_depth_roles": [
+        "shallow"
+      ],
+      "case_id": "split_transform_merge_block",
+      "input_id": "four_bottleneck_stage",
+      "manifest_sha256": "7e8a17d7b53175e5d755b4a0bd52068ac16716f92ed0630f39edc212ebcaf455",
+      "package_id": "yolox_split_transform_merge_block_four_bottleneck_stage_fp32_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "V2:YOLOX-X:split_transform_merge_block:four_bottleneck_stage",
+      "states_file_sha256": null,
+      "weights_file_sha256": "68e065264a37dfc5f49246ef20b80604241f96b59dee852c663f71e84a5f9db5"
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 1
+}

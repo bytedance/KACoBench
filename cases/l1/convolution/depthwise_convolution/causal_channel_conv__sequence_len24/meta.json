@@ -1,0 +1,217 @@
+{
+  "schema_version": 3,
+  "artifact_kind": "kaco_l1_case",
+  "level": "l1",
+  "family": "Convolution",
+  "problem_id": "depthwise_convolution",
+  "case_id": "causal_channel_conv__sequence_len24",
+  "semantic_role": "causal_channel_conv",
+  "title": "Mamba short causal per-channel 1D convolution — sequence_len24",
+  "public_operation": "Y[c] = sum_j W[c,0,j] * Xpad[c, ...+j]  (one independent kernel per channel; groups == channels)",
+  "tensor_boundary": "post-input-projection selective branch x[B,C,T] into the depthwise causal conv1d; conv1d fixed weight W[C,1,K] and left-only causal padding K-1; the following SiLU activation is outside the public operation",
+  "dtype": "float16",
+  "shape": {
+    "shape_id": "sequence_len24",
+    "batch": 1,
+    "channels": 5120,
+    "length": 24
+  },
+  "numerical_and_structural_contract": {
+    "input": {
+      "generator": {
+        "kind": "projected_signed_channels_1d",
+        "parameter_provenance": "benchmark_materialization_choice",
+        "evidence": [
+          {
+            "paper": "Mamba (Gu & Dao 2023)",
+            "url": "https://arxiv.org/abs/2312.00752",
+            "claim": "selective state-space models apply a short causal depthwise convolution over the input-projected sequence branch before the SSM",
+            "qualification": "exact operator topology; architecture class"
+          },
+          {
+            "paper": "Mamba-PTQ: Outlier Channels in Recurrent Large Language Models",
+            "url": "https://arxiv.org/abs/2407.12397",
+            "claim": "Mamba language models exhibit persistent activation-outlier channels",
+            "qualification": "architecture-class evidence for channel-scale variation; not a state-spaces/mamba-2.8b checkpoint measurement"
+          }
+        ]
+      },
+      "weight": {
+        "kind": "iid_uniform_depthwise",
+        "half_range": "sqrt(1/K)",
+        "fixed_for_operator": true,
+        "properties": [
+          "one_independent_kernel_per_channel",
+          "zero_centered",
+          "symmetric",
+          "fully_dense"
+        ],
+        "parameter_provenance": "benchmark_materialization_choice",
+        "evidence": [
+          {
+            "paper": "Kaiming He et al., Delving Deep into Rectifiers",
+            "url": "https://arxiv.org/abs/1502.01852",
+            "claim": "fan-in scaled uniform initialization is the standard ordinary-weight law for convolution kernels",
+            "qualification": "benchmark selects a standard dense conv-weight law; no source establishes a checkpoint kernel histogram"
+          }
+        ]
+      },
+      "convolution": {
+        "kind": "causal_depthwise_1d",
+        "kernel_size": 4,
+        "stride": 1,
+        "dilation": 1,
+        "padding_mode": "causal_left",
+        "left_pad": 3,
+        "right_pad": 0,
+        "bias": true,
+        "groups_rule": "equals_channels",
+        "channels_per_group": 1,
+        "structure_provenance": "exact_source_operator",
+        "source_operator": "mamba_ssm.modules.mamba_simple.Mamba.conv1d = nn.Conv1d(d_inner, d_inner, kernel_size=d_conv, groups=d_inner, padding=d_conv-1, bias=conv_bias); forward applies conv1d(x)[..., :seqlen] before activation"
+      }
+    },
+    "case": {}
+  },
+  "operand_visibility": {
+    "fixed_build_time": [
+      "weight",
+      "bias",
+      "spatial_rank",
+      "conv_spec"
+    ],
+    "runtime": [
+      "x"
+    ]
+  },
+  "evidence": {
+    "shape": {
+      "l3_case": "cases/l3/text/mamba_2_8b_hellaswag_choice_loglikelihood_forward/hellaswag_validation_panel/meta.json",
+      "checkpoint": "state-spaces/mamba-2.8b",
+      "revision": "e886be8192cbb383b01559a3877dfd5e6bfb3e55",
+      "config_rule": "native MambaConfig d_model=2560, expand=2 => intermediate_size=5120; conv_kernel=4 => depthwise conv1d channels=5120, groups=5120, kernel_size=4, causal left pad 3, use_conv_bias=True",
+      "channels_provenance": "channels=5120 is the exact native Mamba-2.8B intermediate_size = expand(2) * d_model(2560)"
+    },
+    "numerical_and_structural": [
+      {
+        "paper": "Mamba (Gu & Dao 2023)",
+        "url": "https://arxiv.org/abs/2312.00752",
+        "claim": "selective state-space models apply a short causal depthwise convolution over the input-projected sequence branch before the SSM",
+        "qualification": "exact operator topology; architecture class"
+      },
+      {
+        "paper": "Mamba-PTQ: Outlier Channels in Recurrent Large Language Models",
+        "url": "https://arxiv.org/abs/2407.12397",
+        "claim": "Mamba language models exhibit persistent activation-outlier channels",
+        "qualification": "architecture-class evidence for channel-scale variation; not a state-spaces/mamba-2.8b checkpoint measurement"
+      },
+      {
+        "paper": "Kaiming He et al., Delving Deep into Rectifiers",
+        "url": "https://arxiv.org/abs/1502.01852",
+        "claim": "fan-in scaled uniform initialization is the standard ordinary-weight law for convolution kernels",
+        "qualification": "benchmark selects a standard dense conv-weight law; no source establishes a checkpoint kernel histogram"
+      }
+    ]
+  },
+  "generator_binding": {
+    "module": "kacobench.inputs.l1.case_generator",
+    "callable": "materialize_case_input",
+    "implementation_module": "kacobench.inputs.l1.depthwise_convolution",
+    "contract": "one caller-supplied seed deterministically generates one complete public payload"
+  },
+  "resolved_materialization": {
+    "manifest_header": {
+      "materialization_note": "Case-authoring input materialization only. This artifact defines the public operands (fixed per-channel kernel W and runtime feature X), their shapes, dtypes, distribution provenance, and per-channel joint structure. Evaluation and scoring policy are intentionally absent. Every input is either READY (materializable, carries shapes) or BLOCKED (non-executable, carries a blocker and no shapes)."
+    },
+    "profile": {
+      "input_id": "CV-D01",
+      "label": "Mamba short causal per-channel 1D convolution",
+      "materialization_status": "READY",
+      "spatial_rank": 1,
+      "tensor_boundary": "post-input-projection selective branch x[B,C,T] into the depthwise causal conv1d; conv1d fixed weight W[C,1,K] and left-only causal padding K-1; the following SiLU activation is outside the public operation",
+      "dtype": "float16",
+      "convolution": {
+        "kind": "causal_depthwise_1d",
+        "kernel_size": 4,
+        "stride": 1,
+        "dilation": 1,
+        "padding_mode": "causal_left",
+        "left_pad": 3,
+        "right_pad": 0,
+        "bias": true,
+        "groups_rule": "equals_channels",
+        "channels_per_group": 1,
+        "structure_provenance": "exact_source_operator",
+        "source_operator": "mamba_ssm.modules.mamba_simple.Mamba.conv1d = nn.Conv1d(d_inner, d_inner, kernel_size=d_conv, groups=d_inner, padding=d_conv-1, bias=conv_bias); forward applies conv1d(x)[..., :seqlen] before activation"
+      },
+      "generator": {
+        "kind": "projected_signed_channels_1d",
+        "parameter_provenance": "benchmark_materialization_choice",
+        "evidence": [
+          {
+            "paper": "Mamba (Gu & Dao 2023)",
+            "url": "https://arxiv.org/abs/2312.00752",
+            "claim": "selective state-space models apply a short causal depthwise convolution over the input-projected sequence branch before the SSM",
+            "qualification": "exact operator topology; architecture class"
+          },
+          {
+            "paper": "Mamba-PTQ: Outlier Channels in Recurrent Large Language Models",
+            "url": "https://arxiv.org/abs/2407.12397",
+            "claim": "Mamba language models exhibit persistent activation-outlier channels",
+            "qualification": "architecture-class evidence for channel-scale variation; not a state-spaces/mamba-2.8b checkpoint measurement"
+          }
+        ]
+      },
+      "weight": {
+        "kind": "iid_uniform_depthwise",
+        "half_range": "sqrt(1/K)",
+        "fixed_for_operator": true,
+        "properties": [
+          "one_independent_kernel_per_channel",
+          "zero_centered",
+          "symmetric",
+          "fully_dense"
+        ],
+        "parameter_provenance": "benchmark_materialization_choice",
+        "evidence": [
+          {
+            "paper": "Kaiming He et al., Delving Deep into Rectifiers",
+            "url": "https://arxiv.org/abs/1502.01852",
+            "claim": "fan-in scaled uniform initialization is the standard ordinary-weight law for convolution kernels",
+            "qualification": "benchmark selects a standard dense conv-weight law; no source establishes a checkpoint kernel histogram"
+          }
+        ]
+      },
+      "shape_source": {
+        "l3_case": "cases/l3/text/mamba_2_8b_hellaswag_choice_loglikelihood_forward/hellaswag_validation_panel/meta.json",
+        "checkpoint": "state-spaces/mamba-2.8b",
+        "revision": "e886be8192cbb383b01559a3877dfd5e6bfb3e55",
+        "config_rule": "native MambaConfig d_model=2560, expand=2 => intermediate_size=5120; conv_kernel=4 => depthwise conv1d channels=5120, groups=5120, kernel_size=4, causal left pad 3, use_conv_bias=True",
+        "channels_provenance": "channels=5120 is the exact native Mamba-2.8B intermediate_size = expand(2) * d_model(2560)"
+      },
+      "length_provenance": {
+        "kind": "observed_effective_sequence_length",
+        "dataset_payload_sha256": "0a1c18d1939dc286643ade9ac6bb261cf57d87b72fcc78ff50afb3b74452378a",
+        "ordered_lengths_sha256": "427c8f958ce16e96bb608945153ddd8066016b590571be733a2af713939539e3",
+        "field": "effective_unpadded_scoring_sequence_length",
+        "value": 24,
+        "observed_sequence_count": 191,
+        "derivation": "Across all 40,168 effective unpadded context+choice scoring sequences in the frozen HellaSwag workload, length 24 occurs 191 times. CV-D01 retains one directly observed T=24 public convolution boundary; no padded batch length or removed decode kv_len is used."
+      },
+      "shapes": [
+        {
+          "shape_id": "sequence_len24",
+          "batch": 1,
+          "channels": 5120,
+          "length": 24
+        }
+      ]
+    },
+    "dependencies": []
+  },
+  "provenance": {
+    "source_profile_id": "CV-D01",
+    "source_shape_id": "sequence_len24",
+    "source_profile_label": "Mamba short causal per-channel 1D convolution"
+  }
+}

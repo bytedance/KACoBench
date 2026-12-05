@@ -1,0 +1,168 @@
+{
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "problem_id": "prenorm_gelu_encoder_layer",
+  "failure_score": 0.0,
+  "family": "composite_blocks",
+  "formal_input_panel": {
+    "aggregation_policy": "EQUAL_WEIGHT_DEPTH_THEN_EQUAL_WEIGHT_SOURCE",
+    "depth_selection_policy": "EXPLICIT_SHALLOW_MIDDLE_DEEP_FIRST_MIDDLE_LAST_NO_DUPLICATION",
+    "internal_depth_scoring_input_count": 3,
+    "materialized_source_slots": [
+      "H1"
+    ],
+    "panel_schema": "kaco_l2_formal_input_panel_v1",
+    "payload_contract": {
+      "activations.pt": "REQUIRED",
+      "states.pt": "REQUIRED_IFF_BOUNDARY_HAS_STATE",
+      "weights.pt": "REQUIRED_IFF_BOUNDARY_HAS_CHECKPOINT_PARAMETERS"
+    },
+    "schema": "kaco_l2_formal_input_panel_case_declaration_v1",
+    "selected_source_slots": [
+      "H1"
+    ],
+    "source_coverage_status": "MATERIALIZED",
+    "source_package_count": 1,
+    "source_packages": [
+      {
+        "asset_package": "exaone_path_h1_prenorm_gelu_encoder_fused_qkv_fp32_v1_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "4fb2905f0178f98273f6fa911e5c412b4ba0508e74d515fc26122cc833dc7b9d",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "prenorm_gelu_encoder_layer",
+          "input_id": "fused_qkv_bias_aware",
+          "manifest_sha256": "c63b93325577c275722d5b0531fc08738cb45ce4b886396e72ee31c3d39310da",
+          "package_id": "exaone_path_h1_prenorm_gelu_encoder_fused_qkv_fp32_v1_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "H1:EXAONE-Path-2.0:prenorm_gelu_encoder_layer:fused_qkv_bias_aware",
+          "states_file_sha256": null,
+          "weights_file_sha256": "89d4b17a26b1bf8a914f192005de76b3647a1653be90d99fc7e6b6b345c618ea"
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "c1dc1d040fcac1ad8dc9fd34622eab66058e101f5ead18fc7f2f5526f1d11d5f",
+          "status": "PASS"
+        },
+        "package_id": "exaone_path_h1_prenorm_gelu_encoder_fused_qkv_fp32_v1_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": true
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": null,
+            "execution_rank": 11,
+            "model_layer_index": 11,
+            "module_path": "model_first_stg.blocks.11",
+            "stack": null
+          },
+          "middle": {
+            "axis_geometry": null,
+            "execution_rank": 6,
+            "model_layer_index": 6,
+            "module_path": "model_first_stg.blocks.6",
+            "stack": null
+          },
+          "shallow": {
+            "axis_geometry": null,
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "model_first_stg.blocks.0",
+            "stack": null
+          }
+        },
+        "source_id": "H1:EXAONE-Path-2.0:prenorm_gelu_encoder_layer:fused_qkv_bias_aware"
+      }
+    ]
+  },
+  "formal_input_status": "MATERIALIZED",
+  "formal_source_slots": [
+    "H1"
+  ],
+  "generator": "frozen_structural",
+  "case_id": "fused_qkv_bias_aware",
+  "input_kind": "real_slice",
+  "level": "l2",
+  "operation": "prenorm_gelu_encoder_layer_fused_qkv_bias_aware",
+  "parameters": {
+    "attention_mask_profile": "global",
+    "norm_eps": 1e-05,
+    "operation": "prenorm_gelu_encoder_layer_fused_qkv_bias_aware"
+  },
+  "public_proxy_only": true,
+  "recipe": {
+    "compatibility_instance": {
+      "observation_index": 0,
+      "package_id": "exaone_path_h1_prenorm_gelu_encoder_fused_qkv_layer0_fp32_v1",
+      "source_id": "H1:EXAONE-Path-2.0:prenorm_gelu_encoder_layer:fused_qkv_bias_aware"
+    },
+    "expected_observation_indices": [
+      0,
+      1,
+      2
+    ],
+    "fixture_role": "materialized_observation_bundle_v3",
+    "manifest": "manifest.json",
+    "operation": "prenorm_gelu_encoder_layer_fused_qkv_bias_aware",
+    "public_proxy": {
+      "dtype": "bfloat16",
+      "formal_scoring_allowed": false,
+      "generator": "frozen_structural",
+      "parameters": {
+        "attention_mask_profile": "global",
+        "batch_size": 2,
+        "head_dim": 16,
+        "heads": 4,
+        "hidden_size": 64,
+        "intermediate_size": 128,
+        "norm_eps": 1e-05,
+        "operation": "prenorm_gelu_encoder_layer_fused_qkv_bias_aware",
+        "seq_len": 16
+      },
+      "purpose": "ABI-only debug input; never used for formal baseline or scoring"
+    },
+    "source_packages": [
+      {
+        "asset_package": "exaone_path_h1_prenorm_gelu_encoder_fused_qkv_layer0_fp32_v1",
+        "eligible_layer_rank": 0,
+        "hook_boundary": "complete EXAONE Path stage-1 pre-norm encoder block: biased LayerNorm, fused biased QKV projection, global bidirectional attention, biased output projection and first residual add, then biased LayerNorm, exact-GELU biased feed-forward and second residual add; the layer-scales are frozen Identity",
+        "model_layer_index": 0,
+        "module_path": "model.model_first_stg.blocks[0]",
+        "package_id": "exaone_path_h1_prenorm_gelu_encoder_fused_qkv_layer0_fp32_v1",
+        "source_id": "H1:EXAONE-Path-2.0:prenorm_gelu_encoder_layer:fused_qkv_bias_aware"
+      },
+      {
+        "asset_package": "exaone_path_h1_prenorm_gelu_encoder_fused_qkv_layer6_fp32_v1",
+        "eligible_layer_rank": 6,
+        "hook_boundary": "complete EXAONE Path stage-1 pre-norm encoder block: biased LayerNorm, fused biased QKV projection, global bidirectional attention, biased output projection and first residual add, then biased LayerNorm, exact-GELU biased feed-forward and second residual add; the layer-scales are frozen Identity",
+        "model_layer_index": 6,
+        "module_path": "model.model_first_stg.blocks[6]",
+        "package_id": "exaone_path_h1_prenorm_gelu_encoder_fused_qkv_layer6_fp32_v1",
+        "source_id": "H1:EXAONE-Path-2.0:prenorm_gelu_encoder_layer:fused_qkv_bias_aware"
+      },
+      {
+        "asset_package": "exaone_path_h1_prenorm_gelu_encoder_fused_qkv_layer11_fp32_v1",
+        "eligible_layer_rank": 11,
+        "hook_boundary": "complete EXAONE Path stage-1 pre-norm encoder block: biased LayerNorm, fused biased QKV projection, global bidirectional attention, biased output projection and first residual add, then biased LayerNorm, exact-GELU biased feed-forward and second residual add; the layer-scales are frozen Identity",
+        "model_layer_index": 11,
+        "module_path": "model.model_first_stg.blocks[11]",
+        "package_id": "exaone_path_h1_prenorm_gelu_encoder_fused_qkv_layer11_fp32_v1",
+        "source_id": "H1:EXAONE-Path-2.0:prenorm_gelu_encoder_layer:fused_qkv_bias_aware"
+      }
+    ]
+  },
+  "reference_dtype": "bf16",
+  "runner": "frozen_structural_reference",
+  "score_weight": 1.0,
+  "source": "declared formal source packages use frozen L3 phase precision and real forward observations; the public proxy is ABI-only",
+  "track": ""
+}

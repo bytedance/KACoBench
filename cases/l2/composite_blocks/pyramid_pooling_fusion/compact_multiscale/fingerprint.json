@@ -1,0 +1,24 @@
+{
+  "case_id": "pyramid_pooling_fusion",
+  "family": "composite_blocks",
+  "input_id": "compact_multiscale",
+  "internal_depth_scoring_input_count": 1,
+  "packages": [
+    {
+      "activations_file_sha256": "74f81ba28b70f56e7caa490ebf8e3f2a88d9f27346c244cb1334880eba8e84b0",
+      "available_depth_roles": [
+        "shallow"
+      ],
+      "case_id": "pyramid_pooling_fusion",
+      "input_id": "compact_multiscale",
+      "manifest_sha256": "23d1da8828708fdcc9079d1d1f6ad7d52382662cbbc05448b27f101c47d498cd",
+      "package_id": "internimage_v3_pyramid_pooling_fusion_compact_multiscale_fp32_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "V3:InternImage-T:pyramid_pooling_fusion:compact_multiscale",
+      "states_file_sha256": null,
+      "weights_file_sha256": "b046113c3a651b09f0dbf85ddaf1a6255b985bfaab528688499f740a62158af3"
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 1
+}

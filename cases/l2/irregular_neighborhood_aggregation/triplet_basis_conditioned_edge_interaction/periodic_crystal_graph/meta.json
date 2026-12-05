@@ -1,0 +1,122 @@
+{
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "card_options": {
+    "parameter_provenance": "MatterGen trip_interaction ranks 0, 2 and 3 using checkpoint weights/scales and one legal iteration-900 denoiser state."
+  },
+  "problem_id": "triplet_basis_conditioned_edge_interaction",
+  "failure_score": 0.0,
+  "family": "irregular_neighborhood_aggregation",
+  "formal_input_panel": {
+    "aggregation_policy": "EQUAL_WEIGHT_DEPTH_THEN_EQUAL_WEIGHT_SOURCE",
+    "depth_selection_policy": "EXPLICIT_SHALLOW_MIDDLE_DEEP_FIRST_MIDDLE_LAST_NO_DUPLICATION",
+    "internal_depth_scoring_input_count": 3,
+    "materialized_source_slots": [
+      "C2"
+    ],
+    "panel_schema": "kaco_l2_formal_input_panel_v1",
+    "payload_contract": {
+      "activations.pt": "REQUIRED",
+      "states.pt": "REQUIRED_IFF_BOUNDARY_HAS_STATE",
+      "weights.pt": "REQUIRED_IFF_BOUNDARY_HAS_CHECKPOINT_PARAMETERS"
+    },
+    "schema": "kaco_l2_formal_input_panel_case_declaration_v1",
+    "selected_source_slots": [
+      "C2"
+    ],
+    "source_coverage_status": "MATERIALIZED",
+    "source_package_count": 1,
+    "source_packages": [
+      {
+        "asset_package": "mattergen_c2_triplet_basis_conditioned_edge_interaction_fp32_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "7ce4ffa70ccc350fea3e8445f7a131e28bbe582649db02c30447b3a57cb0febd",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "triplet_basis_conditioned_edge_interaction",
+          "input_id": "periodic_crystal_graph",
+          "manifest_sha256": "43a42437bdf94304b4df91fe36db97f17c5a43ea7f922f5e8faa17e2ea82461a",
+          "package_id": "mattergen_c2_triplet_basis_conditioned_edge_interaction_fp32_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "C2:microsoft-mattergen-base:triplet_basis_conditioned_edge_interaction",
+          "states_file_sha256": null,
+          "weights_file_sha256": "5931db64363539d48ecc6301aefc446d076dddb6d82250a975019c4e69984432"
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "06a0f3efb55065efa7fa524f2711f1a48382a56410b782142d868b1f9dffe5f6",
+          "status": "PASS"
+        },
+        "package_id": "mattergen_c2_triplet_basis_conditioned_edge_interaction_fp32_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": true
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": "periodic_crystal_graph",
+            "execution_rank": 3,
+            "model_layer_index": 3,
+            "module_path": "gemnet.int_blocks.3.trip_interaction",
+            "stack": null
+          },
+          "middle": {
+            "axis_geometry": "periodic_crystal_graph",
+            "execution_rank": 2,
+            "model_layer_index": 2,
+            "module_path": "gemnet.int_blocks.2.trip_interaction",
+            "stack": null
+          },
+          "shallow": {
+            "axis_geometry": "periodic_crystal_graph",
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "gemnet.int_blocks.0.trip_interaction",
+            "stack": null
+          }
+        },
+        "source_id": "C2:microsoft-mattergen-base:triplet_basis_conditioned_edge_interaction"
+      }
+    ]
+  },
+  "formal_input_status": "MATERIALIZED",
+  "generator": "frozen_structural",
+  "case_id": "periodic_crystal_graph",
+  "input_kind": "real_slice",
+  "level": "l2",
+  "operation": "triplet_basis_conditioned_edge_interaction",
+  "parameters": {
+    "hidden_size": 24,
+    "operation": "triplet_basis_conditioned_edge_interaction",
+    "seq_len": 8
+  },
+  "recipe": {
+    "fixture_role": "materialized_observation_bundle_v3",
+    "formal_input_kind": "materialized_real_forward",
+    "operation": "triplet_basis_conditioned_edge_interaction",
+    "public_proxy": {
+      "dtype": "float32",
+      "formal_scoring_allowed": false,
+      "generator": "frozen_structural",
+      "parameters": {
+        "hidden_size": 24,
+        "operation": "triplet_basis_conditioned_edge_interaction",
+        "seq_len": 8
+      },
+      "purpose": "ABI_DEBUG_ONLY"
+    }
+  },
+  "reference_dtype": "fp32",
+  "runner": "frozen_structural_reference",
+  "score_weight": 1.0,
+  "source": "MatterGen C2 iteration-900 first-corrector-entry GemNetTDenoiser.forward",
+  "track": ""
+}

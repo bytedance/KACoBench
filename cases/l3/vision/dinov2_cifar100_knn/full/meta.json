@@ -1,0 +1,93 @@
+{
+  "problem_id": "dinov2_cifar100_knn",
+  "case_id": "full",
+  "slot": "V4",
+  "level": "l3",
+  "family": "vision",
+  "input_kind": "real_checkpoint",
+  "quality_mode": "task_accuracy",
+  "metric_direction": "higher_is_better",
+  "runner": "frozen_image_embedding_reference",
+  "generator": null,
+  "seed": 20260820,
+  "reference_dtype": "fp32",
+  "parameters": {
+    "model_config": {
+      "config_id": "dinov2_giant",
+      "model_family": "dinov2",
+      "task": "frozen_image_knn",
+      "architecture": "Dinov2Model"
+    },
+    "phase": "embedding_forward",
+    "embedding_dim": 1536,
+    "batch_size": 1
+  },
+  "model_recipe": {
+    "model": "facebook/dinov2-giant",
+    "revision": "611a9d42f2335e0f921f1e313ad3c1b7178d206d",
+    "dtype": "fp32",
+    "trust_remote_code": false
+  },
+  "eval": {
+    "tasks": [
+      "cifar100_knn"
+    ],
+    "protocol": {
+      "processor": "exact AutoImageProcessor",
+      "embedding": "CLS last_hidden_state L2-normalized",
+      "knn_k": 20,
+      "temperature": 0.07,
+      "metric": "knn_top1_accuracy",
+      "carrier": "strict_json_sample_id_and_finite_embedding"
+    },
+    "dataset_asset": {
+      "dataset_key": "cifar100_knn",
+      "reference_bank": {
+        "input": {
+          "path": "cifar100_train_inputs.jsonl",
+          "rows": 7500
+        },
+        "reference": {
+          "path": "cifar100_train_references.jsonl",
+          "rows": 7500,
+          "evaluator_only": true
+        }
+      },
+      "scoring": {
+        "input": {
+          "path": "cifar100_test_inputs.jsonl",
+          "rows": 1000
+        },
+        "reference": {
+          "path": "cifar100_test_references.jsonl",
+          "rows": 1000,
+          "evaluator_only": true
+        }
+      }
+    },
+    "self_check_fixture": {
+      "kind": "dinov2",
+      "dataset_key": "cifar100_knn",
+      "max_examples": 100,
+      "bank_per_class": 5,
+      "source": "CIFAR-100 train: first 5 images per class as bank, next image as query",
+      "files": {
+        "inputs": "cifar100_train_inputs.jsonl",
+        "references": "cifar100_train_references.jsonl"
+      }
+    },
+    "final_panel": {
+      "final_panel_size": 8500,
+      "panel_selection_rule": "class-balanced source-order prefixes: 75 train-bank images and 10 test queries per each of 100 CIFAR-100 fine classes; k=20 bank semantics retained",
+      "panel_structure": {
+        "reference_bank_per_class": 75,
+        "reference_bank_total": 7500,
+        "scoring_per_class": 10,
+        "scoring_total": 1000
+      }
+    }
+  },
+  "failure_score": 0.0,
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "score_weight": 1.0
+}

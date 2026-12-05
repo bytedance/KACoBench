@@ -1,0 +1,26 @@
+{
+  "case_id": "projected_mha_prefill",
+  "family": "pairwise_interaction",
+  "input_id": "causal_sequence",
+  "internal_depth_scoring_input_count": 3,
+  "packages": [
+    {
+      "activations_file_sha256": "e0d8aa5e7613b700189faa38186d414a8d596620225a889a66765e913fd7f6c1",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "projected_mha_prefill",
+      "input_id": "causal_sequence",
+      "manifest_sha256": "e4f1ae3667041bc95cceeccdca5a6cc3247cb72647f1c165cccb2c7ff03ee0a0",
+      "package_id": "opt125m_t1_3_projected_mha_prefill_fp16_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "T1-3:facebook-opt-125m:separate-qkv-prefill",
+      "states_file_sha256": null,
+      "weights_file_sha256": "3f20ab7cbe5e1458724a6386f48bbb12efbaf3bf99e2fcbfbedb46bf3d991f69"
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 1
+}

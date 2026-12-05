@@ -1,0 +1,10 @@
+{
+  "repository": "ibm-nasa-geospatial/Prithvi-WxC-1.0-2300M",
+  "revision": "e2f62b3e19890f1a5e225bb123acb4b33df85ef8",
+  "scaler_files": [
+    "climatology/anomaly_variance_surface.nc",
+    "climatology/anomaly_variance_vertical.nc",
+    "climatology/musigma_surface.nc",
+    "climatology/musigma_vertical.nc"
+  ]
+}

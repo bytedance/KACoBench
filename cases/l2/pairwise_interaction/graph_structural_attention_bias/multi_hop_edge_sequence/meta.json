@@ -1,0 +1,121 @@
+{
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "problem_id": "graph_structural_attention_bias",
+  "failure_score": 0.0,
+  "family": "pairwise_interaction",
+  "formal_input_panel": {
+    "aggregation_policy": "EQUAL_WEIGHT_DEPTH_THEN_EQUAL_WEIGHT_SOURCE",
+    "depth_selection_policy": "EXPLICIT_SHALLOW_MIDDLE_DEEP_FIRST_MIDDLE_LAST_NO_DUPLICATION",
+    "internal_depth_scoring_input_count": 1,
+    "materialized_source_slots": [
+      "C1"
+    ],
+    "panel_schema": "kaco_l2_formal_input_panel_v1",
+    "payload_contract": {
+      "activations.pt": "REQUIRED",
+      "states.pt": "REQUIRED_IFF_BOUNDARY_HAS_STATE",
+      "weights.pt": "REQUIRED_IFF_BOUNDARY_HAS_CHECKPOINT_PARAMETERS"
+    },
+    "schema": "kaco_l2_formal_input_panel_case_declaration_v1",
+    "selected_source_slots": [
+      "C1"
+    ],
+    "source_coverage_status": "MATERIALIZED",
+    "source_package_count": 1,
+    "source_packages": [
+      {
+        "asset_package": "graphormer_structural_bias_real_graph_fp32_v1_panel_v1",
+        "available_depth_roles": [
+          "shallow"
+        ],
+        "depth_scoring_input_count": 1,
+        "fingerprint": {
+          "activations_file_sha256": "91eb6fc9f71a30343c8a92ef0cb54973d358a2ea58994b384e82552a8d191386",
+          "available_depth_roles": [
+            "shallow"
+          ],
+          "case_id": "graph_structural_attention_bias",
+          "input_id": "multi_hop_edge_sequence",
+          "manifest_sha256": "ec1f840c23aa335e924366e49be595cfa6aa1f5c23e509253fe30d2386cf3349",
+          "package_id": "graphormer_structural_bias_real_graph_fp32_v1_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "C1:Graphormer:graph_structural_attention_bias:real_pcqm4mv2",
+          "states_file_sha256": null,
+          "weights_file_sha256": "ccd3758ca0dae9f4459d52db5ec42c0c64b4140fbbc59d0994a3f16f6b35045b"
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "6dce661c211e455d85eb4fe1964706c84df355f341e102512f0aba63a8adadee",
+          "status": "PASS"
+        },
+        "package_id": "graphormer_structural_bias_real_graph_fp32_v1_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": true
+        },
+        "selected_modules": {
+          "shallow": {
+            "axis_geometry": null,
+            "execution_rank": 0,
+            "model_layer_index": null,
+            "module_path": "encoder.graph_encoder.graph_attn_bias",
+            "stack": null
+          }
+        },
+        "source_id": "C1:Graphormer:graph_structural_attention_bias:real_pcqm4mv2"
+      }
+    ]
+  },
+  "formal_input_status": "MATERIALIZED",
+  "generator": "frozen_pairwise",
+  "case_id": "multi_hop_edge_sequence",
+  "input_kind": "real_slice",
+  "level": "l2",
+  "operation": "graph_structural_attention_bias",
+  "parameters": {
+    "operation": "graph_structural_attention_bias"
+  },
+  "recipe": {
+    "compatibility_instance": {
+      "observation_index": 0,
+      "package_id": "graphormer_structural_bias_real_graph_fp32_v1",
+      "source_id": "C1:Graphormer:graph_structural_attention_bias:real_pcqm4mv2"
+    },
+    "expected_observation_indices": [
+      0,
+      1,
+      2
+    ],
+    "fixture_role": "materialized_observation_bundle_v3",
+    "manifest": "manifest.json",
+    "operation": "graph_structural_attention_bias",
+    "public_proxy": {
+      "dtype": "bfloat16",
+      "formal_scoring_allowed": false,
+      "generator": "frozen_pairwise",
+      "parameters": {
+        "heads": 4,
+        "operation": "graph_structural_attention_bias",
+        "seq_len": 12
+      },
+      "purpose": "ABI_DEBUG_ONLY"
+    },
+    "schema": "kaco_l2_materialized_observation_v3",
+    "source_packages": [
+      {
+        "asset_package": "graphormer_structural_bias_real_graph_fp32_v1",
+        "eligible_layer_rank": 0,
+        "hook_boundary": "official GraphAttnBias over one real PCQM4Mv2 graph: collator-encoded spatial distance, complete multi-hop edge sequence and graph-token virtual distance",
+        "model_layer_index": null,
+        "module_path": "encoder.graph_encoder.graph_attn_bias",
+        "package_id": "graphormer_structural_bias_real_graph_fp32_v1",
+        "source_id": "C1:Graphormer:graph_structural_attention_bias:real_pcqm4mv2"
+      }
+    ]
+  },
+  "reference_dtype": "fp32",
+  "runner": "frozen_pairwise_reference",
+  "score_weight": 1.0,
+  "source": "C1 Graphormer real PCQM4Mv2 forward; complete frozen L3 phase FP32 precision context",
+  "track": ""
+}

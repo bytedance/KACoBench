@@ -1,0 +1,114 @@
+{
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "problem_id": "projected_deformable_sampling_module",
+  "failure_score": 0.0,
+  "family": "regular_neighborhood_mixing",
+  "formal_input_panel": {
+    "aggregation_policy": "EQUAL_WEIGHT_DEPTH_THEN_EQUAL_WEIGHT_SOURCE",
+    "depth_selection_policy": "EXPLICIT_SHALLOW_MIDDLE_DEEP_FIRST_MIDDLE_LAST_NO_DUPLICATION",
+    "internal_depth_scoring_input_count": 3,
+    "materialized_source_slots": [
+      "V3"
+    ],
+    "panel_schema": "kaco_l2_formal_input_panel_v1",
+    "payload_contract": {
+      "activations.pt": "REQUIRED",
+      "states.pt": "REQUIRED_IFF_BOUNDARY_HAS_STATE",
+      "weights.pt": "REQUIRED_IFF_BOUNDARY_HAS_CHECKPOINT_PARAMETERS"
+    },
+    "schema": "kaco_l2_formal_input_panel_case_declaration_v1",
+    "selected_source_slots": [
+      "V3"
+    ],
+    "source_coverage_status": "MATERIALIZED",
+    "source_package_count": 1,
+    "source_packages": [
+      {
+        "asset_package": "internimage_v3_projected_deformable_sampling_module_dynamic_offset_grid_fp32_v1_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "323c10ff18382d7510dac4528c5097e387c0efd752f88bcfd4cf0deee007bec1",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "projected_deformable_sampling_module",
+          "input_id": "dynamic_offset_grid",
+          "manifest_sha256": "cacc48872b58a30aba55e119149629cf720b147ce576d327efb653b1bbe7c709",
+          "package_id": "internimage_v3_projected_deformable_sampling_module_dynamic_offset_grid_fp32_v1_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "V3:InternImage-T:projected_deformable_sampling_module:dynamic_offset_grid",
+          "states_file_sha256": null,
+          "weights_file_sha256": "302ffff840ac0f675b6d08e6026df811ab524ae8f8a91cf1d1840adeb45d59b8"
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "a7781dc3e9130ddb52712527901aeddb3a537009ff670d9a3beddde40dcf27b9",
+          "status": "PASS"
+        },
+        "package_id": "internimage_v3_projected_deformable_sampling_module_dynamic_offset_grid_fp32_v1_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": true
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": null,
+            "execution_rank": 29,
+            "model_layer_index": 29,
+            "module_path": "backbone.levels.3.blocks.3.dcn",
+            "stack": "encoder"
+          },
+          "middle": {
+            "axis_geometry": null,
+            "execution_rank": 15,
+            "model_layer_index": 15,
+            "module_path": "backbone.levels.2.blocks.7.dcn",
+            "stack": "encoder"
+          },
+          "shallow": {
+            "axis_geometry": null,
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "backbone.levels.0.blocks.0.dcn",
+            "stack": "encoder"
+          }
+        },
+        "source_id": "V3:InternImage-T:projected_deformable_sampling_module:dynamic_offset_grid"
+      }
+    ]
+  },
+  "formal_input_status": "MATERIALIZED",
+  "generator": "frozen_structural",
+  "case_id": "dynamic_offset_grid",
+  "input_kind": "random",
+  "level": "l2",
+  "operation": "projected_deformable_sampling_module",
+  "parameters": {
+    "batch_size": 2,
+    "channels": 24,
+    "dilation": 1,
+    "height": 12,
+    "hidden_size": 24,
+    "kernel_size": 3,
+    "norm_eps": 1e-06,
+    "num_groups": 4,
+    "offset_scale": 1.0,
+    "operation": "projected_deformable_sampling_module",
+    "padding": 1,
+    "stride": 1,
+    "width": 12
+  },
+  "reference_dtype": "fp32",
+  "runner": "frozen_structural_reference",
+  "score_weight": 1.0,
+  "seed": 2801,
+  "source": "generated_tensor",
+  "track": ""
+}

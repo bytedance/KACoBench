@@ -1,0 +1,282 @@
+{
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "problem_id": "multi_head_decode",
+  "failure_score": 0.0,
+  "family": "pairwise_interaction",
+  "formal_input_panel": {
+    "aggregation_policy": "EQUAL_WEIGHT_DEPTH_THEN_EQUAL_WEIGHT_SOURCE",
+    "depth_selection_policy": "EXPLICIT_SHALLOW_MIDDLE_DEEP_FIRST_MIDDLE_LAST_NO_DUPLICATION",
+    "internal_depth_scoring_input_count": 9,
+    "materialized_source_slots": [
+      "A1",
+      "T3-2",
+      "V1"
+    ],
+    "panel_schema": "kaco_l2_formal_input_panel_v1",
+    "payload_contract": {
+      "activations.pt": "REQUIRED",
+      "states.pt": "REQUIRED_IFF_BOUNDARY_HAS_STATE",
+      "weights.pt": "REQUIRED_IFF_BOUNDARY_HAS_CHECKPOINT_PARAMETERS"
+    },
+    "schema": "kaco_l2_formal_input_panel_case_declaration_v1",
+    "selected_source_slots": [
+      "A1",
+      "T3-2",
+      "V1"
+    ],
+    "source_coverage_status": "MATERIALIZED",
+    "source_package_count": 3,
+    "source_packages": [
+      {
+        "asset_package": "whisper_a1_multi_head_decode_long_kv_fp16_v1_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "1d803e1e16af3174b0f0da75e906464b9628934546c94d0dda7b3d0d13888a21",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "multi_head_decode",
+          "input_id": "long_kv",
+          "manifest_sha256": "97f0bd9d2d24e85cd9ab51a4a5f15307647de0bcb268678d809d7f3ef1d142c6",
+          "package_id": "whisper_a1_multi_head_decode_long_kv_fp16_v1_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "A1:Whisper-large-v3:multi_head_decode:long_kv",
+          "states_file_sha256": null,
+          "weights_file_sha256": null
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "760270b02a15b17a49672a422232cb93a37fca89e3096681cb582a97019ae86e",
+          "status": "PASS"
+        },
+        "package_id": "whisper_a1_multi_head_decode_long_kv_fp16_v1_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": false
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": null,
+            "execution_rank": 31,
+            "model_layer_index": 31,
+            "module_path": "model.model.decoder.layers.31.self_attn",
+            "stack": "decoder"
+          },
+          "middle": {
+            "axis_geometry": null,
+            "execution_rank": 16,
+            "model_layer_index": 16,
+            "module_path": "model.model.decoder.layers.16.self_attn",
+            "stack": "decoder"
+          },
+          "shallow": {
+            "axis_geometry": null,
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "model.model.decoder.layers.0.self_attn",
+            "stack": "decoder"
+          }
+        },
+        "source_id": "A1:Whisper-large-v3:multi_head_decode:long_kv"
+      },
+      {
+        "asset_package": "qwen18_multi_head_decode_long_bf16_v1_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "7414a7fb424beff085bbf1bbb42a4989d50636112db08ad4a0c2b9abf41821db",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "multi_head_decode",
+          "input_id": "long_kv",
+          "manifest_sha256": "b7db4eb4b1ffe1f0c4388323cf2bb472a49d3eb06b7e4781d68ab981716a3a11",
+          "package_id": "qwen18_multi_head_decode_long_bf16_v1_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "T3-2:Qwen-Qwen-1_8B:multi_head_decode_long",
+          "states_file_sha256": null,
+          "weights_file_sha256": null
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "bae214df5c5b5a98bd4593f3910160a01ee796464f1b770e6624b1aae00c7d4b",
+          "status": "PASS"
+        },
+        "package_id": "qwen18_multi_head_decode_long_bf16_v1_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": false
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": null,
+            "execution_rank": 23,
+            "model_layer_index": 23,
+            "module_path": "transformer.h.23.attn",
+            "stack": "decoder"
+          },
+          "middle": {
+            "axis_geometry": null,
+            "execution_rank": 12,
+            "model_layer_index": 12,
+            "module_path": "transformer.h.12.attn",
+            "stack": "decoder"
+          },
+          "shallow": {
+            "axis_geometry": null,
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "transformer.h.0.attn",
+            "stack": "decoder"
+          }
+        },
+        "source_id": "T3-2:Qwen-Qwen-1_8B:multi_head_decode_long"
+      },
+      {
+        "asset_package": "deepseek_vl_v1_multi_head_decode_long_bf16_v1_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "e9d8119192c7fae0863b71a6bbf992b0818a1ad91cdb469d0f4c97a9a7ef061e",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "multi_head_decode",
+          "input_id": "long_kv",
+          "manifest_sha256": "31f780135d590d226a844fe01db639157df12b8d552f662e7559edb4390ef1d1",
+          "package_id": "deepseek_vl_v1_multi_head_decode_long_bf16_v1_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "V1:deepseek-ai-deepseek-vl-1.3b-base:multi_head_decode_long",
+          "states_file_sha256": null,
+          "weights_file_sha256": null
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "05c84f2b3068c24d47c9c334d2b07642057846f355716c951149cea13736df40",
+          "status": "PASS"
+        },
+        "package_id": "deepseek_vl_v1_multi_head_decode_long_bf16_v1_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": false
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": null,
+            "execution_rank": 23,
+            "model_layer_index": 23,
+            "module_path": "language_model.model.layers.23.self_attn",
+            "stack": "decoder"
+          },
+          "middle": {
+            "axis_geometry": null,
+            "execution_rank": 12,
+            "model_layer_index": 12,
+            "module_path": "language_model.model.layers.12.self_attn",
+            "stack": "decoder"
+          },
+          "shallow": {
+            "axis_geometry": null,
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "language_model.model.layers.0.self_attn",
+            "stack": "decoder"
+          }
+        },
+        "source_id": "V1:deepseek-ai-deepseek-vl-1.3b-base:multi_head_decode_long"
+      }
+    ]
+  },
+  "formal_input_status": "MATERIALIZED",
+  "generator": "toy_attention",
+  "case_id": "long_kv",
+  "input_kind": "real_slice",
+  "level": "l2",
+  "operation": "decode_attention",
+  "parameters": {
+    "operation": "decode_attention"
+  },
+  "recipe": {
+    "compatibility_instance": {
+      "observation_index": 0,
+      "package_id": "qwen18_multi_head_decode_long_layer12_bf16_v1",
+      "source_id": "T3-2:Qwen-Qwen-1_8B:multi_head_decode_long"
+    },
+    "expected_observation_indices": [
+      0,
+      1,
+      2
+    ],
+    "fixture_role": "materialized_observation_bundle_v3",
+    "manifest": "manifest.json",
+    "operation": "decode_attention",
+    "public_proxy": {
+      "dtype": "bfloat16",
+      "formal_scoring_allowed": false,
+      "generator": "toy_attention",
+      "parameters": {
+        "batch_size": 1,
+        "head_dim": 32,
+        "heads": 4,
+        "kv_heads": 4,
+        "kv_len": 512,
+        "operation": "decode_attention",
+        "q_len": 1
+      },
+      "purpose": "ABI-only debug input; never used for formal baseline or scoring"
+    },
+    "source_packages": [
+      {
+        "asset_package": "qwen18_multi_head_decode_long_layer0_bf16_v1",
+        "eligible_layer_rank": 0,
+        "hook_boundary": "post-RoPE Q/K and projected V at the exact SDPA call; context ends before head merge and c_proj",
+        "model_layer_index": 0,
+        "module_path": "transformer.h.0.attn",
+        "package_id": "qwen18_multi_head_decode_long_layer0_bf16_v1",
+        "source_id": "T3-2:Qwen-Qwen-1_8B:multi_head_decode_long"
+      },
+      {
+        "asset_package": "qwen18_multi_head_decode_long_layer12_bf16_v1",
+        "eligible_layer_rank": 12,
+        "hook_boundary": "post-RoPE Q/K and projected V at the exact SDPA call; context ends before head merge and c_proj",
+        "model_layer_index": 12,
+        "module_path": "transformer.h.12.attn",
+        "package_id": "qwen18_multi_head_decode_long_layer12_bf16_v1",
+        "source_id": "T3-2:Qwen-Qwen-1_8B:multi_head_decode_long"
+      },
+      {
+        "asset_package": "qwen18_multi_head_decode_long_layer23_bf16_v1",
+        "eligible_layer_rank": 23,
+        "hook_boundary": "post-RoPE Q/K and projected V at the exact SDPA call; context ends before head merge and c_proj",
+        "model_layer_index": 23,
+        "module_path": "transformer.h.23.attn",
+        "package_id": "qwen18_multi_head_decode_long_layer23_bf16_v1",
+        "source_id": "T3-2:Qwen-Qwen-1_8B:multi_head_decode_long"
+      }
+    ]
+  },
+  "reference_dtype": "bf16",
+  "runner": "attention_kv_reference",
+  "score_weight": 1.0,
+  "source": "selected L3 real-forward prepared-Q/K/V materialized packages",
+  "track": ""
+}

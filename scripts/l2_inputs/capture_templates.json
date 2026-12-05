@@ -1,0 +1,756 @@
+{
+  "records": [
+    {
+      "family": "composite_blocks",
+      "package_id": "dinov2_v4_layerscale_swiglu_encoder_block_vision_sequence_fp32_v1_panel_v1",
+      "precision_context": {
+        "activation_directions": {
+          "boundary_inputs": {
+            "tensor_dtypes": {
+              "x": "float32"
+            }
+          }
+        },
+        "autocast": {
+          "device_type": "cuda",
+          "dtype": null,
+          "enabled": false
+        },
+        "schema": "kaco_l2_phase_precision_context_v1",
+        "tensor_dtypes": {
+          "activations": {
+            "x": "float32"
+          },
+          "weights": {
+            "attn_out": "float32",
+            "attn_out_bias": "float32",
+            "branch_scales": "float32",
+            "ff_in": "float32",
+            "ff_in_bias": "float32",
+            "ff_out": "float32",
+            "ff_out_bias": "float32",
+            "norm_biases": "float32",
+            "norm_weights": "float32",
+            "qkv_bias": "float32",
+            "qkv_weight": "float32"
+          }
+        }
+      },
+      "source_id": "V4:DINOv2-Giant:layerscale_swiglu_encoder_block"
+    },
+    {
+      "family": "composite_blocks",
+      "package_id": "bge_t6_postnorm_gelu_encoder_masked_batched_fp32_v1_panel_v1",
+      "source_id": "T6:BGE-reranker-large:postnorm_gelu_encoder_layer:masked_batched_separate_qkv"
+    },
+    {
+      "family": "composite_blocks",
+      "package_id": "dnabert_b1_postnorm_gelu_encoder_single_sequence_fp32_v1_panel_v1",
+      "precision_context": {
+        "activation_directions": {
+          "boundary_inputs": {
+            "tensor_dtypes": {
+              "additive_bias": "float32",
+              "x": "float32"
+            }
+          }
+        },
+        "autocast": {
+          "device_type": "cuda",
+          "dtype": null,
+          "enabled": false
+        },
+        "schema": "kaco_l2_phase_precision_context_v1",
+        "tensor_dtypes": {
+          "activations": {
+            "additive_bias": "float32",
+            "x": "float32"
+          },
+          "weights": {
+            "attn_out": "float32",
+            "attn_out_bias": "float32",
+            "ff_in": "float32",
+            "ff_in_bias": "float32",
+            "ff_out": "float32",
+            "ff_out_bias": "float32",
+            "k_bias": "float32",
+            "k_weight": "float32",
+            "norm_biases": "float32",
+            "norm_weights": "float32",
+            "q_bias": "float32",
+            "q_weight": "float32",
+            "v_bias": "float32",
+            "v_weight": "float32"
+          }
+        }
+      },
+      "source_id": "B1:DNA_bert_3:postnorm_gelu_encoder_layer:single_sequence_separate_qkv"
+    },
+    {
+      "family": "composite_blocks",
+      "package_id": "yolox_split_transform_merge_block_four_bottleneck_stage_fp32_v1_panel_v1",
+      "precision_context": {
+        "activation_directions": {
+          "boundary_inputs": {
+            "tensor_dtypes": {
+              "lateral": "float32"
+            }
+          }
+        },
+        "autocast": {
+          "device_type": "cuda",
+          "dtype": null,
+          "enabled": false
+        },
+        "schema": "kaco_l2_phase_precision_context_v1",
+        "tensor_dtypes": {
+          "activations": {
+            "lateral": "float32"
+          },
+          "weights": {
+            "bottleneck_in": "float32",
+            "bottleneck_in_bn_bias": "float32",
+            "bottleneck_in_bn_mean": "float32",
+            "bottleneck_in_bn_var": "float32",
+            "bottleneck_in_bn_weight": "float32",
+            "bottleneck_out": "float32",
+            "bottleneck_out_bn_bias": "float32",
+            "bottleneck_out_bn_mean": "float32",
+            "bottleneck_out_bn_var": "float32",
+            "bottleneck_out_bn_weight": "float32",
+            "bypass_bn_bias": "float32",
+            "bypass_bn_mean": "float32",
+            "bypass_bn_var": "float32",
+            "bypass_bn_weight": "float32",
+            "bypass_weight": "float32",
+            "main_bn_bias": "float32",
+            "main_bn_mean": "float32",
+            "main_bn_var": "float32",
+            "main_bn_weight": "float32",
+            "main_weight": "float32",
+            "merge_bn_bias": "float32",
+            "merge_bn_mean": "float32",
+            "merge_bn_var": "float32",
+            "merge_bn_weight": "float32",
+            "merge_weight": "float32"
+          }
+        }
+      },
+      "source_id": "V2:YOLOX-X:split_transform_merge_block:four_bottleneck_stage"
+    },
+    {
+      "family": "composite_blocks",
+      "package_id": "yolox_split_transform_merge_block_twelve_bottleneck_stage_fp32_v1_panel_v1",
+      "precision_context": {
+        "activation_directions": {
+          "boundary_inputs": {
+            "tensor_dtypes": {
+              "lateral": "float32"
+            }
+          }
+        },
+        "autocast": {
+          "device_type": "cuda",
+          "dtype": null,
+          "enabled": false
+        },
+        "schema": "kaco_l2_phase_precision_context_v1",
+        "tensor_dtypes": {
+          "activations": {
+            "lateral": "float32"
+          },
+          "weights": {
+            "bottleneck_in": "float32",
+            "bottleneck_in_bn_bias": "float32",
+            "bottleneck_in_bn_mean": "float32",
+            "bottleneck_in_bn_var": "float32",
+            "bottleneck_in_bn_weight": "float32",
+            "bottleneck_out": "float32",
+            "bottleneck_out_bn_bias": "float32",
+            "bottleneck_out_bn_mean": "float32",
+            "bottleneck_out_bn_var": "float32",
+            "bottleneck_out_bn_weight": "float32",
+            "bypass_bn_bias": "float32",
+            "bypass_bn_mean": "float32",
+            "bypass_bn_var": "float32",
+            "bypass_bn_weight": "float32",
+            "bypass_weight": "float32",
+            "main_bn_bias": "float32",
+            "main_bn_mean": "float32",
+            "main_bn_var": "float32",
+            "main_bn_weight": "float32",
+            "main_weight": "float32",
+            "merge_bn_bias": "float32",
+            "merge_bn_mean": "float32",
+            "merge_bn_var": "float32",
+            "merge_bn_weight": "float32",
+            "merge_weight": "float32"
+          }
+        }
+      },
+      "source_id": "V2:YOLOX-X:split_transform_merge_block:twelve_bottleneck_stage"
+    },
+    {
+      "family": "composite_blocks",
+      "package_id": "yolox_upsample_concat_fusion_four_bottleneck_pyramid_fp32_v1_panel_v1",
+      "precision_context": {
+        "activation_directions": {
+          "boundary_inputs": {
+            "tensor_dtypes": {
+              "lateral": "float32",
+              "upper": "float32"
+            }
+          }
+        },
+        "autocast": {
+          "device_type": "cuda",
+          "dtype": null,
+          "enabled": false
+        },
+        "schema": "kaco_l2_phase_precision_context_v1",
+        "tensor_dtypes": {
+          "activations": {
+            "lateral": "float32",
+            "upper": "float32"
+          },
+          "weights": {
+            "bottleneck_in": "float32",
+            "bottleneck_in_bn_bias": "float32",
+            "bottleneck_in_bn_mean": "float32",
+            "bottleneck_in_bn_var": "float32",
+            "bottleneck_in_bn_weight": "float32",
+            "bottleneck_out": "float32",
+            "bottleneck_out_bn_bias": "float32",
+            "bottleneck_out_bn_mean": "float32",
+            "bottleneck_out_bn_var": "float32",
+            "bottleneck_out_bn_weight": "float32",
+            "bypass_bn_bias": "float32",
+            "bypass_bn_mean": "float32",
+            "bypass_bn_var": "float32",
+            "bypass_bn_weight": "float32",
+            "bypass_weight": "float32",
+            "main_bn_bias": "float32",
+            "main_bn_mean": "float32",
+            "main_bn_var": "float32",
+            "main_bn_weight": "float32",
+            "main_weight": "float32",
+            "merge_bn_bias": "float32",
+            "merge_bn_mean": "float32",
+            "merge_bn_var": "float32",
+            "merge_bn_weight": "float32",
+            "merge_weight": "float32",
+            "upper_projection": "float32",
+            "upper_projection_bn_bias": "float32",
+            "upper_projection_bn_mean": "float32",
+            "upper_projection_bn_var": "float32",
+            "upper_projection_bn_weight": "float32"
+          }
+        }
+      },
+      "source_id": "V2:YOLOX-X:upsample_concat_fusion:four_bottleneck_pyramid"
+    },
+    {
+      "family": "pairwise_interaction",
+      "package_id": "dnabert_module_bidirectional_mha_postnorm_source_fp32_v2_panel_v1",
+      "precision_context": {
+        "activation_directions": {
+          "boundary_inputs": {
+            "tensor_dtypes": {
+              "additive_bias": "float32",
+              "hidden": "float32"
+            }
+          }
+        },
+        "autocast": {
+          "device_type": "cuda",
+          "dtype": null,
+          "enabled": false
+        },
+        "schema": "kaco_l2_phase_precision_context_v1",
+        "tensor_dtypes": {
+          "activations": {
+            "additive_bias": "float32",
+            "hidden": "float32"
+          },
+          "weights": {
+            "k_bias": "float32",
+            "k_weight": "float32",
+            "out_bias": "float32",
+            "out_weight": "float32",
+            "q_bias": "float32",
+            "q_weight": "float32",
+            "v_bias": "float32",
+            "v_weight": "float32"
+          }
+        }
+      },
+      "source_id": "B1:DNA_bert_3:bidirectional_mha:separate_qkv"
+    },
+    {
+      "family": "pairwise_interaction",
+      "package_id": "bge_t6_module_bidirectional_mha_postnorm_source_fp32_v1_panel_v1",
+      "source_id": "T6:BGE-reranker-large:bidirectional_mha:separate_qkv"
+    },
+    {
+      "family": "pairwise_interaction",
+      "package_id": "dnabert_core_bidirectional_self_attention_plain_encode_fp32_v2_panel_v1",
+      "precision_context": {
+        "activation_directions": {
+          "boundary_inputs": {
+            "tensor_dtypes": {
+              "additive_bias": "float32",
+              "k": "float32",
+              "q": "float32",
+              "v": "float32"
+            }
+          }
+        },
+        "autocast": {
+          "device_type": "cuda",
+          "dtype": null,
+          "enabled": false
+        },
+        "schema": "kaco_l2_phase_precision_context_v1",
+        "tensor_dtypes": {
+          "activations": {
+            "additive_bias": "float32",
+            "k": "float32",
+            "q": "float32",
+            "v": "float32"
+          }
+        }
+      },
+      "source_id": "B1:DNA_bert_3:bidirectional_self_attention:plain"
+    },
+    {
+      "family": "pairwise_interaction",
+      "package_id": "bge_t6_core_bidirectional_self_attention_plain_encode_fp32_v1_panel_v1",
+      "source_id": "T6:BGE-reranker-large:bidirectional_self_attention:plain"
+    },
+    {
+      "family": "pairwise_interaction",
+      "package_id": "dinov2_v4_bidirectional_self_attention_plain_encode_fp32_v1_panel_v1",
+      "precision_context": {
+        "activation_directions": {
+          "boundary_inputs": {
+            "tensor_dtypes": {
+              "additive_bias": "float32",
+              "k": "float32",
+              "q": "float32",
+              "v": "float32"
+            }
+          }
+        },
+        "autocast": {
+          "device_type": "cuda",
+          "dtype": null,
+          "enabled": false
+        },
+        "schema": "kaco_l2_phase_precision_context_v1",
+        "tensor_dtypes": {
+          "activations": {
+            "additive_bias": "float32",
+            "k": "float32",
+            "q": "float32",
+            "v": "float32"
+          }
+        }
+      },
+      "source_id": "V4:DINOv2-Giant:bidirectional_self_attention:global"
+    },
+    {
+      "family": "pairwise_interaction",
+      "package_id": "qwen18_multi_head_decode_long_bf16_v1_panel_v1",
+      "source_id": "T3-2:Qwen-Qwen-1_8B:multi_head_decode_long"
+    },
+    {
+      "family": "pairwise_interaction",
+      "package_id": "qwen18_multi_head_decode_short_bf16_v1_panel_v1",
+      "source_id": "T3-2:Qwen-Qwen-1_8B:multi_head_decode_short"
+    },
+    {
+      "family": "pairwise_interaction",
+      "package_id": "qwen18_multi_head_prefill_bf16_v1_panel_v1",
+      "source_id": "T3-2:Qwen-Qwen-1_8B:multi_head_prefill"
+    },
+    {
+      "family": "pairwise_interaction",
+      "package_id": "dinov2_v4_prenorm_bidirectional_mha_layerscale_vision_encoder_hidden_fp32_v1_panel_v1",
+      "precision_context": {
+        "activation_directions": {
+          "boundary_inputs": {
+            "tensor_dtypes": {
+              "additive_bias": "float32",
+              "hidden": "float32"
+            }
+          }
+        },
+        "autocast": {
+          "device_type": "cuda",
+          "dtype": null,
+          "enabled": false
+        },
+        "schema": "kaco_l2_phase_precision_context_v1",
+        "tensor_dtypes": {
+          "activations": {
+            "additive_bias": "float32",
+            "hidden": "float32"
+          },
+          "weights": {
+            "branch_scale": "float32",
+            "norm_bias": "float32",
+            "norm_weight": "float32",
+            "out_bias": "float32",
+            "out_weight": "float32",
+            "qkv_bias": "float32",
+            "qkv_weight": "float32"
+          }
+        }
+      },
+      "source_id": "V4:DINOv2-Giant:prenorm_bidirectional_mha_layerscale"
+    },
+    {
+      "family": "pairwise_interaction",
+      "package_id": "kosmos2_projected_innernorm_causal_mha_decode_cache_update_fp32_v1_panel_v1",
+      "precision_context": {
+        "activation_directions": {
+          "boundary_inputs": {
+            "tensor_dtypes": {
+              "hidden": "float32"
+            }
+          }
+        },
+        "autocast": {
+          "device_type": "cuda",
+          "dtype": null,
+          "enabled": false
+        },
+        "schema": "kaco_l2_phase_precision_context_v1",
+        "tensor_dtypes": {
+          "activations": {
+            "hidden": "float32"
+          },
+          "states": {
+            "prior_k": "float32",
+            "prior_v": "float32"
+          },
+          "weights": {
+            "inner_norm_bias": "float32",
+            "inner_norm_weight": "float32",
+            "k_bias": "float32",
+            "k_weight": "float32",
+            "out_bias": "float32",
+            "out_weight": "float32",
+            "q_bias": "float32",
+            "q_weight": "float32",
+            "v_bias": "float32",
+            "v_weight": "float32"
+          }
+        }
+      },
+      "source_id": "M1-2:Kosmos-2:projected_innernorm_causal_mha_decode"
+    },
+    {
+      "family": "pairwise_interaction",
+      "package_id": "kosmos2_projected_innernorm_causal_mha_prefill_causal_sequence_fp32_v1_panel_v1",
+      "precision_context": {
+        "activation_directions": {
+          "boundary_inputs": {
+            "tensor_dtypes": {
+              "hidden": "float32"
+            }
+          }
+        },
+        "autocast": {
+          "device_type": "cuda",
+          "dtype": null,
+          "enabled": false
+        },
+        "schema": "kaco_l2_phase_precision_context_v1",
+        "tensor_dtypes": {
+          "activations": {
+            "hidden": "float32"
+          },
+          "states": {
+            "prior_k": "float32",
+            "prior_v": "float32"
+          },
+          "weights": {
+            "inner_norm_bias": "float32",
+            "inner_norm_weight": "float32",
+            "k_bias": "float32",
+            "k_weight": "float32",
+            "out_bias": "float32",
+            "out_weight": "float32",
+            "q_bias": "float32",
+            "q_weight": "float32",
+            "v_bias": "float32",
+            "v_weight": "float32"
+          }
+        }
+      },
+      "source_id": "M1-2:Kosmos-2:projected_innernorm_causal_mha_prefill"
+    },
+    {
+      "family": "pairwise_interaction",
+      "package_id": "exaone4_projected_qknorm_gqa_decode_single_token_normalized_heads_bf16_v1_panel_v1",
+      "precision_context": {
+        "activation_directions": {
+          "boundary_inputs": {
+            "tensor_dtypes": {
+              "hidden": "bfloat16",
+              "rope_cos": "bfloat16",
+              "rope_sin": "bfloat16"
+            }
+          }
+        },
+        "autocast": {
+          "device_type": "cuda",
+          "dtype": null,
+          "enabled": false
+        },
+        "schema": "kaco_l2_phase_precision_context_v1",
+        "tensor_dtypes": {
+          "activations": {
+            "hidden": "bfloat16",
+            "rope_cos": "bfloat16",
+            "rope_sin": "bfloat16"
+          },
+          "states": {
+            "prior_k": "bfloat16",
+            "prior_v": "bfloat16"
+          },
+          "weights": {
+            "branch_norm_weight": "bfloat16",
+            "k_norm_weight": "bfloat16",
+            "k_weight": "bfloat16",
+            "o_weight": "bfloat16",
+            "q_norm_weight": "bfloat16",
+            "q_weight": "bfloat16",
+            "v_weight": "bfloat16"
+          }
+        }
+      },
+      "source_id": "T4-1:exaone-4.0-1.2b:projected_qknorm_gqa_decode"
+    },
+    {
+      "family": "pairwise_interaction",
+      "package_id": "exaone4_projected_qknorm_gqa_prefill_normalized_heads_bf16_v1_panel_v1",
+      "precision_context": {
+        "activation_directions": {
+          "boundary_inputs": {
+            "tensor_dtypes": {
+              "hidden": "bfloat16",
+              "rope_cos": "bfloat16",
+              "rope_sin": "bfloat16"
+            }
+          }
+        },
+        "autocast": {
+          "device_type": "cuda",
+          "dtype": null,
+          "enabled": false
+        },
+        "schema": "kaco_l2_phase_precision_context_v1",
+        "tensor_dtypes": {
+          "activations": {
+            "hidden": "bfloat16",
+            "rope_cos": "bfloat16",
+            "rope_sin": "bfloat16"
+          },
+          "weights": {
+            "branch_norm_weight": "bfloat16",
+            "k_norm_weight": "bfloat16",
+            "k_weight": "bfloat16",
+            "o_weight": "bfloat16",
+            "q_norm_weight": "bfloat16",
+            "q_weight": "bfloat16",
+            "v_weight": "bfloat16"
+          }
+        }
+      },
+      "source_id": "T4-1:exaone-4.0-1.2b:projected_qknorm_gqa_prefill"
+    },
+    {
+      "family": "pairwise_interaction",
+      "package_id": "mistral7b_t4_2_projected_rope_gqa_decode_cache_update_separate_qkv_gqa_bf16_v1_panel_v1",
+      "precision_context": {
+        "activation_directions": {
+          "boundary_inputs": {
+            "tensor_dtypes": {
+              "hidden": "bfloat16",
+              "rope_cos": "bfloat16",
+              "rope_sin": "bfloat16"
+            }
+          }
+        },
+        "autocast": {
+          "device_type": "cuda",
+          "dtype": null,
+          "enabled": false
+        },
+        "schema": "kaco_l2_phase_precision_context_v1",
+        "tensor_dtypes": {
+          "activations": {
+            "hidden": "bfloat16",
+            "rope_cos": "bfloat16",
+            "rope_sin": "bfloat16"
+          },
+          "states": {
+            "prior_k": "bfloat16",
+            "prior_v": "bfloat16"
+          },
+          "weights": {
+            "k_weight": "bfloat16",
+            "norm_weight": "bfloat16",
+            "o_weight": "bfloat16",
+            "q_weight": "bfloat16",
+            "v_weight": "bfloat16"
+          }
+        }
+      },
+      "source_id": "T4-2:mistralai-Mistral-7B-v0.1:projected_rope_gqa_decode_cache_update:separate_qkv_gqa"
+    },
+    {
+      "family": "pairwise_interaction",
+      "package_id": "mistral7b_t4_2_projected_rope_gqa_prefill_separate_qkv_gqa_bf16_v1_panel_v1",
+      "precision_context": {
+        "activation_directions": {
+          "boundary_inputs": {
+            "tensor_dtypes": {
+              "hidden": "bfloat16",
+              "rope_cos": "bfloat16",
+              "rope_sin": "bfloat16"
+            }
+          }
+        },
+        "autocast": {
+          "device_type": "cuda",
+          "dtype": null,
+          "enabled": false
+        },
+        "schema": "kaco_l2_phase_precision_context_v1",
+        "tensor_dtypes": {
+          "activations": {
+            "hidden": "bfloat16",
+            "rope_cos": "bfloat16",
+            "rope_sin": "bfloat16"
+          },
+          "weights": {
+            "k_weight": "bfloat16",
+            "norm_weight": "bfloat16",
+            "o_weight": "bfloat16",
+            "q_weight": "bfloat16",
+            "v_weight": "bfloat16"
+          }
+        }
+      },
+      "source_id": "T4-2:mistralai-Mistral-7B-v0.1:projected_rope_gqa_prefill:separate_qkv_gqa"
+    },
+    {
+      "family": "positionwise_channel_transform",
+      "package_id": "dnabert_b1_gelu_feed_forward_exact_gelu_panel_v1",
+      "precision_context": {
+        "activation_directions": {
+          "boundary_inputs": {
+            "tensor_dtypes": {
+              "x": "float32"
+            }
+          }
+        },
+        "autocast": {
+          "device_type": "cuda",
+          "dtype": null,
+          "enabled": false
+        },
+        "schema": "kaco_l2_phase_precision_context_v1",
+        "tensor_dtypes": {
+          "activations": {
+            "x": "float32"
+          },
+          "weights": {
+            "in_bias": "float32",
+            "in_weight": "float32",
+            "out_bias": "float32",
+            "out_weight": "float32"
+          }
+        }
+      },
+      "source_id": "B1:DNA_bert_3:gelu_feed_forward:exact_gelu"
+    },
+    {
+      "family": "positionwise_channel_transform",
+      "package_id": "bge_t6_gelu_feed_forward_exact_gelu_fp32_v1_panel_v1",
+      "source_id": "T6:BGE-reranker-large:gelu_feed_forward:exact_gelu"
+    },
+    {
+      "family": "positionwise_channel_transform",
+      "package_id": "kosmos2_gelu_feed_forward_with_layernorm_compact_sequence_fp32_v1_panel_v1",
+      "precision_context": {
+        "activation_directions": {
+          "boundary_inputs": {
+            "tensor_dtypes": {
+              "x": "float32"
+            }
+          }
+        },
+        "autocast": {
+          "device_type": "cuda",
+          "dtype": null,
+          "enabled": false
+        },
+        "schema": "kaco_l2_phase_precision_context_v1",
+        "tensor_dtypes": {
+          "activations": {
+            "x": "float32"
+          },
+          "weights": {
+            "in_bias": "float32",
+            "in_weight": "float32",
+            "inner_norm_bias": "float32",
+            "inner_norm_weight": "float32",
+            "out_bias": "float32",
+            "out_weight": "float32"
+          }
+        }
+      },
+      "source_id": "M1-2:Kosmos-2:gelu_feed_forward_with_layernorm"
+    },
+    {
+      "family": "positionwise_channel_transform",
+      "package_id": "dinov2_v4_swiglu_feed_forward_fused_biased_fp32_v1_panel_v1",
+      "precision_context": {
+        "activation_directions": {
+          "boundary_inputs": {
+            "tensor_dtypes": {
+              "x": "float32"
+            }
+          }
+        },
+        "autocast": {
+          "device_type": "cuda",
+          "dtype": null,
+          "enabled": false
+        },
+        "schema": "kaco_l2_phase_precision_context_v1",
+        "tensor_dtypes": {
+          "activations": {
+            "x": "float32"
+          },
+          "weights": {
+            "fused_bias": "float32",
+            "fused_weight": "float32",
+            "out_bias": "float32",
+            "out_weight": "float32"
+          }
+        }
+      },
+      "source_id": "V4:DINOv2-Giant:swiglu_feed_forward_fused_biased"
+    },
+    {
+      "family": "positionwise_channel_transform",
+      "package_id": "qwen18_t3_2_swiglu_feed_forward_separate_gate_up_bf16_v1_panel_v1",
+      "source_id": "T3-2:Qwen-Qwen-1_8B:swiglu_feed_forward:separate_gate_up"
+    }
+  ]
+}

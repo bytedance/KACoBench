@@ -1,0 +1,26 @@
+{
+  "case_id": "decoder_layer_decode",
+  "family": "composite_blocks",
+  "input_id": "short_context_decode",
+  "internal_depth_scoring_input_count": 3,
+  "packages": [
+    {
+      "activations_file_sha256": "6d09b62ae92eb6e0821c807bc6a5a408fefc07a998404adbf71efd02a6df579f",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "decoder_layer_decode",
+      "input_id": "short_context_decode",
+      "manifest_sha256": "ec07fe96a68e8f3ec5149bb85629143a149e0edbf4e343bea9b09089f9179bf0",
+      "package_id": "qwen18_t3_2_decoder_layer_decode_short_bf16_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "T3-2:Qwen-Qwen-1_8B:decoder_layer_decode:short_context_decode",
+      "states_file_sha256": "8439250cc45a6f70f4aa59449340afcb786a4ea9529e4400df5cd923f03b47bd",
+      "weights_file_sha256": "b0e805ee0b30912f5d3d2ee67030cd53c349f5858f87810075947dba48316ddb"
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 1
+}

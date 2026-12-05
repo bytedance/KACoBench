@@ -1,0 +1,86 @@
+{
+  "problem_id": "qwen_cnndm_summarization_joint",
+  "case_id": "cnndm_test_stratified_512",
+  "slot": "T3-2",
+  "level": "l3",
+  "family": "text",
+  "input_kind": "real_checkpoint",
+  "quality_mode": "task_accuracy",
+  "metric_direction": "higher_is_better",
+  "runner": "frozen_text_generation_reference",
+  "generator": null,
+  "seed": 20260820,
+  "reference_dtype": "bf16",
+  "parameters": {
+    "model_config": {
+      "config_id": "qwen_1_8b",
+      "model_family": "qwen",
+      "task": "frozen_text_generation",
+      "generation": {
+        "do_sample": false,
+        "num_beams": 1,
+        "max_new_tokens": 256
+      }
+    },
+    "batch_size": 1,
+    "panel_batch_size": 16,
+    "seq_len": 0,
+    "phase": "joint",
+    "phase_kind": "composite",
+    "phase_protocol": "autoregressive_joint_v1",
+    "state_visibility": "candidate_private"
+  },
+  "model_recipe": {
+    "model": "Qwen/Qwen-1_8B",
+    "revision": "fa6e214ccbbc6a55235c26ef406355b6bfdf5eed",
+    "dtype": "bf16",
+    "trust_remote_code": true
+  },
+  "eval": {
+    "tasks": [
+      "frozen_text_generation"
+    ],
+    "max_examples": null,
+    "text_runtime": {
+      "implementation_priority": "minimal deterministic summarization instruction plus rouge-score 0.1.2 newline-aware rougeLsum",
+      "asset_subdir": "cnndm_3_0_0_summarization",
+      "input_leaf": {
+        "relative_path": "scoring_inputs.jsonl",
+        "rows": 512
+      },
+      "reference_leaf": {
+        "relative_path": "scoring_references.jsonl",
+        "rows": 512
+      },
+      "id_key": "sample_id",
+      "reference_field": "summary",
+      "prompt_id": "cnndm_instruction_v1",
+      "metric": "rouge_lsum",
+      "generation": {
+        "do_sample": false,
+        "num_beams": 1,
+        "max_new_tokens": 256
+      },
+      "primitive_carrier": "strict_json_sample_id_text_v1",
+      "trusted_scorer": "rouge_score.rouge_scorer.RougeScorer(rougeLsum,newline-aware)@0.1.2"
+    },
+    "final_panel": {
+      "final_panel_size": 512,
+      "panel_selection_rule": "retain all 512 CNN/DailyMail rows in the existing frozen stratified order",
+      "loader_max_examples": 512
+    },
+    "self_check_fixture": {
+      "kind": "cnndm",
+      "dataset_key": "cnndm_3_0_0_summarization",
+      "max_examples": 16,
+      "source": "CNN/DailyMail train public summaries",
+      "files": {
+        "inputs": "proxy_inputs.jsonl",
+        "references": "proxy_references.jsonl"
+      }
+    }
+  },
+  "failure_score": 0.0,
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "score_weight": 1.0
+}

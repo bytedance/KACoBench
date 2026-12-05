@@ -1,0 +1,26 @@
+{
+  "case_id": "cross_attention_fixed_kv_reuse",
+  "family": "pairwise_interaction",
+  "input_id": "encoder_memory",
+  "internal_depth_scoring_input_count": 3,
+  "packages": [
+    {
+      "activations_file_sha256": "007a20bb70d787bde149722940ca2ad6d6a08d40063dfb9db60db676e5494c6d",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "cross_attention_fixed_kv_reuse",
+      "input_id": "encoder_memory",
+      "manifest_sha256": "a5f1b3f0926cd26b29ebdf84743c0f548bd000680b2a01cf0c139fa1ae1bde6d",
+      "package_id": "whisper_a1_cross_attention_fixed_kv_reuse_fp16_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "A1:Whisper-large-v3:cross_attention_fixed_kv_reuse:encoder_memory",
+      "states_file_sha256": "3b115622b39fcbc5acff1c0732c7fed0063efbf2ead2ef6980cc041a2af61ee1",
+      "weights_file_sha256": "bd2324fc31523f9397ec61ecac763c115178b0bf629d4d5053fdf1424d3826f4"
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 1
+}

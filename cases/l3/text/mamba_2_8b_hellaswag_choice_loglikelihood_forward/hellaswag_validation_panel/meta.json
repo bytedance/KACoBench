@@ -1,0 +1,88 @@
+{
+  "problem_id": "mamba_2_8b_hellaswag_choice_loglikelihood_forward",
+  "case_id": "hellaswag_validation_panel",
+  "slot": "T1-2",
+  "level": "l3",
+  "family": "text",
+  "input_kind": "real_checkpoint",
+  "quality_mode": "task_accuracy",
+  "metric_direction": "higher_is_better",
+  "runner": "state_space_lm_reference",
+  "generator": null,
+  "seed": 20260820,
+  "reference_dtype": "fp16",
+  "parameters": {
+    "model_config": {
+      "config_id": "mamba_2_8b",
+      "model_family": "mamba",
+      "task": "state_space_lm",
+      "architecture": "MambaForCausalLM"
+    },
+    "batch_size": 1,
+    "seq_len": 0,
+    "phase": "choice_loglikelihood_forward",
+    "phase_kind": "end_to_end",
+    "execution_contract": "all_choice_continuation_loglikelihood_v1"
+  },
+  "model_recipe": {
+    "model": "state-spaces/mamba-2.8b",
+    "revision": "e886be8192cbb383b01559a3877dfd5e6bfb3e55",
+    "dtype": "fp16",
+    "trust_remote_code": false,
+    "tokenizer": "EleutherAI/gpt-neox-20b",
+    "tokenizer_revision": "c292233c833e336628618a88a648727eb3dff0a7"
+  },
+  "eval": {
+    "tasks": [
+      "hellaswag"
+    ],
+    "protocol": {
+      "shots": 0,
+      "prepend_bos": false,
+      "target_delimiter": " ",
+      "metric": "acc_norm"
+    },
+    "max_examples": null,
+    "dataset_recipe": [
+      {
+        "task": "hellaswag",
+        "hf_id": "Rowan/hellaswag",
+        "revision": "218ec52e09a7e7462a5400043bb9a69a41d06b76",
+        "split": "validation",
+        "config_name": "default",
+        "processing": "hellaswag",
+        "normalization": "acc_norm",
+        "carrier": "frozen_processed_cache"
+      }
+    ],
+    "final_panel": {
+      "final_panel_size": 10042,
+      "panel_selection_rule": "retain all 10,042 rows in the pinned official validation parquet order",
+      "selection_by_task": {
+        "hellaswag": 10042
+      }
+    },
+    "self_check_fixture": {
+      "kind": "hellaswag",
+      "max_examples": 128,
+      "source": "HellaSwag official train prefix"
+    }
+  },
+  "failure_score": 0.0,
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "score_weight": 1.0,
+  "proxy_recipe": {
+    "max_examples": 128,
+    "dataset_recipe": [
+      {
+        "task": "hellaswag",
+        "hf_id": "Rowan/hellaswag",
+        "revision": "218ec52e09a7e7462a5400043bb9a69a41d06b76",
+        "split": "train",
+        "config_name": "default",
+        "processing": "hellaswag",
+        "normalization": "acc_norm"
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "case_id": "multiscale_skip_feature_fusion",
+  "family": "composite_blocks",
+  "input_id": "two_scale_features",
+  "internal_depth_scoring_input_count": 3,
+  "packages": [
+    {
+      "activations_file_sha256": "84c2bdfccf64d20fd67e22edbf559cc4fae54718d4b5ebd63b6e0863ba19ffec",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "multiscale_skip_feature_fusion",
+      "input_id": "two_scale_features",
+      "manifest_sha256": "8cfc41c0e146531e95347601d0bef4c93e26822033e37b224cc6f2567c7ad411",
+      "package_id": "stable_diffusion_v5_multiscale_skip_feature_fusion_two_scale_features_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "V5:CompVis-stable-diffusion-v1-4:multiscale_skip_feature_fusion",
+      "states_file_sha256": null,
+      "weights_file_sha256": "35391e3f7a51191b20c343c87f5a4d58d3bbe37278a094336eeed85b3cda4df3"
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 1
+}

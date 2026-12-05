@@ -1,0 +1,26 @@
+{
+  "case_id": "projected_mha_prefill",
+  "family": "pairwise_interaction",
+  "input_id": "packed_qkv_causal_sequence",
+  "internal_depth_scoring_input_count": 3,
+  "packages": [
+    {
+      "activations_file_sha256": "e6ca243a21bd8ca1418b637bf5fc1e141f49ca2c85c3ad743f9e4695a6bf7edb",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "projected_mha_prefill",
+      "input_id": "packed_qkv_causal_sequence",
+      "manifest_sha256": "dc3a5b2e758ba5a3b858e5a85f7ef7a085f25bca03e4ba928ac007b9455cf16a",
+      "package_id": "protgpt2_b3_projected_mha_prefill_packed_qkv_fp32_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "B3:nferruz-ProtGPT2:projected_mha_prefill:packed_qkv",
+      "states_file_sha256": null,
+      "weights_file_sha256": "73748edc505d5049cc0341447f28da54ee0e44b1fd5478210a73bd1314c3e30f"
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 1
+}

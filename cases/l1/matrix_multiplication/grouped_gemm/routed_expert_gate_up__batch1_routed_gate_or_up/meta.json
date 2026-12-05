@@ -1,0 +1,1126 @@
+{
+  "schema_version": 3,
+  "artifact_kind": "kaco_l1_case",
+  "level": "l1",
+  "family": "Matrix Multiplication",
+  "problem_id": "grouped_gemm",
+  "case_id": "routed_expert_gate_up__batch1_routed_gate_or_up",
+  "semantic_role": "routed_expert_gate_up",
+  "title": "DeepSeek-OCR routed-expert gate/up — batch1_routed_gate_or_up",
+  "public_operation": "C_e = A_e @ B_e for each active routed expert group e",
+  "tensor_boundary": "normalized routed hidden x one routed-expert gate-or-up weight, materialized once per active expert group",
+  "dtype": "bfloat16",
+  "shape": {
+    "shape_id": "batch1_routed_gate_or_up",
+    "active_experts": 6,
+    "m": 1,
+    "k": 1280,
+    "n": 896
+  },
+  "numerical_and_structural_contract": {
+    "input": {
+      "generator": {
+        "kind": "rmsnorm_persistent_channels",
+        "rms_eps": 1e-06,
+        "outlier_channels": 8,
+        "outlier_gain_min": 8.0,
+        "outlier_gain_max": 12.0,
+        "outlier_channels_shared_across_active_rows": true,
+        "runtime_operand_sharing": "one routed token row is shared by all six active experts and by gate/up",
+        "parameter_provenance": "benchmark_materialization_choice",
+        "evidence": [
+          {
+            "paper": "EAQuant",
+            "url": "https://arxiv.org/abs/2506.13329",
+            "claim": "persistent channel-concentrated activation outliers across MoE routed experts/layers",
+            "qualification": "architecture-class, not checkpoint measurement"
+          }
+        ]
+      },
+      "weight": {
+        "kind": "iid_uniform_dense",
+        "half_range": "sqrt(3/K)",
+        "fixed_for_operator": true,
+        "independent_per_expert": true,
+        "independent_per_operator_role": true,
+        "materialized_groups": "active_only",
+        "properties": [
+          "zero_centered",
+          "symmetric",
+          "flat_value_density",
+          "fully_dense",
+          "fan_in_scaled",
+          "no_low_rank_or_sparse_or_special_spectrum"
+        ],
+        "parameter_provenance": "benchmark_materialization_choice",
+        "evidence": [
+          {
+            "kind": "source_operator",
+            "source": "pinned DeepSeek-OCR DeepseekV2MLP expert linear layers",
+            "claim": "the public B operand is an ordinary learned dense expert linear weight; no sparse, low-rank, or special-spectrum contract is present",
+            "qualification": "topology only; the iid uniform law and scale are benchmark choices, not checkpoint measurements"
+          }
+        ]
+      },
+      "occupancy": {
+        "n_groups": 64,
+        "num_experts_per_tok": 6,
+        "active_groups": 6,
+        "empty_groups": 58,
+        "rows_per_active_group": 1,
+        "total_active_rows": 6,
+        "active_group_indices": [
+          4,
+          12,
+          23,
+          31,
+          45,
+          59
+        ],
+        "descriptor_note": "router/dispatch/combine are outside the public operation; the realized sparse occupancy is stored explicitly as 64 group descriptors with segment offsets and validated as 6 active single-row groups + 58 empty.",
+        "group_descriptors": [
+          {
+            "group_index": 0,
+            "active": false,
+            "rows": 0,
+            "row_start": 0,
+            "row_end": 0
+          },
+          {
+            "group_index": 1,
+            "active": false,
+            "rows": 0,
+            "row_start": 0,
+            "row_end": 0
+          },
+          {
+            "group_index": 2,
+            "active": false,
+            "rows": 0,
+            "row_start": 0,
+            "row_end": 0
+          },
+          {
+            "group_index": 3,
+            "active": false,
+            "rows": 0,
+            "row_start": 0,
+            "row_end": 0
+          },
+          {
+            "group_index": 4,
+            "active": true,
+            "rows": 1,
+            "row_start": 0,
+            "row_end": 1
+          },
+          {
+            "group_index": 5,
+            "active": false,
+            "rows": 0,
+            "row_start": 1,
+            "row_end": 1
+          },
+          {
+            "group_index": 6,
+            "active": false,
+            "rows": 0,
+            "row_start": 1,
+            "row_end": 1
+          },
+          {
+            "group_index": 7,
+            "active": false,
+            "rows": 0,
+            "row_start": 1,
+            "row_end": 1
+          },
+          {
+            "group_index": 8,
+            "active": false,
+            "rows": 0,
+            "row_start": 1,
+            "row_end": 1
+          },
+          {
+            "group_index": 9,
+            "active": false,
+            "rows": 0,
+            "row_start": 1,
+            "row_end": 1
+          },
+          {
+            "group_index": 10,
+            "active": false,
+            "rows": 0,
+            "row_start": 1,
+            "row_end": 1
+          },
+          {
+            "group_index": 11,
+            "active": false,
+            "rows": 0,
+            "row_start": 1,
+            "row_end": 1
+          },
+          {
+            "group_index": 12,
+            "active": true,
+            "rows": 1,
+            "row_start": 1,
+            "row_end": 2
+          },
+          {
+            "group_index": 13,
+            "active": false,
+            "rows": 0,
+            "row_start": 2,
+            "row_end": 2
+          },
+          {
+            "group_index": 14,
+            "active": false,
+            "rows": 0,
+            "row_start": 2,
+            "row_end": 2
+          },
+          {
+            "group_index": 15,
+            "active": false,
+            "rows": 0,
+            "row_start": 2,
+            "row_end": 2
+          },
+          {
+            "group_index": 16,
+            "active": false,
+            "rows": 0,
+            "row_start": 2,
+            "row_end": 2
+          },
+          {
+            "group_index": 17,
+            "active": false,
+            "rows": 0,
+            "row_start": 2,
+            "row_end": 2
+          },
+          {
+            "group_index": 18,
+            "active": false,
+            "rows": 0,
+            "row_start": 2,
+            "row_end": 2
+          },
+          {
+            "group_index": 19,
+            "active": false,
+            "rows": 0,
+            "row_start": 2,
+            "row_end": 2
+          },
+          {
+            "group_index": 20,
+            "active": false,
+            "rows": 0,
+            "row_start": 2,
+            "row_end": 2
+          },
+          {
+            "group_index": 21,
+            "active": false,
+            "rows": 0,
+            "row_start": 2,
+            "row_end": 2
+          },
+          {
+            "group_index": 22,
+            "active": false,
+            "rows": 0,
+            "row_start": 2,
+            "row_end": 2
+          },
+          {
+            "group_index": 23,
+            "active": true,
+            "rows": 1,
+            "row_start": 2,
+            "row_end": 3
+          },
+          {
+            "group_index": 24,
+            "active": false,
+            "rows": 0,
+            "row_start": 3,
+            "row_end": 3
+          },
+          {
+            "group_index": 25,
+            "active": false,
+            "rows": 0,
+            "row_start": 3,
+            "row_end": 3
+          },
+          {
+            "group_index": 26,
+            "active": false,
+            "rows": 0,
+            "row_start": 3,
+            "row_end": 3
+          },
+          {
+            "group_index": 27,
+            "active": false,
+            "rows": 0,
+            "row_start": 3,
+            "row_end": 3
+          },
+          {
+            "group_index": 28,
+            "active": false,
+            "rows": 0,
+            "row_start": 3,
+            "row_end": 3
+          },
+          {
+            "group_index": 29,
+            "active": false,
+            "rows": 0,
+            "row_start": 3,
+            "row_end": 3
+          },
+          {
+            "group_index": 30,
+            "active": false,
+            "rows": 0,
+            "row_start": 3,
+            "row_end": 3
+          },
+          {
+            "group_index": 31,
+            "active": true,
+            "rows": 1,
+            "row_start": 3,
+            "row_end": 4
+          },
+          {
+            "group_index": 32,
+            "active": false,
+            "rows": 0,
+            "row_start": 4,
+            "row_end": 4
+          },
+          {
+            "group_index": 33,
+            "active": false,
+            "rows": 0,
+            "row_start": 4,
+            "row_end": 4
+          },
+          {
+            "group_index": 34,
+            "active": false,
+            "rows": 0,
+            "row_start": 4,
+            "row_end": 4
+          },
+          {
+            "group_index": 35,
+            "active": false,
+            "rows": 0,
+            "row_start": 4,
+            "row_end": 4
+          },
+          {
+            "group_index": 36,
+            "active": false,
+            "rows": 0,
+            "row_start": 4,
+            "row_end": 4
+          },
+          {
+            "group_index": 37,
+            "active": false,
+            "rows": 0,
+            "row_start": 4,
+            "row_end": 4
+          },
+          {
+            "group_index": 38,
+            "active": false,
+            "rows": 0,
+            "row_start": 4,
+            "row_end": 4
+          },
+          {
+            "group_index": 39,
+            "active": false,
+            "rows": 0,
+            "row_start": 4,
+            "row_end": 4
+          },
+          {
+            "group_index": 40,
+            "active": false,
+            "rows": 0,
+            "row_start": 4,
+            "row_end": 4
+          },
+          {
+            "group_index": 41,
+            "active": false,
+            "rows": 0,
+            "row_start": 4,
+            "row_end": 4
+          },
+          {
+            "group_index": 42,
+            "active": false,
+            "rows": 0,
+            "row_start": 4,
+            "row_end": 4
+          },
+          {
+            "group_index": 43,
+            "active": false,
+            "rows": 0,
+            "row_start": 4,
+            "row_end": 4
+          },
+          {
+            "group_index": 44,
+            "active": false,
+            "rows": 0,
+            "row_start": 4,
+            "row_end": 4
+          },
+          {
+            "group_index": 45,
+            "active": true,
+            "rows": 1,
+            "row_start": 4,
+            "row_end": 5
+          },
+          {
+            "group_index": 46,
+            "active": false,
+            "rows": 0,
+            "row_start": 5,
+            "row_end": 5
+          },
+          {
+            "group_index": 47,
+            "active": false,
+            "rows": 0,
+            "row_start": 5,
+            "row_end": 5
+          },
+          {
+            "group_index": 48,
+            "active": false,
+            "rows": 0,
+            "row_start": 5,
+            "row_end": 5
+          },
+          {
+            "group_index": 49,
+            "active": false,
+            "rows": 0,
+            "row_start": 5,
+            "row_end": 5
+          },
+          {
+            "group_index": 50,
+            "active": false,
+            "rows": 0,
+            "row_start": 5,
+            "row_end": 5
+          },
+          {
+            "group_index": 51,
+            "active": false,
+            "rows": 0,
+            "row_start": 5,
+            "row_end": 5
+          },
+          {
+            "group_index": 52,
+            "active": false,
+            "rows": 0,
+            "row_start": 5,
+            "row_end": 5
+          },
+          {
+            "group_index": 53,
+            "active": false,
+            "rows": 0,
+            "row_start": 5,
+            "row_end": 5
+          },
+          {
+            "group_index": 54,
+            "active": false,
+            "rows": 0,
+            "row_start": 5,
+            "row_end": 5
+          },
+          {
+            "group_index": 55,
+            "active": false,
+            "rows": 0,
+            "row_start": 5,
+            "row_end": 5
+          },
+          {
+            "group_index": 56,
+            "active": false,
+            "rows": 0,
+            "row_start": 5,
+            "row_end": 5
+          },
+          {
+            "group_index": 57,
+            "active": false,
+            "rows": 0,
+            "row_start": 5,
+            "row_end": 5
+          },
+          {
+            "group_index": 58,
+            "active": false,
+            "rows": 0,
+            "row_start": 5,
+            "row_end": 5
+          },
+          {
+            "group_index": 59,
+            "active": true,
+            "rows": 1,
+            "row_start": 5,
+            "row_end": 6
+          },
+          {
+            "group_index": 60,
+            "active": false,
+            "rows": 0,
+            "row_start": 6,
+            "row_end": 6
+          },
+          {
+            "group_index": 61,
+            "active": false,
+            "rows": 0,
+            "row_start": 6,
+            "row_end": 6
+          },
+          {
+            "group_index": 62,
+            "active": false,
+            "rows": 0,
+            "row_start": 6,
+            "row_end": 6
+          },
+          {
+            "group_index": 63,
+            "active": false,
+            "rows": 0,
+            "row_start": 6,
+            "row_end": 6
+          }
+        ]
+      },
+      "operator_roles": [
+        "gate",
+        "up"
+      ]
+    },
+    "case": {}
+  },
+  "operand_visibility": {
+    "fixed_build_time": [
+      "experts[].group_index",
+      "experts[].operator_role",
+      "experts[].b"
+    ],
+    "runtime": [
+      "experts[].group_index",
+      "experts[].operator_role",
+      "experts[].a"
+    ]
+  },
+  "evidence": {
+    "shape": {
+      "l3_case": "cases/l3/multimodal/deepseek_ocr_olmocr/full/meta.json",
+      "checkpoint": "deepseek-ai/DeepSeek-OCR",
+      "revision": "9f30c71f441d010e5429c532364a86705536c53a",
+      "config_rule": "hidden_size=1280; moe_intermediate_size=896; n_routed_experts=64; num_experts_per_tok=6; batch-1 autoregressive decode routes one current token to 6 experts, so each active expert group has exactly one row"
+    },
+    "numerical_and_structural": [
+      {
+        "paper": "EAQuant",
+        "url": "https://arxiv.org/abs/2506.13329",
+        "claim": "persistent channel-concentrated activation outliers across MoE routed experts/layers",
+        "qualification": "architecture-class, not checkpoint measurement"
+      },
+      {
+        "kind": "source_operator",
+        "source": "pinned DeepSeek-OCR DeepseekV2MLP expert linear layers",
+        "claim": "the public B operand is an ordinary learned dense expert linear weight; no sparse, low-rank, or special-spectrum contract is present",
+        "qualification": "topology only; the iid uniform law and scale are benchmark choices, not checkpoint measurements"
+      }
+    ]
+  },
+  "generator_binding": {
+    "module": "kacobench.inputs.l1.case_generator",
+    "callable": "materialize_case_input",
+    "implementation_module": "kacobench.inputs.l1.grouped_gemm",
+    "contract": "one caller-supplied seed deterministically generates one complete public payload"
+  },
+  "resolved_materialization": {
+    "manifest_header": {
+      "boundary_note": "Only the per-active-group dense products are public. Router scores, top-k selection, dispatch, and combine are outside the operation; their realized 6-of-64 occupancy is retained as input structure."
+    },
+    "profile": {
+      "input_id": "MM-G01",
+      "label": "DeepSeek-OCR routed-expert gate/up",
+      "tensor_boundary": "normalized routed hidden x one routed-expert gate-or-up weight, materialized once per active expert group",
+      "dtype": "bfloat16",
+      "materialization_status": "READY",
+      "operator_roles": [
+        "gate",
+        "up"
+      ],
+      "generator": {
+        "kind": "rmsnorm_persistent_channels",
+        "rms_eps": 1e-06,
+        "outlier_channels": 8,
+        "outlier_gain_min": 8.0,
+        "outlier_gain_max": 12.0,
+        "outlier_channels_shared_across_active_rows": true,
+        "runtime_operand_sharing": "one routed token row is shared by all six active experts and by gate/up",
+        "parameter_provenance": "benchmark_materialization_choice",
+        "evidence": [
+          {
+            "paper": "EAQuant",
+            "url": "https://arxiv.org/abs/2506.13329",
+            "claim": "persistent channel-concentrated activation outliers across MoE routed experts/layers",
+            "qualification": "architecture-class, not checkpoint measurement"
+          }
+        ]
+      },
+      "weight": {
+        "kind": "iid_uniform_dense",
+        "half_range": "sqrt(3/K)",
+        "fixed_for_operator": true,
+        "independent_per_expert": true,
+        "independent_per_operator_role": true,
+        "materialized_groups": "active_only",
+        "properties": [
+          "zero_centered",
+          "symmetric",
+          "flat_value_density",
+          "fully_dense",
+          "fan_in_scaled",
+          "no_low_rank_or_sparse_or_special_spectrum"
+        ],
+        "parameter_provenance": "benchmark_materialization_choice",
+        "evidence": [
+          {
+            "kind": "source_operator",
+            "source": "pinned DeepSeek-OCR DeepseekV2MLP expert linear layers",
+            "claim": "the public B operand is an ordinary learned dense expert linear weight; no sparse, low-rank, or special-spectrum contract is present",
+            "qualification": "topology only; the iid uniform law and scale are benchmark choices, not checkpoint measurements"
+          }
+        ]
+      },
+      "shape_source": {
+        "l3_case": "cases/l3/multimodal/deepseek_ocr_olmocr/full/meta.json",
+        "checkpoint": "deepseek-ai/DeepSeek-OCR",
+        "revision": "9f30c71f441d010e5429c532364a86705536c53a",
+        "config_rule": "hidden_size=1280; moe_intermediate_size=896; n_routed_experts=64; num_experts_per_tok=6; batch-1 autoregressive decode routes one current token to 6 experts, so each active expert group has exactly one row"
+      },
+      "occupancy": {
+        "n_groups": 64,
+        "num_experts_per_tok": 6,
+        "active_groups": 6,
+        "empty_groups": 58,
+        "rows_per_active_group": 1,
+        "total_active_rows": 6,
+        "active_group_indices": [
+          4,
+          12,
+          23,
+          31,
+          45,
+          59
+        ],
+        "descriptor_note": "router/dispatch/combine are outside the public operation; the realized sparse occupancy is stored explicitly as 64 group descriptors with segment offsets and validated as 6 active single-row groups + 58 empty.",
+        "group_descriptors": [
+          {
+            "group_index": 0,
+            "active": false,
+            "rows": 0,
+            "row_start": 0,
+            "row_end": 0
+          },
+          {
+            "group_index": 1,
+            "active": false,
+            "rows": 0,
+            "row_start": 0,
+            "row_end": 0
+          },
+          {
+            "group_index": 2,
+            "active": false,
+            "rows": 0,
+            "row_start": 0,
+            "row_end": 0
+          },
+          {
+            "group_index": 3,
+            "active": false,
+            "rows": 0,
+            "row_start": 0,
+            "row_end": 0
+          },
+          {
+            "group_index": 4,
+            "active": true,
+            "rows": 1,
+            "row_start": 0,
+            "row_end": 1
+          },
+          {
+            "group_index": 5,
+            "active": false,
+            "rows": 0,
+            "row_start": 1,
+            "row_end": 1
+          },
+          {
+            "group_index": 6,
+            "active": false,
+            "rows": 0,
+            "row_start": 1,
+            "row_end": 1
+          },
+          {
+            "group_index": 7,
+            "active": false,
+            "rows": 0,
+            "row_start": 1,
+            "row_end": 1
+          },
+          {
+            "group_index": 8,
+            "active": false,
+            "rows": 0,
+            "row_start": 1,
+            "row_end": 1
+          },
+          {
+            "group_index": 9,
+            "active": false,
+            "rows": 0,
+            "row_start": 1,
+            "row_end": 1
+          },
+          {
+            "group_index": 10,
+            "active": false,
+            "rows": 0,
+            "row_start": 1,
+            "row_end": 1
+          },
+          {
+            "group_index": 11,
+            "active": false,
+            "rows": 0,
+            "row_start": 1,
+            "row_end": 1
+          },
+          {
+            "group_index": 12,
+            "active": true,
+            "rows": 1,
+            "row_start": 1,
+            "row_end": 2
+          },
+          {
+            "group_index": 13,
+            "active": false,
+            "rows": 0,
+            "row_start": 2,
+            "row_end": 2
+          },
+          {
+            "group_index": 14,
+            "active": false,
+            "rows": 0,
+            "row_start": 2,
+            "row_end": 2
+          },
+          {
+            "group_index": 15,
+            "active": false,
+            "rows": 0,
+            "row_start": 2,
+            "row_end": 2
+          },
+          {
+            "group_index": 16,
+            "active": false,
+            "rows": 0,
+            "row_start": 2,
+            "row_end": 2
+          },
+          {
+            "group_index": 17,
+            "active": false,
+            "rows": 0,
+            "row_start": 2,
+            "row_end": 2
+          },
+          {
+            "group_index": 18,
+            "active": false,
+            "rows": 0,
+            "row_start": 2,
+            "row_end": 2
+          },
+          {
+            "group_index": 19,
+            "active": false,
+            "rows": 0,
+            "row_start": 2,
+            "row_end": 2
+          },
+          {
+            "group_index": 20,
+            "active": false,
+            "rows": 0,
+            "row_start": 2,
+            "row_end": 2
+          },
+          {
+            "group_index": 21,
+            "active": false,
+            "rows": 0,
+            "row_start": 2,
+            "row_end": 2
+          },
+          {
+            "group_index": 22,
+            "active": false,
+            "rows": 0,
+            "row_start": 2,
+            "row_end": 2
+          },
+          {
+            "group_index": 23,
+            "active": true,
+            "rows": 1,
+            "row_start": 2,
+            "row_end": 3
+          },
+          {
+            "group_index": 24,
+            "active": false,
+            "rows": 0,
+            "row_start": 3,
+            "row_end": 3
+          },
+          {
+            "group_index": 25,
+            "active": false,
+            "rows": 0,
+            "row_start": 3,
+            "row_end": 3
+          },
+          {
+            "group_index": 26,
+            "active": false,
+            "rows": 0,
+            "row_start": 3,
+            "row_end": 3
+          },
+          {
+            "group_index": 27,
+            "active": false,
+            "rows": 0,
+            "row_start": 3,
+            "row_end": 3
+          },
+          {
+            "group_index": 28,
+            "active": false,
+            "rows": 0,
+            "row_start": 3,
+            "row_end": 3
+          },
+          {
+            "group_index": 29,
+            "active": false,
+            "rows": 0,
+            "row_start": 3,
+            "row_end": 3
+          },
+          {
+            "group_index": 30,
+            "active": false,
+            "rows": 0,
+            "row_start": 3,
+            "row_end": 3
+          },
+          {
+            "group_index": 31,
+            "active": true,
+            "rows": 1,
+            "row_start": 3,
+            "row_end": 4
+          },
+          {
+            "group_index": 32,
+            "active": false,
+            "rows": 0,
+            "row_start": 4,
+            "row_end": 4
+          },
+          {
+            "group_index": 33,
+            "active": false,
+            "rows": 0,
+            "row_start": 4,
+            "row_end": 4
+          },
+          {
+            "group_index": 34,
+            "active": false,
+            "rows": 0,
+            "row_start": 4,
+            "row_end": 4
+          },
+          {
+            "group_index": 35,
+            "active": false,
+            "rows": 0,
+            "row_start": 4,
+            "row_end": 4
+          },
+          {
+            "group_index": 36,
+            "active": false,
+            "rows": 0,
+            "row_start": 4,
+            "row_end": 4
+          },
+          {
+            "group_index": 37,
+            "active": false,
+            "rows": 0,
+            "row_start": 4,
+            "row_end": 4
+          },
+          {
+            "group_index": 38,
+            "active": false,
+            "rows": 0,
+            "row_start": 4,
+            "row_end": 4
+          },
+          {
+            "group_index": 39,
+            "active": false,
+            "rows": 0,
+            "row_start": 4,
+            "row_end": 4
+          },
+          {
+            "group_index": 40,
+            "active": false,
+            "rows": 0,
+            "row_start": 4,
+            "row_end": 4
+          },
+          {
+            "group_index": 41,
+            "active": false,
+            "rows": 0,
+            "row_start": 4,
+            "row_end": 4
+          },
+          {
+            "group_index": 42,
+            "active": false,
+            "rows": 0,
+            "row_start": 4,
+            "row_end": 4
+          },
+          {
+            "group_index": 43,
+            "active": false,
+            "rows": 0,
+            "row_start": 4,
+            "row_end": 4
+          },
+          {
+            "group_index": 44,
+            "active": false,
+            "rows": 0,
+            "row_start": 4,
+            "row_end": 4
+          },
+          {
+            "group_index": 45,
+            "active": true,
+            "rows": 1,
+            "row_start": 4,
+            "row_end": 5
+          },
+          {
+            "group_index": 46,
+            "active": false,
+            "rows": 0,
+            "row_start": 5,
+            "row_end": 5
+          },
+          {
+            "group_index": 47,
+            "active": false,
+            "rows": 0,
+            "row_start": 5,
+            "row_end": 5
+          },
+          {
+            "group_index": 48,
+            "active": false,
+            "rows": 0,
+            "row_start": 5,
+            "row_end": 5
+          },
+          {
+            "group_index": 49,
+            "active": false,
+            "rows": 0,
+            "row_start": 5,
+            "row_end": 5
+          },
+          {
+            "group_index": 50,
+            "active": false,
+            "rows": 0,
+            "row_start": 5,
+            "row_end": 5
+          },
+          {
+            "group_index": 51,
+            "active": false,
+            "rows": 0,
+            "row_start": 5,
+            "row_end": 5
+          },
+          {
+            "group_index": 52,
+            "active": false,
+            "rows": 0,
+            "row_start": 5,
+            "row_end": 5
+          },
+          {
+            "group_index": 53,
+            "active": false,
+            "rows": 0,
+            "row_start": 5,
+            "row_end": 5
+          },
+          {
+            "group_index": 54,
+            "active": false,
+            "rows": 0,
+            "row_start": 5,
+            "row_end": 5
+          },
+          {
+            "group_index": 55,
+            "active": false,
+            "rows": 0,
+            "row_start": 5,
+            "row_end": 5
+          },
+          {
+            "group_index": 56,
+            "active": false,
+            "rows": 0,
+            "row_start": 5,
+            "row_end": 5
+          },
+          {
+            "group_index": 57,
+            "active": false,
+            "rows": 0,
+            "row_start": 5,
+            "row_end": 5
+          },
+          {
+            "group_index": 58,
+            "active": false,
+            "rows": 0,
+            "row_start": 5,
+            "row_end": 5
+          },
+          {
+            "group_index": 59,
+            "active": true,
+            "rows": 1,
+            "row_start": 5,
+            "row_end": 6
+          },
+          {
+            "group_index": 60,
+            "active": false,
+            "rows": 0,
+            "row_start": 6,
+            "row_end": 6
+          },
+          {
+            "group_index": 61,
+            "active": false,
+            "rows": 0,
+            "row_start": 6,
+            "row_end": 6
+          },
+          {
+            "group_index": 62,
+            "active": false,
+            "rows": 0,
+            "row_start": 6,
+            "row_end": 6
+          },
+          {
+            "group_index": 63,
+            "active": false,
+            "rows": 0,
+            "row_start": 6,
+            "row_end": 6
+          }
+        ]
+      },
+      "shapes": [
+        {
+          "shape_id": "batch1_routed_gate_or_up",
+          "active_experts": 6,
+          "m": 1,
+          "k": 1280,
+          "n": 896
+        }
+      ]
+    },
+    "dependencies": []
+  },
+  "provenance": {
+    "source_profile_id": "MM-G01",
+    "source_shape_id": "batch1_routed_gate_or_up",
+    "source_profile_label": "DeepSeek-OCR routed-expert gate/up"
+  }
+}

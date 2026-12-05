@@ -1,0 +1,26 @@
+{
+  "case_id": "postnorm_gelu_encoder_layer",
+  "family": "composite_blocks",
+  "input_id": "single_sequence_separate_qkv",
+  "internal_depth_scoring_input_count": 3,
+  "packages": [
+    {
+      "activations_file_sha256": "b19b22a34b82db26c7bd7963e6d502dd0ce1954d722a52dc305117f2744ebaef",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "postnorm_gelu_encoder_layer",
+      "input_id": "single_sequence_separate_qkv",
+      "manifest_sha256": "ecfc64b2d1aed6385a3c0f92c40d002fd632b625326bcf0ba2b34f239b5e4e1b",
+      "package_id": "dnabert_b1_postnorm_gelu_encoder_single_sequence_fp32_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "B1:DNA_bert_3:postnorm_gelu_encoder_layer:single_sequence_separate_qkv",
+      "states_file_sha256": null,
+      "weights_file_sha256": "db5d9c985e212b78d573503cf593b6b9423502ecaaea8d91188080baa800c844"
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 1
+}

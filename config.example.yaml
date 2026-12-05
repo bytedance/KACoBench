@@ -1,0 +1,14 @@
+# Copy this template to config.yaml (gitignored), fill in the API endpoint and model below,
+# then pass --config config.yaml.
+# For Codex/Gemini and additional options, see docs/tutorial.md.
+agent:
+  backend: "claude"
+  base_url: ""                        # Fill in your API base URL.
+  model: ""                           # Fill in the model ID provided by your API service.
+  cmd: "claude"
+  auth_token: "${ANTHROPIC_AUTH_TOKEN}" # Set ANTHROPIC_AUTH_TOKEN in the root .env file.
+
+run:
+  agent_user: "kacoagent"             # Official mode (kaco-containment-setup.sh); "" = development mode.
+
+# .env is gitignored; do not write your API key directly in this file.

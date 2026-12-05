@@ -1,0 +1,6 @@
+{
+  "archive": {
+    "url": "https://ftp.ebi.ac.uk/pub/databases/uniprot/previous_releases/release-2026_02/knowledgebase/uniprot_sprot-only2026_02.tar.gz",
+    "fallback_url": "https://ftp.uniprot.org/pub/databases/uniprot/previous_releases/release-2026_02/knowledgebase/uniprot_sprot-only2026_02.tar.gz"
+  }
+}

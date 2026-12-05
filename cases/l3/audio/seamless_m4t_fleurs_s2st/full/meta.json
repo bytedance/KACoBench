@@ -1,0 +1,96 @@
+{
+  "problem_id": "seamless_m4t_fleurs_s2st",
+  "case_id": "full",
+  "slot": "A3",
+  "level": "l3",
+  "family": "audio",
+  "input_kind": "real_checkpoint",
+  "quality_mode": "task_accuracy",
+  "metric_direction": "higher_is_better",
+  "runner": "frozen_speech_to_speech_generate",
+  "generator": null,
+  "seed": 20260820,
+  "reference_dtype": "fp32",
+  "parameters": {
+    "model_config": {
+      "task": "frozen_speech_to_speech_generate"
+    },
+    "phase": "speech_to_speech_generate",
+    "batch_size": 1,
+    "source_language": "deu",
+    "target_language": "eng",
+    "do_sample": false,
+    "max_new_tokens": 256
+  },
+  "model_recipe": {
+    "model": "facebook/seamless-m4t-v2-large",
+    "revision": "5f8cc790b19fc3f67a61c105133b20b34e3dcb76",
+    "loader": "transformers.SeamlessM4Tv2Model",
+    "processor": "transformers.AutoProcessor",
+    "dtype": "fp32",
+    "trust_remote_code": false
+  },
+  "eval": {
+    "tasks": [
+      "FLEURS_deu_to_eng_speech_translation"
+    ],
+    "protocol": {
+      "generation": {
+        "tgt_lang": "eng",
+        "generate_speech": true,
+        "do_sample": false,
+        "max_new_tokens": 256
+      },
+      "carrier": "bounded_finite_waveform_tensor",
+      "trusted_asr": {
+        "model": "openai/whisper-large-v3",
+        "revision": "06f233fe06e710322aca913c1bc4249a0d71fce1",
+        "language": "en",
+        "task": "transcribe",
+        "decoder_contract": {
+          "total_decoder_cap": 448,
+          "decoder_prefix_tokens": 4,
+          "max_new_tokens": 444
+        }
+      },
+      "metric": "sacrebleu_2_5_1_corpus_BLEU_tokenize_13a_over_trusted_ASR_text"
+    },
+    "dataset_asset": {
+      "dataset_key": "fleurs_de_en_alignment",
+      "input": {
+        "bytes": 46843,
+        "relative_path": "scoring/panel/inputs_320.jsonl",
+        "rows": 320
+      },
+      "reference": {
+        "bytes": 67254,
+        "evaluator_only": true,
+        "relative_path": "scoring/panel/references_320.jsonl",
+        "rows": 320
+      },
+      "audio": {
+        "bytes": 272865920,
+        "directory": "audio",
+        "files": 320
+      }
+    },
+    "final_panel": {
+      "final_panel_size": 320,
+      "panel_selection_rule": "first 320 rows in the frozen FLEURS de_de scoring source order; one language direction retained"
+    },
+    "self_check_fixture": {
+      "kind": "seamless",
+      "dataset_key": "fleurs_de_en_alignment",
+      "source_subdir": "self_check",
+      "max_examples": 8,
+      "source": "FLEURS German-English train public fixture",
+      "files": {
+        "inputs": "inputs.jsonl",
+        "references": "references.jsonl"
+      }
+    }
+  },
+  "failure_score": 0.0,
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "score_weight": 1.0
+}

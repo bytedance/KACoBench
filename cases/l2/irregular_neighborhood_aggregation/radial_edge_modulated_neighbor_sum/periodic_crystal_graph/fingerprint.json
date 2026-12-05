@@ -1,0 +1,26 @@
+{
+  "case_id": "radial_edge_modulated_neighbor_sum",
+  "family": "irregular_neighborhood_aggregation",
+  "input_id": "periodic_crystal_graph",
+  "internal_depth_scoring_input_count": 3,
+  "packages": [
+    {
+      "activations_file_sha256": "487ffa7387b48feb5b957f470d9e2082ea5cc62d9944a6ff84b2b2c677ca5ace",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "radial_edge_modulated_neighbor_sum",
+      "input_id": "periodic_crystal_graph",
+      "manifest_sha256": "8dbd6f03f7f26c360e83de226ef3026e6ff2f5a080508b35765d8ed289db2df5",
+      "package_id": "mattergen_c2_radial_edge_modulated_neighbor_sum_fp32_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "C2:microsoft-mattergen-base:radial_edge_modulated_neighbor_sum",
+      "states_file_sha256": null,
+      "weights_file_sha256": "0b4b8ae5ad15f51528142bca06a7a15b6f5a3b4af2344eac2fff1d2085c4c54a"
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 1
+}

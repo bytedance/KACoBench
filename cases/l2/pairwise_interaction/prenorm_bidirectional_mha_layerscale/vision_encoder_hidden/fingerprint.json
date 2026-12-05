@@ -1,0 +1,26 @@
+{
+  "case_id": "prenorm_bidirectional_mha_layerscale",
+  "family": "pairwise_interaction",
+  "input_id": "vision_encoder_hidden",
+  "internal_depth_scoring_input_count": 3,
+  "packages": [
+    {
+      "activations_file_sha256": "674fa9be1fb322de58ec8f494ca545d496f1fabd0221e9f56dc5b22a87541f24",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "prenorm_bidirectional_mha_layerscale",
+      "input_id": "vision_encoder_hidden",
+      "manifest_sha256": "9915e589060a98e9c38e8de18d724b68f4a4692cf1a19dc5e36b8d8dc01bc369",
+      "package_id": "dinov2_v4_prenorm_bidirectional_mha_layerscale_vision_encoder_hidden_fp32_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "V4:DINOv2-Giant:prenorm_bidirectional_mha_layerscale",
+      "states_file_sha256": null,
+      "weights_file_sha256": "274bfa44fd1ba9be2e69731b7899c1d33fa7d2e04195c2833304bf34f5bbc45a"
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 1
+}

@@ -1,0 +1,22 @@
+{
+  "official_revision": "110127f54c0dfba3faa5ec9feee4a7e4148679c5",
+  "hf_revision": "ccd9696c0111ea7060827598f310558df0b71b0a",
+  "sources": {
+    "parquet": {
+      "path": "test_mini.parquet",
+      "url": "https://huggingface.co/datasets/gamma-lab-umd/MMAU-test-mini/resolve/ccd9696c0111ea7060827598f310558df0b71b0a/test_mini.parquet"
+    },
+    "official_json": {
+      "path": "mmau-test-mini.json",
+      "url": "https://raw.githubusercontent.com/Sakshi113/MMAU/110127f54c0dfba3faa5ec9feee4a7e4148679c5/mmau-test-mini.json"
+    },
+    "official_evaluator": {
+      "path": "evaluation.py",
+      "url": "https://raw.githubusercontent.com/Sakshi113/MMAU/110127f54c0dfba3faa5ec9feee4a7e4148679c5/evaluation.py"
+    },
+    "license": {
+      "path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/Sakshi113/MMAU/110127f54c0dfba3faa5ec9feee4a7e4148679c5/LICENSE"
+    }
+  }
+}

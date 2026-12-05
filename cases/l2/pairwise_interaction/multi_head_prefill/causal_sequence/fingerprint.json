@@ -1,0 +1,74 @@
+{
+  "case_id": "multi_head_prefill",
+  "family": "pairwise_interaction",
+  "input_id": "causal_sequence",
+  "internal_depth_scoring_input_count": 12,
+  "packages": [
+    {
+      "activations_file_sha256": "b09a7b7acdce0b24dcc3666fb70e51344789d0cb9aa58147d7a014ef2c461ad5",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "multi_head_prefill",
+      "input_id": "causal_sequence",
+      "manifest_sha256": "f97cef4601453bbccf83889e975817d2dc5d459a6323e1568741de768650acdb",
+      "package_id": "whisper_a1_multi_head_prefill_causal_sequence_fp16_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "A1:Whisper-large-v3:multi_head_prefill:causal_sequence",
+      "states_file_sha256": null,
+      "weights_file_sha256": null
+    },
+    {
+      "activations_file_sha256": "ecbcea14d8dc158bf1320546ac533db1464ba893a610fde9cfcac349faa73c32",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "multi_head_prefill",
+      "input_id": "causal_sequence",
+      "manifest_sha256": "fb2a7fc4a8450e248e0b282bd61ef133ce65ca27667f325418212ed9bf815e6c",
+      "package_id": "protgpt2_b3_multi_head_prefill_fp32_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "B3:nferruz-ProtGPT2:multi_head_prefill",
+      "states_file_sha256": null,
+      "weights_file_sha256": null
+    },
+    {
+      "activations_file_sha256": "cfd304204f07ffa77b2df8ede1cf3f3067e005d60a12cc928b5670e97b0f2ffc",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "multi_head_prefill",
+      "input_id": "causal_sequence",
+      "manifest_sha256": "6dffcc1b1216004894c3c03c71b99d1a47e8e9b6bd99e1bef4f343729094144e",
+      "package_id": "qwen18_multi_head_prefill_bf16_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "T3-2:Qwen-Qwen-1_8B:multi_head_prefill",
+      "states_file_sha256": null,
+      "weights_file_sha256": null
+    },
+    {
+      "activations_file_sha256": "8b12aa6aca348414acb6e75e177dbbb0a77ee67a7ae7b0392ba6b994be878012",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "multi_head_prefill",
+      "input_id": "causal_sequence",
+      "manifest_sha256": "92d92bfed610a8718393cf6b9e5715e128bbae23616c674595dbcef78b244f0b",
+      "package_id": "deepseek_vl_v1_multi_head_prefill_bf16_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "V1:deepseek-ai-deepseek-vl-1.3b-base:multi_head_prefill",
+      "states_file_sha256": null,
+      "weights_file_sha256": null
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 4
+}

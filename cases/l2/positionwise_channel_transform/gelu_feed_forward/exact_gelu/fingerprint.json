@@ -1,0 +1,122 @@
+{
+  "case_id": "gelu_feed_forward",
+  "family": "positionwise_channel_transform",
+  "input_id": "exact_gelu",
+  "internal_depth_scoring_input_count": 21,
+  "packages": [
+    {
+      "activations_file_sha256": "209e3330279f682c216aa34366351d703bbb4fac33b5d0d47649b5a431355378",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "gelu_feed_forward",
+      "input_id": "exact_gelu",
+      "manifest_sha256": "a290bfed814863112339b537b8e67fb8961fdd0e13ea46016e0f29d9faaceb38",
+      "package_id": "whisper_a1_gelu_feed_forward_exact_gelu_fp16_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "A1:Whisper-large-v3:gelu_feed_forward:exact_gelu",
+      "states_file_sha256": null,
+      "weights_file_sha256": "bade65f04de69670993a23eb5474713731f3c80d4f743f4ebe0acdf5a2a73631"
+    },
+    {
+      "activations_file_sha256": "8e356195586368c8ab69223dd97afac0dad347740c04d7e92a1ddebbd8dac0c4",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "gelu_feed_forward",
+      "input_id": "exact_gelu",
+      "manifest_sha256": "6060f87ae4f574c42372bf67af9f5fedc4593b8171bed519e1aef3761ecf9610",
+      "package_id": "dnabert_b1_gelu_feed_forward_exact_gelu_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "B1:DNA_bert_3:gelu_feed_forward:exact_gelu",
+      "states_file_sha256": null,
+      "weights_file_sha256": "cade9363deaddf531b0aa8350dedf502ed83c87bfbfe14be51ae07eb3bc8d9c1"
+    },
+    {
+      "activations_file_sha256": "ab7f716531b7e441685aadf5fbe960ffb867af96a5d8e48ef219ac09e682b3fc",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "gelu_feed_forward",
+      "input_id": "exact_gelu",
+      "manifest_sha256": "650c52c5ae09cb125f96ef104f8940c4c00b7acc8af46f00730813ebde4d1cb5",
+      "package_id": "graphormer_c1_gelu_feed_forward_exact_fp32_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "C1:Graphormer:gelu_feed_forward:exact_gelu",
+      "states_file_sha256": null,
+      "weights_file_sha256": "08fbce1b909edf54b30b2c3f69be30e03df761d061979aecdf8de9f7a1cd75bd"
+    },
+    {
+      "activations_file_sha256": "3861337e4080a9eba80f72009c86beeaf4ab3b09de97f736d4f95ce08361dde9",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "gelu_feed_forward",
+      "input_id": "exact_gelu",
+      "manifest_sha256": "60782a9cc3c21be123971250dd9233f030ad67df8470c35d1e78df671335e2fa",
+      "package_id": "prithvi_wxc_e1_gelu_feed_forward_exact_gelu_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "E1:Prithvi-WxC:gelu_feed_forward:exact_gelu",
+      "states_file_sha256": null,
+      "weights_file_sha256": "c0877d08fe6faee542b53a351d3fb0f3740b17e74a2d3206f6f530a4de0e30ff"
+    },
+    {
+      "activations_file_sha256": "536cd331918f8c4f82dffab8ec657982b207655b4ce5621044b6dfec85a17a8a",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "gelu_feed_forward",
+      "input_id": "exact_gelu",
+      "manifest_sha256": "9f71cdfad5646651ba318728d9c4a91ac6056346380066143fe6106a8a437804",
+      "package_id": "exaone_path_h1_gelu_feed_forward_exact_gelu_fp32_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "H1:EXAONE-Path-2.0:gelu_feed_forward:exact_gelu",
+      "states_file_sha256": null,
+      "weights_file_sha256": "35c11a4ff4871f540454eee0c0e686bfcb48cb97cad7c20a8778f4bf6e2fd92c"
+    },
+    {
+      "activations_file_sha256": "94d75b5e77450fe1947ec6f3e9825fda451a4303059fdc575ffae167f472f24c",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "gelu_feed_forward",
+      "input_id": "exact_gelu",
+      "manifest_sha256": "493c675ab40126939dad45fda145040b6bc26c77e25a06c6697224571bfb88b5",
+      "package_id": "bge_t6_gelu_feed_forward_exact_gelu_fp32_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "T6:BGE-reranker-large:gelu_feed_forward:exact_gelu",
+      "states_file_sha256": null,
+      "weights_file_sha256": "d76a9635b0085ff5d386aacd9df00e49d682c02450f6858d649963ae1278a136"
+    },
+    {
+      "activations_file_sha256": "9a849254d218c4cc42fc94c3cb0df88f02c89b06e7243dea92051f7ab02471d1",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "gelu_feed_forward",
+      "input_id": "exact_gelu",
+      "manifest_sha256": "38900674b1903c01bcea3073dac18ab6961f9a47cbe5d7a279264f1301c83867",
+      "package_id": "internimage_v3_gelu_feed_forward_exact_gelu_fp32_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "V3:InternImage-T:gelu_feed_forward:exact_gelu",
+      "states_file_sha256": null,
+      "weights_file_sha256": "6e80541b9c7f0a485c5fd1de5ad9823fab92de0b4a2e9a223e43cd12025233d9"
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 7
+}

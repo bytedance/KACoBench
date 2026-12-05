@@ -1,0 +1,31 @@
+# Octo v0.1.0 inference compatibility boundary.
+#
+# Keep only versions that Octo itself constrains or that are coupled to its
+# checkpoint/runtime APIs. Transitive utilities are intentionally resolved from
+# the user's configured package source instead of copying one machine's freeze.
+jax==0.4.20
+jaxlib==0.4.20
+flax==0.7.5
+chex==0.1.85
+optax==0.1.5
+orbax-checkpoint==0.4.4
+tensorstore==0.1.45
+distrax==0.1.5
+tensorflow-probability==0.23.0
+tensorflow==2.15.0
+numpy==1.24.3
+ml-dtypes==0.2.0
+scipy==1.12.0
+transformers==4.35.2
+einops==0.8.2
+dm-tree==0.1.9
+ml-collections>=0.1.0,<1
+nvidia-cudnn-cu12==8.9.7.29
+
+# CUDA jaxlib is installed explicitly by setup-octo after this set resolves:
+# reuse the exact wheel when present in the asset bundle, otherwise download
+# the same fixed build from JAX's official release source.
+
+# The pinned BridgeData preparation pipeline (dlimp is loaded from its source checkout).
+tensorflow-datasets==4.9.3
+tensorflow-metadata==1.14.0

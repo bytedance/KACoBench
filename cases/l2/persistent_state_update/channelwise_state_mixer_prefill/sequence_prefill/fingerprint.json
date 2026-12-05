@@ -1,0 +1,26 @@
+{
+  "case_id": "channelwise_state_mixer_prefill",
+  "family": "persistent_state_update",
+  "input_id": "sequence_prefill",
+  "internal_depth_scoring_input_count": 3,
+  "packages": [
+    {
+      "activations_file_sha256": "5378ff58645dc2a4d540166ab54404791d77fa5f831dc0c14de65ddba8a949f7",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "channelwise_state_mixer_prefill",
+      "input_id": "sequence_prefill",
+      "manifest_sha256": "11baa3e9fdbe595182505722ed2e578541fb722e0a6f27f627fe6ad2299a5fb6",
+      "package_id": "mamba1_t1_2_channelwise_state_mixer_prefill_sequence_prefill_fp16_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "T1-2:state-spaces/mamba-2.8b:channelwise_state_mixer_prefill",
+      "states_file_sha256": null,
+      "weights_file_sha256": "af9ae6d69cd73d670580080a565f126bc5162c376bf0d5bdaa9f3091c2dc605d"
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 1
+}

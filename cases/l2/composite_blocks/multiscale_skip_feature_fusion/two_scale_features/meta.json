@@ -1,0 +1,159 @@
+{
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "problem_id": "multiscale_skip_feature_fusion",
+  "failure_score": 0.0,
+  "family": "composite_blocks",
+  "formal_input_panel": {
+    "aggregation_policy": "EQUAL_WEIGHT_DEPTH_THEN_EQUAL_WEIGHT_SOURCE",
+    "depth_selection_policy": "EXPLICIT_SHALLOW_MIDDLE_DEEP_FIRST_MIDDLE_LAST_NO_DUPLICATION",
+    "internal_depth_scoring_input_count": 3,
+    "materialized_source_slots": [
+      "V5"
+    ],
+    "panel_schema": "kaco_l2_formal_input_panel_v1",
+    "payload_contract": {
+      "activations.pt": "REQUIRED",
+      "states.pt": "REQUIRED_IFF_BOUNDARY_HAS_STATE",
+      "weights.pt": "REQUIRED_IFF_BOUNDARY_HAS_CHECKPOINT_PARAMETERS"
+    },
+    "schema": "kaco_l2_formal_input_panel_case_declaration_v1",
+    "selected_source_slots": [
+      "V5"
+    ],
+    "source_coverage_status": "MATERIALIZED",
+    "source_package_count": 1,
+    "source_packages": [
+      {
+        "asset_package": "stable_diffusion_v5_multiscale_skip_feature_fusion_two_scale_features_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "84c2bdfccf64d20fd67e22edbf559cc4fae54718d4b5ebd63b6e0863ba19ffec",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "multiscale_skip_feature_fusion",
+          "input_id": "two_scale_features",
+          "manifest_sha256": "8cfc41c0e146531e95347601d0bef4c93e26822033e37b224cc6f2567c7ad411",
+          "package_id": "stable_diffusion_v5_multiscale_skip_feature_fusion_two_scale_features_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "V5:CompVis-stable-diffusion-v1-4:multiscale_skip_feature_fusion",
+          "states_file_sha256": null,
+          "weights_file_sha256": "35391e3f7a51191b20c343c87f5a4d58d3bbe37278a094336eeed85b3cda4df3"
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "fb5c25117e6c90e6912783c2d3f2fd430bdf2abd935ad414dd79e1aac2158b1d",
+          "scope": "TENSOR_PAYLOAD_AND_EXECUTION_BEFORE_METADATA_ONLY_AMENDMENT",
+          "status": "PASS",
+          "validated_manifest_sha256": "d8631e889f6db59ce3ed354c3bac60acc1f8397adce02cd7a5194ce246be985b"
+        },
+        "package_id": "stable_diffusion_v5_multiscale_skip_feature_fusion_two_scale_features_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": true
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": null,
+            "execution_rank": 11,
+            "model_layer_index": null,
+            "module_path": "up_blocks.3.resnets.2",
+            "stack": null
+          },
+          "middle": {
+            "axis_geometry": null,
+            "execution_rank": 6,
+            "model_layer_index": null,
+            "module_path": "up_blocks.2.resnets.0",
+            "stack": null
+          },
+          "shallow": {
+            "axis_geometry": null,
+            "execution_rank": 0,
+            "model_layer_index": null,
+            "module_path": "up_blocks.0.resnets.0",
+            "stack": null
+          }
+        },
+        "source_id": "V5:CompVis-stable-diffusion-v1-4:multiscale_skip_feature_fusion"
+      }
+    ]
+  },
+  "formal_input_status": "MATERIALIZED",
+  "generator": "frozen_structural",
+  "case_id": "two_scale_features",
+  "input_kind": "real_slice",
+  "level": "l2",
+  "operation": "multiscale_skip_feature_fusion",
+  "parameters": {
+    "condition_size": 128,
+    "groups": 32,
+    "norm_eps": 1e-05,
+    "operation": "multiscale_skip_feature_fusion",
+    "out_channels": 32,
+    "output_scale_factor": 1.0,
+    "skip_channels": 32
+  },
+  "recipe": {
+    "compatibility_instance": {
+      "observation_index": 0,
+      "package_id": "stable_diffusion_v5_multiscale_skip_feature_fusion_rank6_fp16_v1",
+      "source_id": "V5:CompVis-stable-diffusion-v1-4:multiscale_skip_feature_fusion"
+    },
+    "expected_observation_indices": [
+      0,
+      1,
+      2
+    ],
+    "fixture_role": "materialized_observation_bundle_v3",
+    "manifest": "manifest.json",
+    "operation": "multiscale_skip_feature_fusion",
+    "public_proxy": {
+      "dtype": "float16",
+      "formal_scoring_allowed": false,
+      "generator": "frozen_structural",
+      "purpose": "ABI-only debug input; never used for formal baseline or scoring"
+    },
+    "source_packages": [
+      {
+        "asset_package": "stable_diffusion_v5_multiscale_skip_feature_fusion_rank0_fp16_v1",
+        "eligible_layer_rank": 0,
+        "hook_boundary": "one up-block ResnetBlock2D.forward whose input is cat([decoder_feature, same-stage encoder_skip], dim=1); the decoder feature and skip are captured pre-concat from the same denoising invocation and verified bit-for-bit, then the timestep-conditioned residual-conv boundary executes on the merged input",
+        "model_layer_index": null,
+        "module_path": "up_blocks.0.resnets.0",
+        "package_id": "stable_diffusion_v5_multiscale_skip_feature_fusion_rank0_fp16_v1",
+        "source_id": "V5:CompVis-stable-diffusion-v1-4:multiscale_skip_feature_fusion"
+      },
+      {
+        "asset_package": "stable_diffusion_v5_multiscale_skip_feature_fusion_rank6_fp16_v1",
+        "eligible_layer_rank": 6,
+        "hook_boundary": "one up-block ResnetBlock2D.forward whose input is cat([decoder_feature, same-stage encoder_skip], dim=1); the decoder feature and skip are captured pre-concat from the same denoising invocation and verified bit-for-bit, then the timestep-conditioned residual-conv boundary executes on the merged input",
+        "model_layer_index": null,
+        "module_path": "up_blocks.2.resnets.0",
+        "package_id": "stable_diffusion_v5_multiscale_skip_feature_fusion_rank6_fp16_v1",
+        "source_id": "V5:CompVis-stable-diffusion-v1-4:multiscale_skip_feature_fusion"
+      },
+      {
+        "asset_package": "stable_diffusion_v5_multiscale_skip_feature_fusion_rank11_fp16_v1",
+        "eligible_layer_rank": 11,
+        "hook_boundary": "one up-block ResnetBlock2D.forward whose input is cat([decoder_feature, same-stage encoder_skip], dim=1); the decoder feature and skip are captured pre-concat from the same denoising invocation and verified bit-for-bit, then the timestep-conditioned residual-conv boundary executes on the merged input",
+        "model_layer_index": null,
+        "module_path": "up_blocks.3.resnets.2",
+        "package_id": "stable_diffusion_v5_multiscale_skip_feature_fusion_rank11_fp16_v1",
+        "source_id": "V5:CompVis-stable-diffusion-v1-4:multiscale_skip_feature_fusion"
+      }
+    ]
+  },
+  "reference_dtype": "fp16",
+  "runner": "frozen_structural_reference",
+  "score_weight": 1.0,
+  "source": "CompVis/stable-diffusion-v1-4@133a221b8aa7292a167afc5127cb63fb5005638b V5 real COCO forward",
+  "track": ""
+}

@@ -1,0 +1,34 @@
+{
+  "problem_id": "internimage_t_ade20k",
+  "case_id": "full",
+  "slot": "V3",
+  "level": "l3",
+  "family": "vision",
+  "input_kind": "real_checkpoint",
+  "quality_mode": "task_accuracy",
+  "metric_direction": "higher_is_better",
+  "runner": "frozen_segmentation_forward_postprocess",
+  "generator": null,
+  "seed": 20260820,
+  "reference_dtype": "fp32",
+  "parameters": {"phase": "forward_postprocess", "batch_size": 1, "crop_size": [512,512], "classes": 150, "model_config": {"config_id": "upernet_internimage_t_512_160k_ade20k", "model_family": "internimage", "task": "frozen_segmentation", "architecture": "official_mmseg_build_segmentor"}},
+  "model_recipe": {"model": "OpenGVLab/InternImage:upernet_internimage_t_512_160k_ade20k.pth", "revision": "code=31c962dc6c1ceb23e580772f7daaa6944694fbe6;weights=e605869a3b119d8a815830455c47b16f64387cd3", "loader": "official_mmseg_build_segmentor", "processor": "official_upernet_internimage_t_512_160k_ade20k_config_test_pipeline", "dtype": "float32", "trust_remote_code": true, "compat_patch": "unused_mmcv_import_guards_and_DCNv3_runtime_compatibility"},
+  "eval": {
+    "tasks": ["ADE20K_validation_semantic_segmentation"],
+    "protocol": {
+      "processor": "pinned_official_MMSeg_test_pipeline_from_exact_512_config",
+      "postprocess": "MMSeg_inference_resized_to_original_image_geometry_argmax_0_to_149",
+      "carrier": "strict_json_sample_id_geometry_and_row_major_label_RLE",
+      "gold": "ADE20K_PNG_0_ignore_1_to_150_mapped_to_0_to_149",
+      "metric": "mean_IoU_over_150_classes_official_ignore_label"
+    },
+    "dataset_asset": {
+      "dataset_key": "ade20k_segmentation",
+      "input": {"path": "ade20k_validation_inputs.jsonl", "rows": 2000},
+      "reference": {"path": "ade20k_validation_references.jsonl", "rows": 2000, "evaluator_only": true}
+    }
+  },
+  "failure_score": 0.0,
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "score_weight": 1.0
+}

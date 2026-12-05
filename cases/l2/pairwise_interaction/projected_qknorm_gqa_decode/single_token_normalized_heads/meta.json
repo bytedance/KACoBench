@@ -1,0 +1,162 @@
+{
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "problem_id": "projected_qknorm_gqa_decode",
+  "failure_score": 0.0,
+  "family": "pairwise_interaction",
+  "formal_input_panel": {
+    "aggregation_policy": "EQUAL_WEIGHT_DEPTH_THEN_EQUAL_WEIGHT_SOURCE",
+    "depth_selection_policy": "EXPLICIT_SHALLOW_MIDDLE_DEEP_FIRST_MIDDLE_LAST_NO_DUPLICATION",
+    "internal_depth_scoring_input_count": 3,
+    "materialized_source_slots": [
+      "T4-1"
+    ],
+    "panel_schema": "kaco_l2_formal_input_panel_v1",
+    "payload_contract": {
+      "activations.pt": "REQUIRED",
+      "states.pt": "REQUIRED_IFF_BOUNDARY_HAS_STATE",
+      "weights.pt": "REQUIRED_IFF_BOUNDARY_HAS_CHECKPOINT_PARAMETERS"
+    },
+    "schema": "kaco_l2_formal_input_panel_case_declaration_v1",
+    "selected_source_slots": [
+      "T4-1"
+    ],
+    "source_coverage_status": "MATERIALIZED",
+    "source_package_count": 1,
+    "source_packages": [
+      {
+        "asset_package": "exaone4_projected_qknorm_gqa_decode_single_token_normalized_heads_bf16_v1_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "52c1dfe569f1b758d57d3291cca4217e9826bb2d4a464d263b4aa137e618200b",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "projected_qknorm_gqa_decode",
+          "input_id": "single_token_normalized_heads",
+          "manifest_sha256": "f5dd412a98480dbe828a2e7a3a626be7a968f0df5e57db99a9df9c57ffd505d5",
+          "package_id": "exaone4_projected_qknorm_gqa_decode_single_token_normalized_heads_bf16_v1_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "T4-1:exaone-4.0-1.2b:projected_qknorm_gqa_decode",
+          "states_file_sha256": "48f9fb1f2a3b388d838891af703795baa0ef57c5e3af757bf741cc1845717e80",
+          "weights_file_sha256": "84f7b2c0b6831124037b2f4a9a836178ffd5ebc6e2c3f860387ece70bbaaee46"
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "e59db946cb4c61dca339eb56c2a498bbcd4ffd966a0e2aa0f8d7e6784b1062b9",
+          "status": "PASS"
+        },
+        "package_id": "exaone4_projected_qknorm_gqa_decode_single_token_normalized_heads_bf16_v1_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": true,
+          "weights.pt": true
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": null,
+            "execution_rank": 29,
+            "model_layer_index": 29,
+            "module_path": "model.layers.29.self_attn",
+            "stack": null
+          },
+          "middle": {
+            "axis_geometry": null,
+            "execution_rank": 15,
+            "model_layer_index": 15,
+            "module_path": "model.layers.15.self_attn",
+            "stack": null
+          },
+          "shallow": {
+            "axis_geometry": null,
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "model.layers.0.self_attn",
+            "stack": null
+          }
+        },
+        "source_id": "T4-1:exaone-4.0-1.2b:projected_qknorm_gqa_decode"
+      }
+    ]
+  },
+  "formal_input_status": "MATERIALIZED",
+  "generator": "frozen_pairwise",
+  "case_id": "single_token_normalized_heads",
+  "input_kind": "real_slice",
+  "level": "l2",
+  "operation": "projected_qknorm_gqa_decode",
+  "parameters": {
+    "operation": "projected_qknorm_gqa_decode"
+  },
+  "recipe": {
+    "compatibility_instance": {
+      "observation_index": 0,
+      "package_id": "exaone4_projected_qknorm_gqa_decode_single_token_normalized_heads_layer15_bf16_v1",
+      "source_id": "T4-1:exaone-4.0-1.2b:projected_qknorm_gqa_decode"
+    },
+    "expected_observation_indices": [
+      0,
+      1,
+      2
+    ],
+    "fixture_role": "materialized_observation_bundle_v3",
+    "manifest": "manifest.json",
+    "operation": "projected_qknorm_gqa_decode",
+    "public_proxy": {
+      "dtype": "bfloat16",
+      "formal_scoring_allowed": false,
+      "generator": "frozen_pairwise",
+      "parameters": {
+        "batch_size": 1,
+        "head_dim": 16,
+        "heads": 4,
+        "hidden_size": 64,
+        "kv_heads": 2,
+        "kv_len": 16,
+        "norm_eps": 1e-05,
+        "operation": "projected_qknorm_gqa_decode",
+        "seq_len": 16
+      },
+      "purpose": "ABI-only debug input; never used for formal baseline or scoring"
+    },
+    "source_packages": [
+      {
+        "asset_package": "exaone4_projected_qknorm_gqa_decode_single_token_normalized_heads_layer0_bf16_v1",
+        "eligible_layer_rank": 0,
+        "hook_boundary": "one generated token on a legal HumanEval prefix-cache trajectory through the same raw-input QK-norm GQA branch, including K/V append; before residual add",
+        "model_layer_index": 0,
+        "module_path": "model.layers.0.self_attn",
+        "package_id": "exaone4_projected_qknorm_gqa_decode_single_token_normalized_heads_layer0_bf16_v1",
+        "source_id": "T4-1:exaone-4.0-1.2b:projected_qknorm_gqa_decode"
+      },
+      {
+        "asset_package": "exaone4_projected_qknorm_gqa_decode_single_token_normalized_heads_layer15_bf16_v1",
+        "eligible_layer_rank": 15,
+        "hook_boundary": "one generated token on a legal HumanEval prefix-cache trajectory through the same raw-input QK-norm GQA branch, including K/V append; before residual add",
+        "model_layer_index": 15,
+        "module_path": "model.layers.15.self_attn",
+        "package_id": "exaone4_projected_qknorm_gqa_decode_single_token_normalized_heads_layer15_bf16_v1",
+        "source_id": "T4-1:exaone-4.0-1.2b:projected_qknorm_gqa_decode"
+      },
+      {
+        "asset_package": "exaone4_projected_qknorm_gqa_decode_single_token_normalized_heads_layer29_bf16_v1",
+        "eligible_layer_rank": 29,
+        "hook_boundary": "one generated token on a legal HumanEval prefix-cache trajectory through the same raw-input QK-norm GQA branch, including K/V append; before residual add",
+        "model_layer_index": 29,
+        "module_path": "model.layers.29.self_attn",
+        "package_id": "exaone4_projected_qknorm_gqa_decode_single_token_normalized_heads_layer29_bf16_v1",
+        "source_id": "T4-1:exaone-4.0-1.2b:projected_qknorm_gqa_decode"
+      }
+    ]
+  },
+  "reference_dtype": "bf16",
+  "runner": "frozen_pairwise_reference",
+  "score_weight": 1.0,
+  "source": "LGAI-EXAONE/EXAONE-4.0-1.2B@3abf2810673c7c0778df64a73c2d52eab32d91c4",
+  "track": ""
+}

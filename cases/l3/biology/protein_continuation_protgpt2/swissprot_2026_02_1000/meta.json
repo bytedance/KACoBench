@@ -1,0 +1,120 @@
+{
+  "problem_id": "protein_continuation_protgpt2",
+  "case_id": "swissprot_2026_02_1000",
+  "slot": "B3",
+  "level": "l3",
+  "family": "biology",
+  "input_kind": "real_checkpoint",
+  "quality_mode": "task_accuracy",
+  "metric_direction": "lower_is_better",
+  "runner": "frozen_likelihood_reference",
+  "generator": null,
+  "seed": 20260820,
+  "reference_dtype": "fp32",
+  "parameters": {
+    "model_config": {
+      "config_id": "protgpt2",
+      "model_family": "gpt2",
+      "architecture": "GPT2LMHeadModel",
+      "task": "frozen_likelihood"
+    },
+    "batch_size": 1,
+    "seq_len": 512,
+    "phase": "teacher_forced_forward"
+  },
+  "model_recipe": {
+    "model": "nferruz/ProtGPT2",
+    "revision": "ff981fc96771d6f6d3b6453f94772d3cb6c7b90b",
+    "dtype": "fp32",
+    "trust_remote_code": false
+  },
+  "eval": {
+    "tasks": [
+      "protein_continuation_perplexity"
+    ],
+    "protocol": {
+      "metric": "continuation_perplexity",
+      "aggregation": "exp_sum_continuation_nll_over_sum_continuation_tokens",
+      "maximum_full_tokens": 512,
+      "eos_token_id": 0,
+      "eos_included_in_scoring": true,
+      "fixture_in_score": false,
+      "worker_input": "current_sample_opaque_full_token_ids_and_continuation_boundary",
+      "carrier": "strict_json_sample_id_total_nll_and_continuation_token_count",
+      "trusted_reducer": "exp_sum_continuation_nll_over_sum_continuation_tokens"
+    },
+    "max_examples": null,
+    "dataset_asset": {
+      "dataset_key": "uniprot_swissprot_2026_02_continuation_1000",
+      "selected_rows": 1000,
+      "input": {
+        "relative_path": "swissprot_inputs.jsonl",
+        "rows": 1000,
+        "contains_labels": false
+      },
+      "reference": {
+        "relative_path": "swissprot_references.jsonl",
+        "rows": 1000,
+        "evaluator_only": true
+      },
+      "fixture": {
+        "selected_rows": 32,
+        "included_in_benchmark_score": false,
+        "input": {
+          "relative_path": "swissprot_self_check_inputs.jsonl",
+          "rows": 32,
+          "contains_labels": false
+        },
+        "reference": {
+          "relative_path": "swissprot_self_check_references.jsonl",
+          "rows": 32,
+          "self_check_evaluator_only": true
+        }
+      }
+    },
+    "processor_binding": {
+      "repository": "nferruz/ProtGPT2",
+      "revision": "ff981fc96771d6f6d3b6453f94772d3cb6c7b90b",
+      "use_fast": true,
+      "add_special_tokens": false,
+      "members": {
+        "tokenizer.json": {
+          "bytes": 1069833,
+          "sha256": "3e550dd50b13bc05ebbb681b8caa6d3fd9f04879e1f9c5bf3087c3f8517fad3e"
+        },
+        "special_tokens_map.json": {
+          "bytes": 357,
+          "sha256": "a00e1f660c842693e7f667898759c24eb538c2dbb09b91c22dbde1b45d4cdee8"
+        },
+        "merges.txt": {
+          "bytes": 313855,
+          "sha256": "b8d3b38f3e97efa2483bedf198cdb757b988ed17fb080f3cba94869f189eddf6"
+        },
+        "vocab.json": {
+          "bytes": 655440,
+          "sha256": "e89bc0dccbaf4ffbf62771d04e72aa7217c2d7c16bc8e5a8c520597880de3c20"
+        }
+      }
+    },
+    "final_panel": {
+      "initial_panel_size": 1000,
+      "final_panel_size": 1000,
+      "panel_selection_rule": "retain all 1,000 scoring rows in the frozen stable-hash panel order",
+      "final_execution_dtype": "fp32",
+      "loader_max_examples": 1000
+    },
+    "self_check_fixture": {
+      "kind": "protgpt2",
+      "dataset_key": "uniprot_swissprot_2026_02_continuation_1000",
+      "max_examples": 32,
+      "source": "Swiss-Prot public non-scoring continuation fixture",
+      "files": {
+        "inputs": "swissprot_self_check_inputs.jsonl",
+        "references": "swissprot_self_check_references.jsonl"
+      }
+    }
+  },
+  "failure_score": 0.0,
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "score_weight": 1.0
+}

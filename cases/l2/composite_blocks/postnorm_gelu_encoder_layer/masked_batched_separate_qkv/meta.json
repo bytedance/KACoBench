@@ -1,0 +1,168 @@
+{
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "problem_id": "postnorm_gelu_encoder_layer",
+  "failure_score": 0.0,
+  "family": "composite_blocks",
+  "formal_input_panel": {
+    "aggregation_policy": "EQUAL_WEIGHT_DEPTH_THEN_EQUAL_WEIGHT_SOURCE",
+    "depth_selection_policy": "EXPLICIT_SHALLOW_MIDDLE_DEEP_FIRST_MIDDLE_LAST_NO_DUPLICATION",
+    "internal_depth_scoring_input_count": 3,
+    "materialized_source_slots": [
+      "T6"
+    ],
+    "panel_schema": "kaco_l2_formal_input_panel_v1",
+    "payload_contract": {
+      "activations.pt": "REQUIRED",
+      "states.pt": "REQUIRED_IFF_BOUNDARY_HAS_STATE",
+      "weights.pt": "REQUIRED_IFF_BOUNDARY_HAS_CHECKPOINT_PARAMETERS"
+    },
+    "schema": "kaco_l2_formal_input_panel_case_declaration_v1",
+    "selected_source_slots": [
+      "T6"
+    ],
+    "source_coverage_status": "MATERIALIZED",
+    "source_package_count": 1,
+    "source_packages": [
+      {
+        "asset_package": "bge_t6_postnorm_gelu_encoder_masked_batched_fp32_v1_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "71f1d69aa29f8b6a01f6b7da66334b39fe78ad58af79fd3886eaab2f36837601",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "postnorm_gelu_encoder_layer",
+          "input_id": "masked_batched_separate_qkv",
+          "manifest_sha256": "0313fde96d99ae5de586e03e3c3203eb3d7d0890a93814b186d3f259aa625102",
+          "package_id": "bge_t6_postnorm_gelu_encoder_masked_batched_fp32_v1_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "T6:BGE-reranker-large:postnorm_gelu_encoder_layer:masked_batched_separate_qkv",
+          "states_file_sha256": null,
+          "weights_file_sha256": "0b78a78ea224a14d3255e170533ad1f51f8231039e8794e8454bbf00740c426d"
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "5e62f34bf769a34fcc612055e96cdb24ab5c9d4f13d141649710707e26110e47",
+          "status": "PASS"
+        },
+        "package_id": "bge_t6_postnorm_gelu_encoder_masked_batched_fp32_v1_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": true
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": null,
+            "execution_rank": 23,
+            "model_layer_index": 23,
+            "module_path": "roberta.encoder.layer.23",
+            "stack": null
+          },
+          "middle": {
+            "axis_geometry": null,
+            "execution_rank": 12,
+            "model_layer_index": 12,
+            "module_path": "roberta.encoder.layer.12",
+            "stack": null
+          },
+          "shallow": {
+            "axis_geometry": null,
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "roberta.encoder.layer.0",
+            "stack": null
+          }
+        },
+        "source_id": "T6:BGE-reranker-large:postnorm_gelu_encoder_layer:masked_batched_separate_qkv"
+      }
+    ]
+  },
+  "formal_input_status": "MATERIALIZED",
+  "formal_source_slots": [
+    "T6"
+  ],
+  "generator": "frozen_structural",
+  "case_id": "masked_batched_separate_qkv",
+  "input_kind": "real_slice",
+  "level": "l2",
+  "operation": "postnorm_gelu_encoder_layer_separate_qkv_all_bias",
+  "parameters": {
+    "attention_mask_profile": "padding_tail",
+    "norm_eps": 1e-05,
+    "operation": "postnorm_gelu_encoder_layer_separate_qkv_all_bias"
+  },
+  "public_proxy_only": true,
+  "recipe": {
+    "compatibility_instance": {
+      "observation_index": 0,
+      "package_id": "bge_t6_postnorm_gelu_encoder_masked_batched_layer0_fp32_v1",
+      "source_id": "T6:BGE-reranker-large:postnorm_gelu_encoder_layer:masked_batched_separate_qkv"
+    },
+    "expected_observation_indices": [
+      0,
+      1,
+      2
+    ],
+    "fixture_role": "materialized_observation_bundle_v3",
+    "manifest": "manifest.json",
+    "operation": "postnorm_gelu_encoder_layer_separate_qkv_all_bias",
+    "public_proxy": {
+      "dtype": "bfloat16",
+      "formal_scoring_allowed": false,
+      "generator": "frozen_structural",
+      "parameters": {
+        "attention_mask_profile": "padding_tail",
+        "batch_size": 4,
+        "head_dim": 16,
+        "heads": 4,
+        "hidden_size": 64,
+        "intermediate_size": 128,
+        "norm_eps": 1e-05,
+        "operation": "postnorm_gelu_encoder_layer_separate_qkv_all_bias",
+        "seq_len": 16
+      },
+      "purpose": "ABI-only debug input; never used for formal baseline or scoring"
+    },
+    "source_packages": [
+      {
+        "asset_package": "bge_t6_postnorm_gelu_encoder_masked_batched_layer0_fp32_v1",
+        "eligible_layer_rank": 0,
+        "hook_boundary": "XLMRobertaLayer input through separate biased Q/K/V projections, padding-masked global bidirectional attention and biased attention.output.dense, dropout, residual and post-LayerNorm, then exact-GELU biased feed-forward, dropout, residual and the second post-LayerNorm; output is the complete post-norm encoder-layer hidden state",
+        "model_layer_index": 0,
+        "module_path": "roberta.encoder.layer.0",
+        "package_id": "bge_t6_postnorm_gelu_encoder_masked_batched_layer0_fp32_v1",
+        "source_id": "T6:BGE-reranker-large:postnorm_gelu_encoder_layer:masked_batched_separate_qkv"
+      },
+      {
+        "asset_package": "bge_t6_postnorm_gelu_encoder_masked_batched_layer12_fp32_v1",
+        "eligible_layer_rank": 12,
+        "hook_boundary": "XLMRobertaLayer input through separate biased Q/K/V projections, padding-masked global bidirectional attention and biased attention.output.dense, dropout, residual and post-LayerNorm, then exact-GELU biased feed-forward, dropout, residual and the second post-LayerNorm; output is the complete post-norm encoder-layer hidden state",
+        "model_layer_index": 12,
+        "module_path": "roberta.encoder.layer.12",
+        "package_id": "bge_t6_postnorm_gelu_encoder_masked_batched_layer12_fp32_v1",
+        "source_id": "T6:BGE-reranker-large:postnorm_gelu_encoder_layer:masked_batched_separate_qkv"
+      },
+      {
+        "asset_package": "bge_t6_postnorm_gelu_encoder_masked_batched_layer23_fp32_v1",
+        "eligible_layer_rank": 23,
+        "hook_boundary": "XLMRobertaLayer input through separate biased Q/K/V projections, padding-masked global bidirectional attention and biased attention.output.dense, dropout, residual and post-LayerNorm, then exact-GELU biased feed-forward, dropout, residual and the second post-LayerNorm; output is the complete post-norm encoder-layer hidden state",
+        "model_layer_index": 23,
+        "module_path": "roberta.encoder.layer.23",
+        "package_id": "bge_t6_postnorm_gelu_encoder_masked_batched_layer23_fp32_v1",
+        "source_id": "T6:BGE-reranker-large:postnorm_gelu_encoder_layer:masked_batched_separate_qkv"
+      }
+    ]
+  },
+  "reference_dtype": "bf16",
+  "runner": "frozen_structural_reference",
+  "score_weight": 1.0,
+  "source": "declared formal source packages use frozen L3 phase precision and real forward observations; the public proxy is ABI-only",
+  "track": ""
+}

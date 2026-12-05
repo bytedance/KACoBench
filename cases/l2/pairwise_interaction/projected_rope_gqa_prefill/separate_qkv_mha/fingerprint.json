@@ -1,0 +1,26 @@
+{
+  "case_id": "projected_rope_gqa_prefill",
+  "family": "pairwise_interaction",
+  "input_id": "separate_qkv_mha",
+  "internal_depth_scoring_input_count": 3,
+  "packages": [
+    {
+      "activations_file_sha256": "85a9fc7008c62a0d59a1384cc38b672636fd54ce74675f96d1b90278078cc4d9",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "projected_rope_gqa_prefill",
+      "input_id": "separate_qkv_mha",
+      "manifest_sha256": "08dfa0acfedf4b0961891cfde4cd320bcd6884dd6ba5f7dafac04ec45577850f",
+      "package_id": "deepseek_vl_v1_projected_rope_gqa_prefill_separate_qkv_mha_bf16_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "V1:deepseek-ai-deepseek-vl-1.3b-base:projected_rope_gqa_prefill:separate_qkv_mha",
+      "states_file_sha256": null,
+      "weights_file_sha256": "52c5c72a5d6dfb358820794b7396691051068d72ac1dc8983ce4a4775c485607"
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 1
+}

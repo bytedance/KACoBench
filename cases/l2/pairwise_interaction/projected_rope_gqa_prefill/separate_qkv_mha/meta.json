@@ -1,0 +1,114 @@
+{
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "problem_id": "projected_rope_gqa_prefill",
+  "failure_score": 0.0,
+  "family": "pairwise_interaction",
+  "formal_input_panel": {
+    "aggregation_policy": "EQUAL_WEIGHT_DEPTH_THEN_EQUAL_WEIGHT_SOURCE",
+    "depth_selection_policy": "EXPLICIT_SHALLOW_MIDDLE_DEEP_FIRST_MIDDLE_LAST_NO_DUPLICATION",
+    "internal_depth_scoring_input_count": 3,
+    "materialized_source_slots": [
+      "V1"
+    ],
+    "panel_schema": "kaco_l2_formal_input_panel_v1",
+    "payload_contract": {
+      "activations.pt": "REQUIRED",
+      "states.pt": "REQUIRED_IFF_BOUNDARY_HAS_STATE",
+      "weights.pt": "REQUIRED_IFF_BOUNDARY_HAS_CHECKPOINT_PARAMETERS"
+    },
+    "schema": "kaco_l2_formal_input_panel_case_declaration_v1",
+    "selected_source_slots": [
+      "V1"
+    ],
+    "source_coverage_status": "MATERIALIZED",
+    "source_package_count": 1,
+    "source_packages": [
+      {
+        "asset_package": "deepseek_vl_v1_projected_rope_gqa_prefill_separate_qkv_mha_bf16_v1_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "85a9fc7008c62a0d59a1384cc38b672636fd54ce74675f96d1b90278078cc4d9",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "projected_rope_gqa_prefill",
+          "input_id": "separate_qkv_mha",
+          "manifest_sha256": "08dfa0acfedf4b0961891cfde4cd320bcd6884dd6ba5f7dafac04ec45577850f",
+          "package_id": "deepseek_vl_v1_projected_rope_gqa_prefill_separate_qkv_mha_bf16_v1_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "V1:deepseek-ai-deepseek-vl-1.3b-base:projected_rope_gqa_prefill:separate_qkv_mha",
+          "states_file_sha256": null,
+          "weights_file_sha256": "52c5c72a5d6dfb358820794b7396691051068d72ac1dc8983ce4a4775c485607"
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "87dc17859eee7773be9a5ce0c4841a96e5e7c0363eb8a0e785cd184927ccadfb",
+          "status": "PASS"
+        },
+        "package_id": "deepseek_vl_v1_projected_rope_gqa_prefill_separate_qkv_mha_bf16_v1_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": true
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": null,
+            "execution_rank": 23,
+            "model_layer_index": 23,
+            "module_path": "language_model.model.layers.23.self_attn",
+            "stack": "decoder"
+          },
+          "middle": {
+            "axis_geometry": null,
+            "execution_rank": 12,
+            "model_layer_index": 12,
+            "module_path": "language_model.model.layers.12.self_attn",
+            "stack": "decoder"
+          },
+          "shallow": {
+            "axis_geometry": null,
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "language_model.model.layers.0.self_attn",
+            "stack": "decoder"
+          }
+        },
+        "source_id": "V1:deepseek-ai-deepseek-vl-1.3b-base:projected_rope_gqa_prefill:separate_qkv_mha"
+      }
+    ]
+  },
+  "formal_input_status": "MATERIALIZED",
+  "formal_source_slots": [
+    "V1"
+  ],
+  "generator": "frozen_pairwise",
+  "case_id": "separate_qkv_mha",
+  "input_kind": "random",
+  "level": "l2",
+  "operation": "projected_rope_separate_qkv_prefill",
+  "parameters": {
+    "batch_size": 2,
+    "head_dim": 16,
+    "heads": 4,
+    "hidden_size": 64,
+    "kv_heads": 4,
+    "kv_len": 16,
+    "norm_eps": 1e-05,
+    "operation": "projected_rope_separate_qkv_prefill",
+    "seq_len": 16
+  },
+  "public_proxy_only": true,
+  "reference_dtype": "bf16",
+  "runner": "frozen_pairwise_reference",
+  "score_weight": 1.0,
+  "seed": 26602,
+  "source": "public_abi_proxy_pending_formal_materialization",
+  "track": ""
+}

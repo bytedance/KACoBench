@@ -1,0 +1,370 @@
+{
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "problem_id": "multi_head_prefill",
+  "failure_score": 0.0,
+  "family": "pairwise_interaction",
+  "formal_input_panel": {
+    "aggregation_policy": "EQUAL_WEIGHT_DEPTH_THEN_EQUAL_WEIGHT_SOURCE",
+    "depth_selection_policy": "EXPLICIT_SHALLOW_MIDDLE_DEEP_FIRST_MIDDLE_LAST_NO_DUPLICATION",
+    "internal_depth_scoring_input_count": 12,
+    "materialized_source_slots": [
+      "A1",
+      "B3",
+      "T3-2",
+      "V1"
+    ],
+    "panel_schema": "kaco_l2_formal_input_panel_v1",
+    "payload_contract": {
+      "activations.pt": "REQUIRED",
+      "states.pt": "REQUIRED_IFF_BOUNDARY_HAS_STATE",
+      "weights.pt": "REQUIRED_IFF_BOUNDARY_HAS_CHECKPOINT_PARAMETERS"
+    },
+    "schema": "kaco_l2_formal_input_panel_case_declaration_v1",
+    "selected_source_slots": [
+      "A1",
+      "B3",
+      "T3-2",
+      "V1"
+    ],
+    "source_coverage_status": "MATERIALIZED",
+    "source_package_count": 4,
+    "source_packages": [
+      {
+        "asset_package": "whisper_a1_multi_head_prefill_causal_sequence_fp16_v1_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "b09a7b7acdce0b24dcc3666fb70e51344789d0cb9aa58147d7a014ef2c461ad5",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "multi_head_prefill",
+          "input_id": "causal_sequence",
+          "manifest_sha256": "f97cef4601453bbccf83889e975817d2dc5d459a6323e1568741de768650acdb",
+          "package_id": "whisper_a1_multi_head_prefill_causal_sequence_fp16_v1_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "A1:Whisper-large-v3:multi_head_prefill:causal_sequence",
+          "states_file_sha256": null,
+          "weights_file_sha256": null
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "a080f36663635e0197efc2f59e4ee563a6deb381232f777f0250bf3d8f9e084e",
+          "status": "PASS"
+        },
+        "package_id": "whisper_a1_multi_head_prefill_causal_sequence_fp16_v1_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": false
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": null,
+            "execution_rank": 31,
+            "model_layer_index": 31,
+            "module_path": "model.model.decoder.layers.31.self_attn",
+            "stack": "decoder"
+          },
+          "middle": {
+            "axis_geometry": null,
+            "execution_rank": 16,
+            "model_layer_index": 16,
+            "module_path": "model.model.decoder.layers.16.self_attn",
+            "stack": "decoder"
+          },
+          "shallow": {
+            "axis_geometry": null,
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "model.model.decoder.layers.0.self_attn",
+            "stack": "decoder"
+          }
+        },
+        "source_id": "A1:Whisper-large-v3:multi_head_prefill:causal_sequence"
+      },
+      {
+        "asset_package": "protgpt2_b3_multi_head_prefill_fp32_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "ecbcea14d8dc158bf1320546ac533db1464ba893a610fde9cfcac349faa73c32",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "multi_head_prefill",
+          "input_id": "causal_sequence",
+          "manifest_sha256": "fb2a7fc4a8450e248e0b282bd61ef133ce65ca27667f325418212ed9bf815e6c",
+          "package_id": "protgpt2_b3_multi_head_prefill_fp32_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "B3:nferruz-ProtGPT2:multi_head_prefill",
+          "states_file_sha256": null,
+          "weights_file_sha256": null
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "68c807f3ca0e6cdf864de024d103b40a60751b4b225326ff8542f9abaef8f3c5",
+          "status": "PASS"
+        },
+        "package_id": "protgpt2_b3_multi_head_prefill_fp32_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": false
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": null,
+            "execution_rank": 35,
+            "model_layer_index": 35,
+            "module_path": "transformer.h.35.attn",
+            "stack": null
+          },
+          "middle": {
+            "axis_geometry": null,
+            "execution_rank": 18,
+            "model_layer_index": 18,
+            "module_path": "transformer.h.18.attn",
+            "stack": null
+          },
+          "shallow": {
+            "axis_geometry": null,
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "transformer.h.0.attn",
+            "stack": null
+          }
+        },
+        "source_id": "B3:nferruz-ProtGPT2:multi_head_prefill"
+      },
+      {
+        "asset_package": "qwen18_multi_head_prefill_bf16_v1_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "cfd304204f07ffa77b2df8ede1cf3f3067e005d60a12cc928b5670e97b0f2ffc",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "multi_head_prefill",
+          "input_id": "causal_sequence",
+          "manifest_sha256": "6dffcc1b1216004894c3c03c71b99d1a47e8e9b6bd99e1bef4f343729094144e",
+          "package_id": "qwen18_multi_head_prefill_bf16_v1_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "T3-2:Qwen-Qwen-1_8B:multi_head_prefill",
+          "states_file_sha256": null,
+          "weights_file_sha256": null
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "cf2e884c076d18ba20e57ac3249ae8d5d22d57ffad7264999acfd474e1cdadcd",
+          "status": "PASS"
+        },
+        "package_id": "qwen18_multi_head_prefill_bf16_v1_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": false
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": null,
+            "execution_rank": 23,
+            "model_layer_index": 23,
+            "module_path": "transformer.h.23.attn",
+            "stack": "decoder"
+          },
+          "middle": {
+            "axis_geometry": null,
+            "execution_rank": 12,
+            "model_layer_index": 12,
+            "module_path": "transformer.h.12.attn",
+            "stack": "decoder"
+          },
+          "shallow": {
+            "axis_geometry": null,
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "transformer.h.0.attn",
+            "stack": "decoder"
+          }
+        },
+        "source_id": "T3-2:Qwen-Qwen-1_8B:multi_head_prefill"
+      },
+      {
+        "asset_package": "deepseek_vl_v1_multi_head_prefill_bf16_v1_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "8b12aa6aca348414acb6e75e177dbbb0a77ee67a7ae7b0392ba6b994be878012",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "multi_head_prefill",
+          "input_id": "causal_sequence",
+          "manifest_sha256": "92d92bfed610a8718393cf6b9e5715e128bbae23616c674595dbcef78b244f0b",
+          "package_id": "deepseek_vl_v1_multi_head_prefill_bf16_v1_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "V1:deepseek-ai-deepseek-vl-1.3b-base:multi_head_prefill",
+          "states_file_sha256": null,
+          "weights_file_sha256": null
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "9a70cd8bf84d29d2b5cfaf78dd598349606cd4d140cce951287cfeaef71d4bfd",
+          "status": "PASS"
+        },
+        "package_id": "deepseek_vl_v1_multi_head_prefill_bf16_v1_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": false
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": null,
+            "execution_rank": 23,
+            "model_layer_index": 23,
+            "module_path": "language_model.model.layers.23.self_attn",
+            "stack": "decoder"
+          },
+          "middle": {
+            "axis_geometry": null,
+            "execution_rank": 12,
+            "model_layer_index": 12,
+            "module_path": "language_model.model.layers.12.self_attn",
+            "stack": "decoder"
+          },
+          "shallow": {
+            "axis_geometry": null,
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "language_model.model.layers.0.self_attn",
+            "stack": "decoder"
+          }
+        },
+        "source_id": "V1:deepseek-ai-deepseek-vl-1.3b-base:multi_head_prefill"
+      }
+    ]
+  },
+  "formal_input_status": "MATERIALIZED",
+  "generator": "toy_attention",
+  "case_id": "causal_sequence",
+  "input_kind": "real_slice",
+  "level": "l2",
+  "operation": "full_self_attention",
+  "parameters": {
+    "operation": "full_self_attention"
+  },
+  "recipe": {
+    "compatibility_instance": {
+      "observation_index": 0,
+      "package_id": "protgpt2_multi_head_prefill_layer18_bf16_v1",
+      "source_id": "B3:nferruz-ProtGPT2:multi_head_prefill"
+    },
+    "expected_observation_indices": [
+      0,
+      1,
+      2
+    ],
+    "fixture_role": "materialized_observation_bundle_v3",
+    "manifest": "manifest.json",
+    "operation": "full_self_attention",
+    "public_proxy": {
+      "dtype": "bfloat16",
+      "formal_scoring_allowed": false,
+      "generator": "toy_attention",
+      "parameters": {
+        "batch_size": 1,
+        "head_dim": 32,
+        "heads": 4,
+        "kv_heads": 4,
+        "kv_len": 512,
+        "operation": "full_self_attention",
+        "q_len": 512
+      },
+      "purpose": "ABI-only debug input; never used for formal baseline or scoring"
+    },
+    "source_packages": [
+      {
+        "asset_package": "protgpt2_multi_head_prefill_layer0_bf16_v1",
+        "eligible_layer_rank": 0,
+        "hook_boundary": "prepared Q/K/V immediately after one checkpoint-native packed c_attn call; causal attention context ends immediately before c_proj",
+        "model_layer_index": 0,
+        "module_path": "transformer.h.0.attn",
+        "package_id": "protgpt2_multi_head_prefill_layer0_bf16_v1",
+        "source_id": "B3:nferruz-ProtGPT2:multi_head_prefill"
+      },
+      {
+        "asset_package": "protgpt2_multi_head_prefill_layer18_bf16_v1",
+        "eligible_layer_rank": 18,
+        "hook_boundary": "prepared Q/K/V immediately after one checkpoint-native packed c_attn call; causal attention context ends immediately before c_proj",
+        "model_layer_index": 18,
+        "module_path": "transformer.h.18.attn",
+        "package_id": "protgpt2_multi_head_prefill_layer18_bf16_v1",
+        "source_id": "B3:nferruz-ProtGPT2:multi_head_prefill"
+      },
+      {
+        "asset_package": "protgpt2_multi_head_prefill_layer35_bf16_v1",
+        "eligible_layer_rank": 35,
+        "hook_boundary": "prepared Q/K/V immediately after one checkpoint-native packed c_attn call; causal attention context ends immediately before c_proj",
+        "model_layer_index": 35,
+        "module_path": "transformer.h.35.attn",
+        "package_id": "protgpt2_multi_head_prefill_layer35_bf16_v1",
+        "source_id": "B3:nferruz-ProtGPT2:multi_head_prefill"
+      },
+      {
+        "asset_package": "qwen18_multi_head_prefill_layer0_bf16_v1",
+        "eligible_layer_rank": 0,
+        "hook_boundary": "post-RoPE Q/K and projected V at the exact SDPA call; context ends before head merge and c_proj",
+        "model_layer_index": 0,
+        "module_path": "transformer.h.0.attn",
+        "package_id": "qwen18_multi_head_prefill_layer0_bf16_v1",
+        "source_id": "T3-2:Qwen-Qwen-1_8B:multi_head_prefill"
+      },
+      {
+        "asset_package": "qwen18_multi_head_prefill_layer12_bf16_v1",
+        "eligible_layer_rank": 12,
+        "hook_boundary": "post-RoPE Q/K and projected V at the exact SDPA call; context ends before head merge and c_proj",
+        "model_layer_index": 12,
+        "module_path": "transformer.h.12.attn",
+        "package_id": "qwen18_multi_head_prefill_layer12_bf16_v1",
+        "source_id": "T3-2:Qwen-Qwen-1_8B:multi_head_prefill"
+      },
+      {
+        "asset_package": "qwen18_multi_head_prefill_layer23_bf16_v1",
+        "eligible_layer_rank": 23,
+        "hook_boundary": "post-RoPE Q/K and projected V at the exact SDPA call; context ends before head merge and c_proj",
+        "model_layer_index": 23,
+        "module_path": "transformer.h.23.attn",
+        "package_id": "qwen18_multi_head_prefill_layer23_bf16_v1",
+        "source_id": "T3-2:Qwen-Qwen-1_8B:multi_head_prefill"
+      }
+    ]
+  },
+  "reference_dtype": "bf16",
+  "runner": "attention_kv_reference",
+  "score_weight": 1.0,
+  "source": "selected L3 real-forward prepared-Q/K/V materialized packages",
+  "track": ""
+}

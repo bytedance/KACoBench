@@ -1,0 +1,75 @@
+{
+  "problem_id": "instruction_following_qwen_0_8b_prefill",
+  "case_id": "ifeval_official_prefix_60",
+  "slot": "T1-1",
+  "level": "l3",
+  "family": "text",
+  "input_kind": "real_checkpoint",
+  "quality_mode": "task_accuracy",
+  "metric_direction": "higher_is_better",
+  "runner": "frozen_text_generation_reference",
+  "generator": null,
+  "seed": 20260820,
+  "reference_dtype": "bf16",
+  "parameters": {
+    "model_config": {
+      "config_id": "qwen3_5_0_8b",
+      "model_family": "qwen3_5",
+      "task": "frozen_text_generation"
+    },
+    "batch_size": 1,
+    "seq_len": 0,
+    "phase": "prefill",
+    "phase_protocol": "transformer_prefill_decode_v1",
+    "state_adapter": "official_forward_cache_snapshot_v1"
+  },
+  "model_recipe": {
+    "model": "Qwen/Qwen3.5-0.8B",
+    "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+    "dtype": "bf16",
+    "trust_remote_code": false
+  },
+  "eval": {
+    "tasks": ["ifeval"],
+    "protocol": {
+      "metric": "official_prompt_level_strict_accuracy",
+      "prompt_abi": "official_raw_prompt_no_chat_template",
+      "checker_runtime": "google-research/instruction_following_eval@1eb8bb0cbe5fd9072311ae3fd760e3644fee690b",
+      "generation": {"do_sample": false, "num_beams": 1, "max_new_tokens": 1024},
+      "carrier": "strict_json_sample_id_and_text"
+    },
+    "max_examples": null,
+    "self_check_fixture": {
+      "dataset_key": "ifeval_checker_coverage_25_self_check",
+      "source_subdir": "."
+    },
+    "dataset_asset": {
+      "dataset_key": "ifeval_official_prefix_60",
+      "source_revision": "1eb8bb0cbe5fd9072311ae3fd760e3644fee690b",
+      "selected_rows": 60,
+      "input": {
+        "relative_path": "ifeval_inputs.jsonl",
+        "rows": 60,
+        "contains_constraints": false
+      },
+      "reference": {
+        "relative_path": "ifeval_references.jsonl",
+        "rows": 60,
+        "evaluator_only": true
+      }
+    },
+    "text_runtime": {
+      "asset_subdir": "ifeval_official_prefix_60",
+      "input_leaf": {"relative_path": "ifeval_inputs.jsonl", "rows": 60},
+      "reference_leaf": {"relative_path": "ifeval_references.jsonl", "rows": 60},
+      "id_key": "sample_id",
+      "prompt_id": "ifeval_official_raw_prompt_v1",
+      "reference_field": "instruction_id_list",
+      "metric": "ifeval_prompt_level_strict_accuracy",
+      "generation": {"do_sample": false, "num_beams": 1, "max_new_tokens": 1024}
+    }
+  },
+  "failure_score": 0.0,
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "score_weight": 1.0
+}

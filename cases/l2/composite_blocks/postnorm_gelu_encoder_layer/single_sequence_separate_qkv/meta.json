@@ -1,0 +1,167 @@
+{
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "problem_id": "postnorm_gelu_encoder_layer",
+  "failure_score": 0.0,
+  "family": "composite_blocks",
+  "formal_input_panel": {
+    "aggregation_policy": "EQUAL_WEIGHT_DEPTH_THEN_EQUAL_WEIGHT_SOURCE",
+    "depth_selection_policy": "EXPLICIT_SHALLOW_MIDDLE_DEEP_FIRST_MIDDLE_LAST_NO_DUPLICATION",
+    "internal_depth_scoring_input_count": 3,
+    "materialized_source_slots": [
+      "B1"
+    ],
+    "panel_schema": "kaco_l2_formal_input_panel_v1",
+    "payload_contract": {
+      "activations.pt": "REQUIRED",
+      "states.pt": "REQUIRED_IFF_BOUNDARY_HAS_STATE",
+      "weights.pt": "REQUIRED_IFF_BOUNDARY_HAS_CHECKPOINT_PARAMETERS"
+    },
+    "schema": "kaco_l2_formal_input_panel_case_declaration_v1",
+    "selected_source_slots": [
+      "B1"
+    ],
+    "source_coverage_status": "MATERIALIZED",
+    "source_package_count": 1,
+    "source_packages": [
+      {
+        "asset_package": "dnabert_b1_postnorm_gelu_encoder_single_sequence_fp32_v1_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "b19b22a34b82db26c7bd7963e6d502dd0ce1954d722a52dc305117f2744ebaef",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "postnorm_gelu_encoder_layer",
+          "input_id": "single_sequence_separate_qkv",
+          "manifest_sha256": "ecfc64b2d1aed6385a3c0f92c40d002fd632b625326bcf0ba2b34f239b5e4e1b",
+          "package_id": "dnabert_b1_postnorm_gelu_encoder_single_sequence_fp32_v1_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "B1:DNA_bert_3:postnorm_gelu_encoder_layer:single_sequence_separate_qkv",
+          "states_file_sha256": null,
+          "weights_file_sha256": "db5d9c985e212b78d573503cf593b6b9423502ecaaea8d91188080baa800c844"
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "adb75fb39b37bec48aa1007a9643ac520fff2b9d6d16170a841c08b170cede5b",
+          "status": "PASS"
+        },
+        "package_id": "dnabert_b1_postnorm_gelu_encoder_single_sequence_fp32_v1_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": true
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": null,
+            "execution_rank": 11,
+            "model_layer_index": 11,
+            "module_path": "bert.encoder.layer.11",
+            "stack": null
+          },
+          "middle": {
+            "axis_geometry": null,
+            "execution_rank": 6,
+            "model_layer_index": 6,
+            "module_path": "bert.encoder.layer.6",
+            "stack": null
+          },
+          "shallow": {
+            "axis_geometry": null,
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "bert.encoder.layer.0",
+            "stack": null
+          }
+        },
+        "source_id": "B1:DNA_bert_3:postnorm_gelu_encoder_layer:single_sequence_separate_qkv"
+      }
+    ]
+  },
+  "formal_input_status": "MATERIALIZED",
+  "formal_source_slots": [
+    "B1"
+  ],
+  "generator": "frozen_structural",
+  "case_id": "single_sequence_separate_qkv",
+  "input_kind": "real_slice",
+  "level": "l2",
+  "operation": "postnorm_gelu_encoder_layer_separate_qkv_all_bias",
+  "parameters": {
+    "attention_mask_profile": "global",
+    "operation": "postnorm_gelu_encoder_layer_separate_qkv_all_bias"
+  },
+  "public_proxy_only": true,
+  "recipe": {
+    "compatibility_instance": {
+      "observation_index": 0,
+      "package_id": "dnabert_b1_postnorm_gelu_encoder_single_sequence_layer0_fp32_v1",
+      "source_id": "B1:DNA_bert_3:postnorm_gelu_encoder_layer:single_sequence_separate_qkv"
+    },
+    "expected_observation_indices": [
+      0,
+      1,
+      2
+    ],
+    "fixture_role": "materialized_observation_bundle_v3",
+    "manifest": "manifest.json",
+    "operation": "postnorm_gelu_encoder_layer_separate_qkv_all_bias",
+    "public_proxy": {
+      "dtype": "bfloat16",
+      "formal_scoring_allowed": false,
+      "generator": "frozen_structural",
+      "parameters": {
+        "attention_mask_profile": "global",
+        "batch_size": 1,
+        "head_dim": 16,
+        "heads": 4,
+        "hidden_size": 64,
+        "intermediate_size": 128,
+        "norm_eps": 1e-05,
+        "operation": "postnorm_gelu_encoder_layer_separate_qkv_all_bias",
+        "seq_len": 32
+      },
+      "purpose": "ABI-only debug input; never used for formal baseline or scoring"
+    },
+    "source_packages": [
+      {
+        "asset_package": "dnabert_b1_postnorm_gelu_encoder_single_sequence_layer0_fp32_v1",
+        "eligible_layer_rank": 0,
+        "hook_boundary": "BertLayer input through separate biased Q/K/V projections, global bidirectional attention and biased attention.output.dense, dropout, residual and post-LayerNorm, then exact-GELU biased feed-forward, dropout, residual and second post-LayerNorm; output is the complete post-norm encoder-layer hidden state",
+        "model_layer_index": 0,
+        "module_path": "bert.encoder.layer.0",
+        "package_id": "dnabert_b1_postnorm_gelu_encoder_single_sequence_layer0_fp32_v1",
+        "source_id": "B1:DNA_bert_3:postnorm_gelu_encoder_layer:single_sequence_separate_qkv"
+      },
+      {
+        "asset_package": "dnabert_b1_postnorm_gelu_encoder_single_sequence_layer6_fp32_v1",
+        "eligible_layer_rank": 6,
+        "hook_boundary": "BertLayer input through separate biased Q/K/V projections, global bidirectional attention and biased attention.output.dense, dropout, residual and post-LayerNorm, then exact-GELU biased feed-forward, dropout, residual and second post-LayerNorm; output is the complete post-norm encoder-layer hidden state",
+        "model_layer_index": 6,
+        "module_path": "bert.encoder.layer.6",
+        "package_id": "dnabert_b1_postnorm_gelu_encoder_single_sequence_layer6_fp32_v1",
+        "source_id": "B1:DNA_bert_3:postnorm_gelu_encoder_layer:single_sequence_separate_qkv"
+      },
+      {
+        "asset_package": "dnabert_b1_postnorm_gelu_encoder_single_sequence_layer11_fp32_v1",
+        "eligible_layer_rank": 11,
+        "hook_boundary": "BertLayer input through separate biased Q/K/V projections, global bidirectional attention and biased attention.output.dense, dropout, residual and post-LayerNorm, then exact-GELU biased feed-forward, dropout, residual and second post-LayerNorm; output is the complete post-norm encoder-layer hidden state",
+        "model_layer_index": 11,
+        "module_path": "bert.encoder.layer.11",
+        "package_id": "dnabert_b1_postnorm_gelu_encoder_single_sequence_layer11_fp32_v1",
+        "source_id": "B1:DNA_bert_3:postnorm_gelu_encoder_layer:single_sequence_separate_qkv"
+      }
+    ]
+  },
+  "reference_dtype": "bf16",
+  "runner": "frozen_structural_reference",
+  "score_weight": 1.0,
+  "source": "declared formal source packages use frozen L3 phase precision and real forward observations; the public proxy is ABI-only",
+  "track": ""
+}

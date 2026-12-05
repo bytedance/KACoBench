@@ -1,0 +1,158 @@
+{
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "problem_id": "time_conditioned_residual_conv",
+  "failure_score": 0.0,
+  "family": "composite_blocks",
+  "formal_input_panel": {
+    "aggregation_policy": "EQUAL_WEIGHT_DEPTH_THEN_EQUAL_WEIGHT_SOURCE",
+    "depth_selection_policy": "EXPLICIT_SHALLOW_MIDDLE_DEEP_FIRST_MIDDLE_LAST_NO_DUPLICATION",
+    "internal_depth_scoring_input_count": 3,
+    "materialized_source_slots": [
+      "V5"
+    ],
+    "panel_schema": "kaco_l2_formal_input_panel_v1",
+    "payload_contract": {
+      "activations.pt": "REQUIRED",
+      "states.pt": "REQUIRED_IFF_BOUNDARY_HAS_STATE",
+      "weights.pt": "REQUIRED_IFF_BOUNDARY_HAS_CHECKPOINT_PARAMETERS"
+    },
+    "schema": "kaco_l2_formal_input_panel_case_declaration_v1",
+    "selected_source_slots": [
+      "V5"
+    ],
+    "source_coverage_status": "MATERIALIZED",
+    "source_package_count": 1,
+    "source_packages": [
+      {
+        "asset_package": "stable_diffusion_v5_time_conditioned_residual_conv_latent_feature_map_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "b85cc3558dccec7b22ba2a6d60968553e9563ff0ce58af79e606d070bcdd348b",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "time_conditioned_residual_conv",
+          "input_id": "latent_feature_map",
+          "manifest_sha256": "e91b77b32122c8276bf03570754db85503b5b279770ef1ef12da7a070cd9214f",
+          "package_id": "stable_diffusion_v5_time_conditioned_residual_conv_latent_feature_map_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "V5:CompVis-stable-diffusion-v1-4:time_conditioned_residual_conv",
+          "states_file_sha256": null,
+          "weights_file_sha256": "e64e9552a9c1a4ff28aa4a27821d0f94dac534b2eace066d0e2aa04a73ebc86d"
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "8d5e6976d617cf568c2ecd416c6b0eedd90b492e9d1a22af20e807356b1a07fa",
+          "scope": "TENSOR_PAYLOAD_AND_EXECUTION_BEFORE_METADATA_ONLY_AMENDMENT",
+          "status": "PASS",
+          "validated_manifest_sha256": "62dd7ce46b270f5d9e0dab01c7b556b1defd09f5f13a1e500570b658e167ce5c"
+        },
+        "package_id": "stable_diffusion_v5_time_conditioned_residual_conv_latent_feature_map_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": true
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": null,
+            "execution_rank": 21,
+            "model_layer_index": null,
+            "module_path": "up_blocks.3.resnets.2",
+            "stack": null
+          },
+          "middle": {
+            "axis_geometry": null,
+            "execution_rank": 11,
+            "model_layer_index": null,
+            "module_path": "up_blocks.0.resnets.1",
+            "stack": null
+          },
+          "shallow": {
+            "axis_geometry": null,
+            "execution_rank": 0,
+            "model_layer_index": null,
+            "module_path": "down_blocks.0.resnets.0",
+            "stack": null
+          }
+        },
+        "source_id": "V5:CompVis-stable-diffusion-v1-4:time_conditioned_residual_conv"
+      }
+    ]
+  },
+  "formal_input_status": "MATERIALIZED",
+  "generator": "frozen_structural",
+  "case_id": "latent_feature_map",
+  "input_kind": "real_slice",
+  "level": "l2",
+  "operation": "time_conditioned_residual_conv",
+  "parameters": {
+    "condition_size": 128,
+    "groups": 32,
+    "norm_eps": 1e-05,
+    "operation": "time_conditioned_residual_conv",
+    "out_channels": 32,
+    "output_scale_factor": 1.0
+  },
+  "recipe": {
+    "compatibility_instance": {
+      "observation_index": 0,
+      "package_id": "stable_diffusion_v5_time_conditioned_residual_conv_rank11_fp16_v1",
+      "source_id": "V5:CompVis-stable-diffusion-v1-4:time_conditioned_residual_conv"
+    },
+    "expected_observation_indices": [
+      0,
+      1,
+      2
+    ],
+    "fixture_role": "materialized_observation_bundle_v3",
+    "manifest": "manifest.json",
+    "operation": "time_conditioned_residual_conv",
+    "public_proxy": {
+      "dtype": "float16",
+      "formal_scoring_allowed": false,
+      "generator": "frozen_structural",
+      "purpose": "ABI-only debug input; never used for formal baseline or scoring"
+    },
+    "source_packages": [
+      {
+        "asset_package": "stable_diffusion_v5_time_conditioned_residual_conv_rank0_fp16_v1",
+        "eligible_layer_rank": 0,
+        "hook_boundary": "one ResnetBlock2D.forward: GroupNorm norm1, SiLU, biased 3x3 conv1, plus a SiLU-then-biased timestep projection added between the convolutions, GroupNorm norm2, SiLU, biased 3x3 conv2, identity/1x1 shortcut and output-scale residual; output captured before the enclosing block returns",
+        "model_layer_index": null,
+        "module_path": "down_blocks.0.resnets.0",
+        "package_id": "stable_diffusion_v5_time_conditioned_residual_conv_rank0_fp16_v1",
+        "source_id": "V5:CompVis-stable-diffusion-v1-4:time_conditioned_residual_conv"
+      },
+      {
+        "asset_package": "stable_diffusion_v5_time_conditioned_residual_conv_rank11_fp16_v1",
+        "eligible_layer_rank": 11,
+        "hook_boundary": "one ResnetBlock2D.forward: GroupNorm norm1, SiLU, biased 3x3 conv1, plus a SiLU-then-biased timestep projection added between the convolutions, GroupNorm norm2, SiLU, biased 3x3 conv2, identity/1x1 shortcut and output-scale residual; output captured before the enclosing block returns",
+        "model_layer_index": null,
+        "module_path": "up_blocks.1.resnets.0",
+        "package_id": "stable_diffusion_v5_time_conditioned_residual_conv_rank11_fp16_v1",
+        "source_id": "V5:CompVis-stable-diffusion-v1-4:time_conditioned_residual_conv"
+      },
+      {
+        "asset_package": "stable_diffusion_v5_time_conditioned_residual_conv_rank21_fp16_v1",
+        "eligible_layer_rank": 21,
+        "hook_boundary": "one ResnetBlock2D.forward: GroupNorm norm1, SiLU, biased 3x3 conv1, plus a SiLU-then-biased timestep projection added between the convolutions, GroupNorm norm2, SiLU, biased 3x3 conv2, identity/1x1 shortcut and output-scale residual; output captured before the enclosing block returns",
+        "model_layer_index": null,
+        "module_path": "mid_block.resnets.1",
+        "package_id": "stable_diffusion_v5_time_conditioned_residual_conv_rank21_fp16_v1",
+        "source_id": "V5:CompVis-stable-diffusion-v1-4:time_conditioned_residual_conv"
+      }
+    ]
+  },
+  "reference_dtype": "fp16",
+  "runner": "frozen_structural_reference",
+  "score_weight": 1.0,
+  "source": "CompVis/stable-diffusion-v1-4@133a221b8aa7292a167afc5127cb63fb5005638b V5 real COCO forward",
+  "track": ""
+}

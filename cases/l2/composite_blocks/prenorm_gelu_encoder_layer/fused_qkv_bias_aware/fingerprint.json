@@ -1,0 +1,26 @@
+{
+  "case_id": "prenorm_gelu_encoder_layer",
+  "family": "composite_blocks",
+  "input_id": "fused_qkv_bias_aware",
+  "internal_depth_scoring_input_count": 3,
+  "packages": [
+    {
+      "activations_file_sha256": "4fb2905f0178f98273f6fa911e5c412b4ba0508e74d515fc26122cc833dc7b9d",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "prenorm_gelu_encoder_layer",
+      "input_id": "fused_qkv_bias_aware",
+      "manifest_sha256": "c63b93325577c275722d5b0531fc08738cb45ce4b886396e72ee31c3d39310da",
+      "package_id": "exaone_path_h1_prenorm_gelu_encoder_fused_qkv_fp32_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "H1:EXAONE-Path-2.0:prenorm_gelu_encoder_layer:fused_qkv_bias_aware",
+      "states_file_sha256": null,
+      "weights_file_sha256": "89d4b17a26b1bf8a914f192005de76b3647a1653be90d99fc7e6b6b345c618ea"
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 1
+}

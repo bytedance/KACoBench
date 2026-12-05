@@ -1,0 +1,52 @@
+{
+  "problem_id": "granite_hotpotqa_generation_joint",
+  "case_id": "hotpotqa_distractor_stratified_1000",
+  "slot": "T2-1",
+  "level": "l3",
+  "family": "text",
+  "input_kind": "real_checkpoint",
+  "quality_mode": "task_accuracy",
+  "metric_direction": "higher_is_better",
+  "runner": "frozen_text_generation_reference",
+  "generator": null,
+  "seed": 20260820,
+  "reference_dtype": "bf16",
+  "parameters": {
+    "model_config": {"config_id": "granite_4_h_350m", "model_family": "granite", "task": "frozen_text_generation", "generation": {"do_sample": false, "num_beams": 1, "max_new_tokens": 32}},
+    "batch_size": 1,
+    "panel_batch_size": 128,
+    "seq_len": 0,
+    "phase": "joint",
+    "phase_kind": "composite",
+    "phase_protocol": "autoregressive_joint_v1",
+    "state_visibility": "candidate_private"
+  },
+  "model_recipe": {"model": "ibm-granite/granite-4.0-h-350m", "revision": "3b17b717b8f2f5d305b0a92c1491e239aeda19c8", "dtype": "bf16", "trust_remote_code": false},
+  "eval": {
+    "tasks": ["frozen_text_generation"],
+    "max_examples": null,
+    "self_check_fixture": {
+      "dataset_key": "hotpotqa_distractor",
+      "source_subdir": ".",
+      "input_file": "proxy_inputs.jsonl",
+      "reference_file": "proxy_references.jsonl",
+      "max_examples": 8
+    },
+    "text_runtime": {
+      "implementation_priority": "minimal deterministic evidence-only QA prompt plus official-style HotpotQA token F1",
+      "asset_subdir": "hotpotqa_distractor",
+      "input_leaf": {"relative_path": "scoring_inputs.jsonl", "rows": 1000},
+      "reference_leaf": {"relative_path": "scoring_references.jsonl", "rows": 1000},
+      "id_key": "sample_id",
+      "reference_field": "answer",
+      "prompt_id": "hotpotqa_evidence_qa_v1",
+      "metric": "hotpotqa_token_f1",
+      "generation": {"do_sample": false, "num_beams": 1, "max_new_tokens": 32},
+      "primitive_carrier": "strict_json_sample_id_text_v1",
+      "trusted_scorer": "kacobench.evaluation.l3.frozen_text_generation.trusted_reduce_text"
+    }
+  },
+  "failure_score": 0.0,
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "score_weight": 1.0
+}

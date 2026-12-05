@@ -1,0 +1,26 @@
+{
+  "case_id": "gelu_feed_forward_with_layernorm",
+  "family": "positionwise_channel_transform",
+  "input_id": "compact_sequence",
+  "internal_depth_scoring_input_count": 3,
+  "packages": [
+    {
+      "activations_file_sha256": "c0879a275784b7fa2a5a219ec873d26e5b505feabf72347c91dcac9271317fb0",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "gelu_feed_forward_with_layernorm",
+      "input_id": "compact_sequence",
+      "manifest_sha256": "cc3803f416c47b85de112c17a70b7cb3b4a1b8ace0680d6e13d81d55c08d86a3",
+      "package_id": "kosmos2_gelu_feed_forward_with_layernorm_compact_sequence_fp32_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "M1-2:Kosmos-2:gelu_feed_forward_with_layernorm",
+      "states_file_sha256": null,
+      "weights_file_sha256": "ae048c6e799bc8adb186bb31e6ec6a0387606e09719bab2365c0659e912c00a8"
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 1
+}

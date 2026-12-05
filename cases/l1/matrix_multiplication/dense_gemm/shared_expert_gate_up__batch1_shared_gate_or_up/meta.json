@@ -1,0 +1,161 @@
+{
+  "schema_version": 3,
+  "artifact_kind": "kaco_l1_case",
+  "level": "l1",
+  "family": "Matrix Multiplication",
+  "problem_id": "dense_gemm",
+  "case_id": "shared_expert_gate_up__batch1_shared_gate_or_up",
+  "semantic_role": "shared_expert_gate_up",
+  "title": "DeepSeek-OCR shared-expert gate/up — batch1_shared_gate_or_up",
+  "public_operation": "C = A @ B",
+  "tensor_boundary": "normalized pre-MoE hidden x one packed shared-expert gate-or-up weight",
+  "dtype": "bfloat16",
+  "shape": {
+    "shape_id": "batch1_shared_gate_or_up",
+    "m": 1,
+    "k": 1280,
+    "n": 1792
+  },
+  "numerical_and_structural_contract": {
+    "input": {
+      "generator": {
+        "kind": "rmsnorm_persistent_channels",
+        "rms_eps": 1e-06,
+        "outlier_channels": 8,
+        "outlier_gain_min": 8.0,
+        "outlier_gain_max": 12.0,
+        "parameter_provenance": "benchmark_materialization_choice",
+        "evidence": [
+          {
+            "paper": "EAQuant",
+            "url": "https://arxiv.org/abs/2506.13329",
+            "claim": "persistent channel-concentrated activation outliers across MoE experts/layers",
+            "qualification": "architecture-class, not checkpoint measurement"
+          }
+        ]
+      },
+      "weight": {
+        "kind": "iid_uniform_dense",
+        "half_range": "sqrt(3/K)",
+        "fixed_for_operator": true,
+        "properties": [
+          "zero_centered",
+          "symmetric",
+          "flat_value_density",
+          "fully_dense"
+        ],
+        "parameter_provenance": "benchmark_materialization_choice",
+        "evidence": [
+          {
+            "paper": "SmoothQuant",
+            "url": "https://arxiv.org/abs/2211.10438",
+            "claim": "original LLM linear weights are flat and uniform relative to activation outliers",
+            "qualification": "architecture-class, not checkpoint measurement"
+          }
+        ]
+      }
+    },
+    "case": {}
+  },
+  "operand_visibility": {
+    "fixed_build_time": [
+      "b"
+    ],
+    "runtime": [
+      "a"
+    ]
+  },
+  "evidence": {
+    "shape": {
+      "l3_case": "cases/l3/multimodal/deepseek_ocr_olmocr/full/meta.json",
+      "checkpoint": "deepseek-ai/DeepSeek-OCR",
+      "revision": "9f30c71f441d010e5429c532364a86705536c53a",
+      "config_rule": "hidden_size=1280; moe_intermediate_size=896; n_shared_experts=2; batch-1 autoregressive decode"
+    },
+    "numerical_and_structural": [
+      {
+        "paper": "EAQuant",
+        "url": "https://arxiv.org/abs/2506.13329",
+        "claim": "persistent channel-concentrated activation outliers across MoE experts/layers",
+        "qualification": "architecture-class, not checkpoint measurement"
+      },
+      {
+        "paper": "SmoothQuant",
+        "url": "https://arxiv.org/abs/2211.10438",
+        "claim": "original LLM linear weights are flat and uniform relative to activation outliers",
+        "qualification": "architecture-class, not checkpoint measurement"
+      }
+    ]
+  },
+  "generator_binding": {
+    "module": "kacobench.inputs.l1.case_generator",
+    "callable": "materialize_case_input",
+    "implementation_module": "kacobench.inputs.l1.dense_gemm",
+    "contract": "one caller-supplied seed deterministically generates one complete public payload"
+  },
+  "resolved_materialization": {
+    "manifest_header": {},
+    "profile": {
+      "input_id": "MM-D06",
+      "label": "DeepSeek-OCR shared-expert gate/up",
+      "tensor_boundary": "normalized pre-MoE hidden x one packed shared-expert gate-or-up weight",
+      "dtype": "bfloat16",
+      "generator": {
+        "kind": "rmsnorm_persistent_channels",
+        "rms_eps": 1e-06,
+        "outlier_channels": 8,
+        "outlier_gain_min": 8.0,
+        "outlier_gain_max": 12.0,
+        "parameter_provenance": "benchmark_materialization_choice",
+        "evidence": [
+          {
+            "paper": "EAQuant",
+            "url": "https://arxiv.org/abs/2506.13329",
+            "claim": "persistent channel-concentrated activation outliers across MoE experts/layers",
+            "qualification": "architecture-class, not checkpoint measurement"
+          }
+        ]
+      },
+      "weight": {
+        "kind": "iid_uniform_dense",
+        "half_range": "sqrt(3/K)",
+        "fixed_for_operator": true,
+        "properties": [
+          "zero_centered",
+          "symmetric",
+          "flat_value_density",
+          "fully_dense"
+        ],
+        "parameter_provenance": "benchmark_materialization_choice",
+        "evidence": [
+          {
+            "paper": "SmoothQuant",
+            "url": "https://arxiv.org/abs/2211.10438",
+            "claim": "original LLM linear weights are flat and uniform relative to activation outliers",
+            "qualification": "architecture-class, not checkpoint measurement"
+          }
+        ]
+      },
+      "shape_source": {
+        "l3_case": "cases/l3/multimodal/deepseek_ocr_olmocr/full/meta.json",
+        "checkpoint": "deepseek-ai/DeepSeek-OCR",
+        "revision": "9f30c71f441d010e5429c532364a86705536c53a",
+        "config_rule": "hidden_size=1280; moe_intermediate_size=896; n_shared_experts=2; batch-1 autoregressive decode"
+      },
+      "shapes": [
+        {
+          "shape_id": "batch1_shared_gate_or_up",
+          "m": 1,
+          "k": 1280,
+          "n": 1792
+        }
+      ]
+    },
+    "dependencies": []
+  },
+  "provenance": {
+    "source_profile_id": "MM-D06",
+    "source_shape_id": "batch1_shared_gate_or_up",
+    "source_profile_label": "DeepSeek-OCR shared-expert gate/up"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "case_id": "matrix_state_mixer_decode",
+  "family": "persistent_state_update",
+  "input_id": "single_token_state_update",
+  "internal_depth_scoring_input_count": 3,
+  "packages": [
+    {
+      "activations_file_sha256": "50390573c6716b291177caa8d6ecde0b96dec16b71af7445413bea7fc14bf8c2",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "matrix_state_mixer_decode",
+      "input_id": "single_token_state_update",
+      "manifest_sha256": "0b5da27027ffa52dd1b183060d7b8cbc3bd7b146d3164fa49b7f9b18422be0e2",
+      "package_id": "qwen35_matrix_state_mixer_decode_bf16_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "T1-1:qwen-qwen3.5-0.8b:matrix_state_mixer_decode",
+      "states_file_sha256": "2f21cdddcd8e976f130324ae5d91bffbfe2a1341668d41911283699457baeb05",
+      "weights_file_sha256": "fc6603795efd9e5c52efa3085d285279593aa88f19da0c27ddf7b82c843c47a6"
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 1
+}

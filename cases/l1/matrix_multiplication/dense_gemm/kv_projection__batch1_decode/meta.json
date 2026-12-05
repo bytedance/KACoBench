@@ -1,0 +1,155 @@
+{
+  "schema_version": 3,
+  "artifact_kind": "kaco_l1_case",
+  "level": "l1",
+  "family": "Matrix Multiplication",
+  "problem_id": "dense_gemm",
+  "case_id": "kv_projection__batch1_decode",
+  "semantic_role": "kv_projection",
+  "title": "Mistral K/V projection decode — batch1_decode",
+  "public_operation": "C = A @ B",
+  "tensor_boundary": "current post-input-RMSNorm decoder hidden x one K-or-V projection weight",
+  "dtype": "bfloat16",
+  "shape": {
+    "shape_id": "batch1_decode",
+    "m": 1,
+    "k": 4096,
+    "n": 1024
+  },
+  "numerical_and_structural_contract": {
+    "input": {
+      "generator": {
+        "kind": "rmsnorm_persistent_channels",
+        "rms_eps": 1e-05,
+        "outlier_channels": 16,
+        "outlier_gain_min": 8.0,
+        "outlier_gain_max": 12.0,
+        "parameter_provenance": "benchmark_materialization_choice",
+        "evidence": [
+          {
+            "paper": "SmoothQuant",
+            "url": "https://arxiv.org/abs/2211.10438",
+            "claim": "persistent fixed-channel activation outliers at LLM linear inputs"
+          }
+        ]
+      },
+      "weight": {
+        "kind": "iid_uniform_dense",
+        "half_range": "sqrt(3/K)",
+        "fixed_for_operator": true,
+        "properties": [
+          "zero_centered",
+          "symmetric",
+          "flat_value_density",
+          "fully_dense"
+        ],
+        "parameter_provenance": "benchmark_materialization_choice",
+        "evidence": [
+          {
+            "paper": "SmoothQuant",
+            "url": "https://arxiv.org/abs/2211.10438",
+            "claim": "original LLM linear weights are flat and uniform relative to activation outliers"
+          }
+        ]
+      }
+    },
+    "case": {}
+  },
+  "operand_visibility": {
+    "fixed_build_time": [
+      "b"
+    ],
+    "runtime": [
+      "a"
+    ]
+  },
+  "evidence": {
+    "shape": {
+      "l3_case": "cases/l3/text/mistral_gsm8k_decode/gsm8k_test_full_1319/meta.json",
+      "checkpoint": "mistralai/Mistral-7B-v0.1",
+      "revision": "27d67f1b5f57dc0953326b2601d68371d40ea8da",
+      "workload_rule": "batch-1 autoregressive decode has one current token"
+    },
+    "numerical_and_structural": [
+      {
+        "paper": "SmoothQuant",
+        "url": "https://arxiv.org/abs/2211.10438",
+        "claim": "persistent fixed-channel activation outliers at LLM linear inputs"
+      },
+      {
+        "paper": "SmoothQuant",
+        "url": "https://arxiv.org/abs/2211.10438",
+        "claim": "original LLM linear weights are flat and uniform relative to activation outliers"
+      }
+    ]
+  },
+  "generator_binding": {
+    "module": "kacobench.inputs.l1.case_generator",
+    "callable": "materialize_case_input",
+    "implementation_module": "kacobench.inputs.l1.dense_gemm",
+    "contract": "one caller-supplied seed deterministically generates one complete public payload"
+  },
+  "resolved_materialization": {
+    "manifest_header": {},
+    "profile": {
+      "input_id": "MM-D04",
+      "label": "Mistral K/V projection decode",
+      "tensor_boundary": "current post-input-RMSNorm decoder hidden x one K-or-V projection weight",
+      "dtype": "bfloat16",
+      "generator": {
+        "kind": "rmsnorm_persistent_channels",
+        "rms_eps": 1e-05,
+        "outlier_channels": 16,
+        "outlier_gain_min": 8.0,
+        "outlier_gain_max": 12.0,
+        "parameter_provenance": "benchmark_materialization_choice",
+        "evidence": [
+          {
+            "paper": "SmoothQuant",
+            "url": "https://arxiv.org/abs/2211.10438",
+            "claim": "persistent fixed-channel activation outliers at LLM linear inputs"
+          }
+        ]
+      },
+      "weight": {
+        "kind": "iid_uniform_dense",
+        "half_range": "sqrt(3/K)",
+        "fixed_for_operator": true,
+        "properties": [
+          "zero_centered",
+          "symmetric",
+          "flat_value_density",
+          "fully_dense"
+        ],
+        "parameter_provenance": "benchmark_materialization_choice",
+        "evidence": [
+          {
+            "paper": "SmoothQuant",
+            "url": "https://arxiv.org/abs/2211.10438",
+            "claim": "original LLM linear weights are flat and uniform relative to activation outliers"
+          }
+        ]
+      },
+      "shape_source": {
+        "l3_case": "cases/l3/text/mistral_gsm8k_decode/gsm8k_test_full_1319/meta.json",
+        "checkpoint": "mistralai/Mistral-7B-v0.1",
+        "revision": "27d67f1b5f57dc0953326b2601d68371d40ea8da",
+        "workload_rule": "batch-1 autoregressive decode has one current token"
+      },
+      "shapes": [
+        {
+          "shape_id": "batch1_decode",
+          "m": 1,
+          "k": 4096,
+          "n": 1024
+        }
+      ]
+    },
+    "dependencies": []
+  },
+  "provenance": {
+    "source_profile_id": "MM-D04",
+    "source_shape_id": "batch1_decode",
+    "source_profile_label": "Mistral K/V projection decode"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "case_id": "prenorm_projected_cross_attention",
+  "family": "pairwise_interaction",
+  "input_id": "encoder_decoder_branch",
+  "internal_depth_scoring_input_count": 3,
+  "packages": [
+    {
+      "activations_file_sha256": "e710f8b22ffe3b2ffb6585f06c0acfcc673dfa2a332bc505979b39f9b75633a9",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "prenorm_projected_cross_attention",
+      "input_id": "encoder_decoder_branch",
+      "manifest_sha256": "07886b75dc4207dc8b2b878122d391f4815a909d7631064282941c8b3dbda523",
+      "package_id": "seamless_a3_prenorm_projected_cross_attention_encoder_decoder_branch_fp32_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "A3:seamless-m4t-v2-large:prenorm_projected_cross_attention:encoder_decoder_branch",
+      "states_file_sha256": null,
+      "weights_file_sha256": "2c40e8696b37062551236a1baaf8964cdef277f0626fa9e70c52818e187dcaef"
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 1
+}

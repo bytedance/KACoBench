@@ -1,0 +1,162 @@
+{
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "problem_id": "projected_innernorm_causal_mha_decode",
+  "failure_score": 0.0,
+  "family": "pairwise_interaction",
+  "formal_input_panel": {
+    "aggregation_policy": "EQUAL_WEIGHT_DEPTH_THEN_EQUAL_WEIGHT_SOURCE",
+    "depth_selection_policy": "EXPLICIT_SHALLOW_MIDDLE_DEEP_FIRST_MIDDLE_LAST_NO_DUPLICATION",
+    "internal_depth_scoring_input_count": 3,
+    "materialized_source_slots": [
+      "M1-2"
+    ],
+    "panel_schema": "kaco_l2_formal_input_panel_v1",
+    "payload_contract": {
+      "activations.pt": "REQUIRED",
+      "states.pt": "REQUIRED_IFF_BOUNDARY_HAS_STATE",
+      "weights.pt": "REQUIRED_IFF_BOUNDARY_HAS_CHECKPOINT_PARAMETERS"
+    },
+    "schema": "kaco_l2_formal_input_panel_case_declaration_v1",
+    "selected_source_slots": [
+      "M1-2"
+    ],
+    "source_coverage_status": "MATERIALIZED",
+    "source_package_count": 1,
+    "source_packages": [
+      {
+        "asset_package": "kosmos2_projected_innernorm_causal_mha_decode_cache_update_fp32_v1_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "23e608d141783f935f1acd1cc6cd17c9f15a784118da5eb0b4a1539810d4addc",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "projected_innernorm_causal_mha_decode",
+          "input_id": "cache_update",
+          "manifest_sha256": "eba6aa47c2b66d1c7dcb32c0e4390f8d46a9ae3cbf715192003a0f0c047c35f3",
+          "package_id": "kosmos2_projected_innernorm_causal_mha_decode_cache_update_fp32_v1_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "M1-2:Kosmos-2:projected_innernorm_causal_mha_decode",
+          "states_file_sha256": "13c78e10780b39740c6709da7af047a79c988ae536ba52cef11e969819c56f7a",
+          "weights_file_sha256": "68eb90e54722023c15a7bd92dde8bc33dd61d428741112e55291963eb9450980"
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "f3f20f3ffd23031ffd5acfd7f009105037521a103f31a9c8d6d4c2d0e7fd7ce9",
+          "scope": "TENSOR_PAYLOAD_AND_EXECUTION_BEFORE_METADATA_ONLY_AMENDMENT",
+          "status": "PASS",
+          "validated_manifest_sha256": "7062ed81c6731e30022659be59b95134163787e0ba1d849e02d3034016d4b732"
+        },
+        "package_id": "kosmos2_projected_innernorm_causal_mha_decode_cache_update_fp32_v1_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": true,
+          "weights.pt": true
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": null,
+            "execution_rank": 23,
+            "model_layer_index": 23,
+            "module_path": "text_model.model.layers.23.self_attn",
+            "stack": null
+          },
+          "middle": {
+            "axis_geometry": null,
+            "execution_rank": 12,
+            "model_layer_index": 12,
+            "module_path": "text_model.model.layers.12.self_attn",
+            "stack": null
+          },
+          "shallow": {
+            "axis_geometry": null,
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "text_model.model.layers.0.self_attn",
+            "stack": null
+          }
+        },
+        "source_id": "M1-2:Kosmos-2:projected_innernorm_causal_mha_decode"
+      }
+    ]
+  },
+  "formal_input_status": "MATERIALIZED",
+  "generator": "frozen_pairwise",
+  "case_id": "cache_update",
+  "input_kind": "real_slice",
+  "level": "l2",
+  "operation": "projected_innernorm_causal_mha_decode",
+  "parameters": {
+    "operation": "projected_innernorm_causal_mha_decode"
+  },
+  "recipe": {
+    "compatibility_instance": {
+      "observation_index": 0,
+      "package_id": "kosmos2_projected_innernorm_causal_mha_decode_cache_update_layer12_fp32_v1",
+      "source_id": "M1-2:Kosmos-2:projected_innernorm_causal_mha_decode"
+    },
+    "expected_observation_indices": [
+      0,
+      1,
+      2
+    ],
+    "fixture_role": "materialized_observation_bundle_v3",
+    "manifest": "manifest.json",
+    "operation": "projected_innernorm_causal_mha_decode",
+    "public_proxy": {
+      "dtype": "float32",
+      "formal_scoring_allowed": false,
+      "generator": "frozen_pairwise",
+      "parameters": {
+        "batch_size": 1,
+        "head_dim": 16,
+        "heads": 4,
+        "hidden_size": 64,
+        "kv_len": 8,
+        "operation": "projected_innernorm_causal_mha_decode",
+        "seq_len": 8
+      },
+      "purpose": "ABI-only debug input; never used for formal baseline or scoring"
+    },
+    "source_packages": [
+      {
+        "asset_package": "kosmos2_projected_innernorm_causal_mha_decode_cache_update_layer0_fp32_v1",
+        "eligible_layer_rank": 0,
+        "hook_boundary": "single current self_attn_layer_norm output plus same-trajectory prior K/V through biased Q/K/V projection, current K/V append, causal attention, merged-context inner_attn_ln and biased out_proj; returns branch update and the coherently extended K/V cache",
+        "model_layer_index": 0,
+        "module_path": "text_model.model.layers.0.self_attn",
+        "package_id": "kosmos2_projected_innernorm_causal_mha_decode_cache_update_layer0_fp32_v1",
+        "source_id": "M1-2:Kosmos-2:projected_innernorm_causal_mha_decode"
+      },
+      {
+        "asset_package": "kosmos2_projected_innernorm_causal_mha_decode_cache_update_layer12_fp32_v1",
+        "eligible_layer_rank": 12,
+        "hook_boundary": "single current self_attn_layer_norm output plus same-trajectory prior K/V through biased Q/K/V projection, current K/V append, causal attention, merged-context inner_attn_ln and biased out_proj; returns branch update and the coherently extended K/V cache",
+        "model_layer_index": 12,
+        "module_path": "text_model.model.layers.12.self_attn",
+        "package_id": "kosmos2_projected_innernorm_causal_mha_decode_cache_update_layer12_fp32_v1",
+        "source_id": "M1-2:Kosmos-2:projected_innernorm_causal_mha_decode"
+      },
+      {
+        "asset_package": "kosmos2_projected_innernorm_causal_mha_decode_cache_update_layer23_fp32_v1",
+        "eligible_layer_rank": 23,
+        "hook_boundary": "single current self_attn_layer_norm output plus same-trajectory prior K/V through biased Q/K/V projection, current K/V append, causal attention, merged-context inner_attn_ln and biased out_proj; returns branch update and the coherently extended K/V cache",
+        "model_layer_index": 23,
+        "module_path": "text_model.model.layers.23.self_attn",
+        "package_id": "kosmos2_projected_innernorm_causal_mha_decode_cache_update_layer23_fp32_v1",
+        "source_id": "M1-2:Kosmos-2:projected_innernorm_causal_mha_decode"
+      }
+    ]
+  },
+  "reference_dtype": "fp32",
+  "runner": "frozen_pairwise_reference",
+  "score_weight": 1.0,
+  "source": "microsoft/kosmos-2-patch14-224@e91cfbcb4ce051b6a55bfb5f96165a3bbf5eb82c M1-2 real COCO forwards",
+  "track": ""
+}

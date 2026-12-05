@@ -1,0 +1,386 @@
+{
+  "schema_version": 3,
+  "artifact_kind": "kaco_l1_case",
+  "level": "l1",
+  "family": "Recurrent Computation",
+  "problem_id": "direct_matrix_state_recurrence",
+  "case_id": "accumulated_state_step__decode_step_after_kv128",
+  "semantic_role": "accumulated_state_step",
+  "title": "Mamba-2/SSD matrix-state recurrence, single step from accumulated matrix state — decode_step_after_kv128",
+  "public_operation": "S_t^(h) = a_t^(h)*S_{t-1}^(h) + dt_t^(h)*outer(x_t^(h), B_t^(g(h))); y_t^(h) = S_t^(h) @ C_t^(g(h)) + D^(h)*x_t^(h)",
+  "tensor_boundary": "Warm up the same recurrence for frozen kv_len=128, then expose incoming state and one current-step operand set.",
+  "dtype": {
+    "execution_target": "bfloat16",
+    "materialization_and_warmup": "float32",
+    "note": "RC-D01 exposes a full scored operand trajectory from exact zero state; RC-D02 exposes one step after warm-up. No scored work, output, or final state is materialized."
+  },
+  "shape": {
+    "shape_id": "decode_step_after_kv128",
+    "seq_len": 129,
+    "warmup_len": 128,
+    "scored_steps": 1,
+    "num_heads": 48,
+    "head_dim": 32,
+    "state_size": 128,
+    "num_groups": 1
+  },
+  "numerical_and_structural_contract": {
+    "input": {
+      "state_reset": "warmup_trajectory",
+      "regime": "single_step_from_warmup_matrix_state"
+    },
+    "case": {
+      "operands": {
+        "a": {
+          "symbol": "a_t^(h)",
+          "role": "per-head scalar decay",
+          "shape": "[T, num_heads]",
+          "materialization": "source_supported",
+          "value_domain": "(0,1)",
+          "time_varying": true,
+          "evidence": [
+            {
+              "level": "EXACT_OPERATOR",
+              "claim": "exp(dt*A), with dt>0 and A<0"
+            },
+            {
+              "level": "MATCHED_PAPER",
+              "url": "https://arxiv.org/abs/2405.21060",
+              "claim": "scalar per-head SSD decay"
+            }
+          ]
+        },
+        "dt": {
+          "symbol": "dt_t^(h)",
+          "role": "per-head write discretization",
+          "shape": "[T, num_heads]",
+          "materialization": "source_supported",
+          "value_domain": "positive",
+          "time_varying": true,
+          "evidence": [
+            {
+              "level": "EXACT_OPERATOR",
+              "claim": "dt=softplus(dt_raw+dt_bias)>0"
+            }
+          ]
+        },
+        "x": {
+          "symbol": "x_t^(h)",
+          "role": "outer-product row and D-skip input",
+          "shape": "[T, num_heads, head_dim]",
+          "materialization": "source_supported",
+          "value_domain": "signed",
+          "time_varying": true,
+          "evidence": [
+            {
+              "level": "EXACT_OPERATOR",
+              "claim": "the same x drives direct write and D skip"
+            }
+          ]
+        },
+        "B": {
+          "symbol": "B_t^(g)",
+          "role": "group-shared input projection",
+          "shape": "[T, num_groups, state_size]",
+          "materialization": "source_supported",
+          "value_domain": "signed",
+          "time_varying": true,
+          "evidence": [
+            {
+              "level": "EXACT_OPERATOR",
+              "claim": "B is expanded across heads within each group"
+            }
+          ]
+        },
+        "C": {
+          "symbol": "C_t^(g)",
+          "role": "group-shared output projection",
+          "shape": "[T, num_groups, state_size]",
+          "materialization": "source_supported",
+          "value_domain": "signed",
+          "time_varying": true,
+          "evidence": [
+            {
+              "level": "EXACT_OPERATOR",
+              "claim": "C is shared within each group and reads S"
+            }
+          ]
+        },
+        "D": {
+          "symbol": "D^(h)",
+          "role": "static per-head scalar skip",
+          "shape": "[num_heads]",
+          "materialization": "source_supported",
+          "value_domain": "near_one",
+          "time_varying": false,
+          "fixed_for_operator": true,
+          "evidence": [
+            {
+              "level": "EXACT_OPERATOR",
+              "claim": "D is learned, initialized to one, and time-invariant"
+            }
+          ]
+        }
+      },
+      "state_geometry": {
+        "hidden_size": 768,
+        "mamba_expand": 2,
+        "d_inner": 1536,
+        "num_heads": 48,
+        "head_dim": 32,
+        "state_size": 128,
+        "num_groups": 1,
+        "d_conv": 4,
+        "chunk_size": 256,
+        "a_init": "A^(h)=-(h+1)",
+        "state_shape": "S[num_heads, head_dim, state_size]",
+        "note": "1536=48*32; one B/C group is shared by all heads. chunk_size is not an input dimension."
+      },
+      "reference_recurrence": {
+        "source_implementation": "transformers granitemoehybrid.modeling_granitemoehybrid.mamba2_selective_state_update",
+        "source_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/granitemoehybrid/modeling_granitemoehybrid.py",
+        "anchor_paper": {
+          "paper": "Transformers are SSMs: Generalized Models and Efficient Algorithms Through Structured State Space Duality (Mamba-2/SSD)",
+          "url": "https://arxiv.org/abs/2405.21060",
+          "claim": "per-head matrix state with scalar input-dependent decay, group-shared B/C, direct current-input write, and per-head D skip"
+        },
+        "boundary_note": "The boundary consumes discretized a,dt,x,B,C,D. Upstream projection/convolution/activation and downstream normalization/projection are out of scope.",
+        "coefficient_provenance": "a=exp(dt*A), A^(h)=-(h+1), dt=softplus(dt_raw+dt_bias); write=dt*outer(x,B); D reads the same x.",
+        "write_is_direct": "The write content is current x, not a prediction read from old state."
+      },
+      "public_names": [
+        "Direct Matrix-State Recurrence"
+      ]
+    }
+  },
+  "operand_visibility": {
+    "fixed_build_time": [
+      "D"
+    ],
+    "runtime": [
+      "incoming_state",
+      "current_operands_except_D"
+    ]
+  },
+  "evidence": {
+    "shape": {
+      "l3_case": "cases/l3/text/granite_hotpotqa_generation_prefill/hotpotqa_distractor_stratified_1000/meta.json",
+      "decode_l3_case": "cases/l3/text/granite_hotpotqa_generation_decode/hotpotqa_distractor_stratified_1000/meta.json",
+      "checkpoint": "ibm-granite/granite-4.0-h-350m",
+      "revision": "3b17b717b8f2f5d305b0a92c1491e239aeda19c8",
+      "config_rule": "hidden=768, expand=2, heads=48, head_dim=32, state=128, groups=1",
+      "config_source": "pinned checkpoint config.json",
+      "length_provenance_note": "RC-D01 uses complete hotpotqa_evidence_qa_v1 prompts in pinned Granite tokens: p10/p90 968/1777. RC-D02 independently uses decode kv_len=128. SSD chunk size and whitespace-context quartiles are not input lengths."
+    },
+    "numerical_and_structural": [
+      {
+        "level": "EXACT_OPERATOR",
+        "claim": "exp(dt*A), with dt>0 and A<0"
+      },
+      {
+        "level": "MATCHED_PAPER",
+        "url": "https://arxiv.org/abs/2405.21060",
+        "claim": "scalar per-head SSD decay"
+      },
+      {
+        "level": "EXACT_OPERATOR",
+        "claim": "dt=softplus(dt_raw+dt_bias)>0"
+      },
+      {
+        "level": "EXACT_OPERATOR",
+        "claim": "the same x drives direct write and D skip"
+      },
+      {
+        "level": "EXACT_OPERATOR",
+        "claim": "B is expanded across heads within each group"
+      },
+      {
+        "level": "EXACT_OPERATOR",
+        "claim": "C is shared within each group and reads S"
+      },
+      {
+        "level": "EXACT_OPERATOR",
+        "claim": "D is learned, initialized to one, and time-invariant"
+      }
+    ]
+  },
+  "generator_binding": {
+    "module": "kacobench.inputs.l1.case_generator",
+    "callable": "materialize_case_input",
+    "implementation_module": "kacobench.inputs.l1.direct_matrix_state_recurrence",
+    "contract": "one caller-supplied seed deterministically generates one complete public payload"
+  },
+  "resolved_materialization": {
+    "manifest_header": {
+      "public_names": [
+        "Direct Matrix-State Recurrence"
+      ],
+      "reference_recurrence": {
+        "source_implementation": "transformers granitemoehybrid.modeling_granitemoehybrid.mamba2_selective_state_update",
+        "source_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/granitemoehybrid/modeling_granitemoehybrid.py",
+        "anchor_paper": {
+          "paper": "Transformers are SSMs: Generalized Models and Efficient Algorithms Through Structured State Space Duality (Mamba-2/SSD)",
+          "url": "https://arxiv.org/abs/2405.21060",
+          "claim": "per-head matrix state with scalar input-dependent decay, group-shared B/C, direct current-input write, and per-head D skip"
+        },
+        "boundary_note": "The boundary consumes discretized a,dt,x,B,C,D. Upstream projection/convolution/activation and downstream normalization/projection are out of scope.",
+        "coefficient_provenance": "a=exp(dt*A), A^(h)=-(h+1), dt=softplus(dt_raw+dt_bias); write=dt*outer(x,B); D reads the same x.",
+        "write_is_direct": "The write content is current x, not a prediction read from old state."
+      },
+      "state_geometry": {
+        "hidden_size": 768,
+        "mamba_expand": 2,
+        "d_inner": 1536,
+        "num_heads": 48,
+        "head_dim": 32,
+        "state_size": 128,
+        "num_groups": 1,
+        "d_conv": 4,
+        "chunk_size": 256,
+        "a_init": "A^(h)=-(h+1)",
+        "state_shape": "S[num_heads, head_dim, state_size]",
+        "note": "1536=48*32; one B/C group is shared by all heads. chunk_size is not an input dimension."
+      },
+      "operands": {
+        "a": {
+          "symbol": "a_t^(h)",
+          "role": "per-head scalar decay",
+          "shape": "[T, num_heads]",
+          "materialization": "source_supported",
+          "value_domain": "(0,1)",
+          "time_varying": true,
+          "evidence": [
+            {
+              "level": "EXACT_OPERATOR",
+              "claim": "exp(dt*A), with dt>0 and A<0"
+            },
+            {
+              "level": "MATCHED_PAPER",
+              "url": "https://arxiv.org/abs/2405.21060",
+              "claim": "scalar per-head SSD decay"
+            }
+          ]
+        },
+        "dt": {
+          "symbol": "dt_t^(h)",
+          "role": "per-head write discretization",
+          "shape": "[T, num_heads]",
+          "materialization": "source_supported",
+          "value_domain": "positive",
+          "time_varying": true,
+          "evidence": [
+            {
+              "level": "EXACT_OPERATOR",
+              "claim": "dt=softplus(dt_raw+dt_bias)>0"
+            }
+          ]
+        },
+        "x": {
+          "symbol": "x_t^(h)",
+          "role": "outer-product row and D-skip input",
+          "shape": "[T, num_heads, head_dim]",
+          "materialization": "source_supported",
+          "value_domain": "signed",
+          "time_varying": true,
+          "evidence": [
+            {
+              "level": "EXACT_OPERATOR",
+              "claim": "the same x drives direct write and D skip"
+            }
+          ]
+        },
+        "B": {
+          "symbol": "B_t^(g)",
+          "role": "group-shared input projection",
+          "shape": "[T, num_groups, state_size]",
+          "materialization": "source_supported",
+          "value_domain": "signed",
+          "time_varying": true,
+          "evidence": [
+            {
+              "level": "EXACT_OPERATOR",
+              "claim": "B is expanded across heads within each group"
+            }
+          ]
+        },
+        "C": {
+          "symbol": "C_t^(g)",
+          "role": "group-shared output projection",
+          "shape": "[T, num_groups, state_size]",
+          "materialization": "source_supported",
+          "value_domain": "signed",
+          "time_varying": true,
+          "evidence": [
+            {
+              "level": "EXACT_OPERATOR",
+              "claim": "C is shared within each group and reads S"
+            }
+          ]
+        },
+        "D": {
+          "symbol": "D^(h)",
+          "role": "static per-head scalar skip",
+          "shape": "[num_heads]",
+          "materialization": "source_supported",
+          "value_domain": "near_one",
+          "time_varying": false,
+          "fixed_for_operator": true,
+          "evidence": [
+            {
+              "level": "EXACT_OPERATOR",
+              "claim": "D is learned, initialized to one, and time-invariant"
+            }
+          ]
+        }
+      },
+      "shape_source": {
+        "l3_case": "cases/l3/text/granite_hotpotqa_generation_prefill/hotpotqa_distractor_stratified_1000/meta.json",
+        "decode_l3_case": "cases/l3/text/granite_hotpotqa_generation_decode/hotpotqa_distractor_stratified_1000/meta.json",
+        "checkpoint": "ibm-granite/granite-4.0-h-350m",
+        "revision": "3b17b717b8f2f5d305b0a92c1491e239aeda19c8",
+        "config_rule": "hidden=768, expand=2, heads=48, head_dim=32, state=128, groups=1",
+        "config_source": "pinned checkpoint config.json",
+        "length_provenance_note": "RC-D01 uses complete hotpotqa_evidence_qa_v1 prompts in pinned Granite tokens: p10/p90 968/1777. RC-D02 independently uses decode kv_len=128. SSD chunk size and whitespace-context quartiles are not input lengths."
+      },
+      "dtype": {
+        "execution_target": "bfloat16",
+        "materialization_and_warmup": "float32",
+        "note": "RC-D01 exposes a full scored operand trajectory from exact zero state; RC-D02 exposes one step after warm-up. No scored work, output, or final state is materialized."
+      }
+    },
+    "profile": {
+      "input_id": "RC-D02",
+      "label": "Mamba-2/SSD matrix-state recurrence, single step from accumulated matrix state",
+      "regime": "single_step_from_warmup_matrix_state",
+      "state_reset": "warmup_trajectory",
+      "materialization_status": "READY",
+      "description": "Warm up the same recurrence for frozen kv_len=128, then expose incoming state and one current-step operand set.",
+      "length_provenance": {
+        "frozen_artifact": "cases/l3/text/granite_hotpotqa_generation_decode/hotpotqa_distractor_stratified_1000/meta.json",
+        "artifact_sha256": "8ae03bc6c8c7574af911d5ad8848b45ad594e49b2fea2a4b878bee8f99c42450",
+        "field": "parameters.kv_len",
+        "value": 128,
+        "bound_shape_field": "warmup_len",
+        "derivation": "The pinned decode case fixes kv_len=128; the same recurrence warms up 128 steps before one current step."
+      },
+      "shapes": [
+        {
+          "shape_id": "decode_step_after_kv128",
+          "seq_len": 129,
+          "warmup_len": 128,
+          "scored_steps": 1,
+          "num_heads": 48,
+          "head_dim": 32,
+          "state_size": 128,
+          "num_groups": 1
+        }
+      ]
+    },
+    "dependencies": []
+  },
+  "provenance": {
+    "source_profile_id": "RC-D02",
+    "source_shape_id": "decode_step_after_kv128",
+    "source_profile_label": "Mamba-2/SSD matrix-state recurrence, single step from accumulated matrix state"
+  }
+}

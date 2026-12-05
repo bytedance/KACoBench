@@ -1,0 +1,24 @@
+{
+  "case_id": "periodic_neighbor_triplet_topology_construction",
+  "family": "irregular_neighborhood_aggregation",
+  "input_id": "periodic_crystal_graph",
+  "internal_depth_scoring_input_count": 1,
+  "packages": [
+    {
+      "activations_file_sha256": "09caae457d672bc57de76b664005db5f126332aa254efa7f2b22147e4fbd95db",
+      "available_depth_roles": [
+        "shallow"
+      ],
+      "case_id": "periodic_neighbor_triplet_topology_construction",
+      "input_id": "periodic_crystal_graph",
+      "manifest_sha256": "bd98cb45aa8584a284e88f0580dfe9c84c63b440124ca312a6a419f07fbe610f",
+      "package_id": "mattergen_c2_periodic_neighbor_triplet_topology_fp32_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "C2:microsoft-mattergen-base:periodic_neighbor_triplet_topology_construction",
+      "states_file_sha256": null,
+      "weights_file_sha256": null
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 1
+}

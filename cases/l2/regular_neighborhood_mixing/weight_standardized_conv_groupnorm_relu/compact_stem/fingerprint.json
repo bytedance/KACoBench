@@ -1,0 +1,26 @@
+{
+  "case_id": "weight_standardized_conv_groupnorm_relu",
+  "family": "regular_neighborhood_mixing",
+  "input_id": "compact_stem",
+  "internal_depth_scoring_input_count": 3,
+  "packages": [
+    {
+      "activations_file_sha256": "1617591efeec1209e376a8b4496563bbf364e05c05b8477d1f9f6b2e63b904f5",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "weight_standardized_conv_groupnorm_relu",
+      "input_id": "compact_stem",
+      "manifest_sha256": "b655325ef8ec72dce1a2cf851e5d6a673f3c8884549b520b44a9cf81e6d5c40b",
+      "package_id": "octo_r1_weight_standardized_conv_groupnorm_relu_compact_stem_fp32_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "R1:Octo-Base:weight_standardized_conv_groupnorm_relu:compact_stem",
+      "states_file_sha256": null,
+      "weights_file_sha256": "7fc233ee38a3e49e14ba1618b5b6734e8d40220c9ebd2d75786755eac6519edc"
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 1
+}

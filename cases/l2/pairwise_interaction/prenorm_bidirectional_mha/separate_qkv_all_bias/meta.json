@@ -1,0 +1,157 @@
+{
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "problem_id": "prenorm_bidirectional_mha",
+  "failure_score": 0.0,
+  "family": "pairwise_interaction",
+  "formal_input_panel": {
+    "aggregation_policy": "EQUAL_WEIGHT_DEPTH_THEN_EQUAL_WEIGHT_SOURCE",
+    "depth_selection_policy": "EXPLICIT_SHALLOW_MIDDLE_DEEP_FIRST_MIDDLE_LAST_NO_DUPLICATION",
+    "internal_depth_scoring_input_count": 3,
+    "materialized_source_slots": [
+      "B2"
+    ],
+    "panel_schema": "kaco_l2_formal_input_panel_v1",
+    "payload_contract": {
+      "activations.pt": "REQUIRED",
+      "states.pt": "REQUIRED_IFF_BOUNDARY_HAS_STATE",
+      "weights.pt": "REQUIRED_IFF_BOUNDARY_HAS_CHECKPOINT_PARAMETERS"
+    },
+    "schema": "kaco_l2_formal_input_panel_case_declaration_v1",
+    "selected_source_slots": [
+      "B2"
+    ],
+    "source_coverage_status": "MATERIALIZED",
+    "source_package_count": 1,
+    "source_packages": [
+      {
+        "asset_package": "esm1v_b2_prenorm_bidirectional_mha_separate_qkv_all_bias_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "afa9b3d818f8bbd1abf1b02f7cf455fcd9c5899114e684fc5a7bc11798d54f1e",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "prenorm_bidirectional_mha",
+          "input_id": "separate_qkv_all_bias",
+          "manifest_sha256": "87a2f7c10ae957f5bdd85ba9ff43dbf3c5a424b76a373f94bdeff15b01e7297d",
+          "package_id": "esm1v_b2_prenorm_bidirectional_mha_separate_qkv_all_bias_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "B2:esm1v_t33_650M_UR90S_1:prenorm_bidirectional_mha:separate_qkv_all_bias",
+          "states_file_sha256": null,
+          "weights_file_sha256": "78a81200698cc69fb84916dc0ffa270685d1b961754e4c6e12cfc67dcc0bbb76"
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "c313a0bb4ffacab6b7546e741607b378980a26716cda225b33aff202f6a6f2e3",
+          "status": "PASS"
+        },
+        "package_id": "esm1v_b2_prenorm_bidirectional_mha_separate_qkv_all_bias_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": true
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": null,
+            "execution_rank": 32,
+            "model_layer_index": 32,
+            "module_path": "layers.32",
+            "stack": null
+          },
+          "middle": {
+            "axis_geometry": null,
+            "execution_rank": 16,
+            "model_layer_index": 16,
+            "module_path": "layers.16",
+            "stack": null
+          },
+          "shallow": {
+            "axis_geometry": null,
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "layers.0",
+            "stack": null
+          }
+        },
+        "source_id": "B2:esm1v_t33_650M_UR90S_1:prenorm_bidirectional_mha:separate_qkv_all_bias"
+      }
+    ]
+  },
+  "formal_input_status": "MATERIALIZED",
+  "formal_source_slots": [
+    "B2"
+  ],
+  "generator": "frozen_pairwise",
+  "case_id": "separate_qkv_all_bias",
+  "input_kind": "real_slice",
+  "level": "l2",
+  "operation": "prenorm_bidirectional_mha_separate_qkv_all_bias",
+  "parameters": {
+    "attention_mask_profile": "global",
+    "norm_eps": 1e-05,
+    "operation": "prenorm_bidirectional_mha_separate_qkv_all_bias"
+  },
+  "public_proxy_only": true,
+  "recipe": {
+    "compatibility_instance": {
+      "observation_index": 0,
+      "package_id": "esm1v_b2_prenorm_bidirectional_mha_layer16_fp32_v1",
+      "source_id": "B2:esm1v_t33_650M_UR90S_1:prenorm_bidirectional_mha:separate_qkv_all_bias"
+    },
+    "expected_observation_indices": [
+      0,
+      1,
+      2
+    ],
+    "fixture_role": "materialized_observation_bundle_v3",
+    "manifest": "manifest.json",
+    "operation": "prenorm_bidirectional_mha_separate_qkv_all_bias",
+    "public_proxy": {
+      "dtype": "float32",
+      "formal_scoring_allowed": false,
+      "generator": "frozen_pairwise",
+      "purpose": "ABI-only debug input; never used for formal baseline or scoring"
+    },
+    "source_packages": [
+      {
+        "asset_package": "esm1v_b2_prenorm_bidirectional_mha_layer0_fp32_v1",
+        "eligible_layer_rank": 0,
+        "hook_boundary": "official [T,B,1280] TransformerLayer input; handoff transpose to [B,T,1280]; self_attn_layer_norm, separate biased Q/K/V, global bidirectional attention, biased out_proj; output is the branch update before residual",
+        "model_layer_index": 0,
+        "module_path": "layers.0",
+        "package_id": "esm1v_b2_prenorm_bidirectional_mha_layer0_fp32_v1",
+        "source_id": "B2:esm1v_t33_650M_UR90S_1:prenorm_bidirectional_mha:separate_qkv_all_bias"
+      },
+      {
+        "asset_package": "esm1v_b2_prenorm_bidirectional_mha_layer16_fp32_v1",
+        "eligible_layer_rank": 16,
+        "hook_boundary": "official [T,B,1280] TransformerLayer input; handoff transpose to [B,T,1280]; self_attn_layer_norm, separate biased Q/K/V, global bidirectional attention, biased out_proj; output is the branch update before residual",
+        "model_layer_index": 16,
+        "module_path": "layers.16",
+        "package_id": "esm1v_b2_prenorm_bidirectional_mha_layer16_fp32_v1",
+        "source_id": "B2:esm1v_t33_650M_UR90S_1:prenorm_bidirectional_mha:separate_qkv_all_bias"
+      },
+      {
+        "asset_package": "esm1v_b2_prenorm_bidirectional_mha_layer32_fp32_v1",
+        "eligible_layer_rank": 32,
+        "hook_boundary": "official [T,B,1280] TransformerLayer input; handoff transpose to [B,T,1280]; self_attn_layer_norm, separate biased Q/K/V, global bidirectional attention, biased out_proj; output is the branch update before residual",
+        "model_layer_index": 32,
+        "module_path": "layers.32",
+        "package_id": "esm1v_b2_prenorm_bidirectional_mha_layer32_fp32_v1",
+        "source_id": "B2:esm1v_t33_650M_UR90S_1:prenorm_bidirectional_mha:separate_qkv_all_bias"
+      }
+    ]
+  },
+  "reference_dtype": "fp32",
+  "runner": "frozen_pairwise_reference",
+  "score_weight": 1.0,
+  "source": "esm1v_t33_650M_UR90S_1@0b59d87ebef95948c735b1f7aad463dc6dfa991b B2 ProteinGym real forwards",
+  "track": ""
+}

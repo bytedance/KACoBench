@@ -1,0 +1,165 @@
+{
+  "problem_id": "prithvi_wxc_merra2",
+  "case_id": "full",
+  "slot": "E1",
+  "level": "l3",
+  "family": "earth_weather",
+  "input_kind": "real_checkpoint",
+  "quality_mode": "task_accuracy",
+  "metric_direction": "lower_is_better",
+  "runner": "frozen_weather_rollout",
+  "generator": null,
+  "seed": 20260820,
+  "reference_dtype": "fp32",
+  "parameters": {
+    "model_config": {
+      "config_id": "prithvi_wxc_rollout_2300m_v1",
+      "model_family": "prithvi_wxc",
+      "task": "frozen_weather_rollout",
+      "architecture": "PrithviWxC.model.PrithviWxC"
+    },
+    "phase": "autoregressive_rollout",
+    "batch_size": 1,
+    "history_hours": [
+      -6,
+      0
+    ],
+    "step_hours": 6,
+    "reported_horizons_hours": [
+      6,
+      24
+    ]
+  },
+  "model_recipe": {
+    "model": "ibm-nasa-geospatial/Prithvi-WxC-1.0-2300M-rollout",
+    "revision": "53cce4de1e1500dbce42283eae6242e73f60f8a1",
+    "checkpoint_file": "prithvi.wxc.rollout.2300m.v1.pt",
+    "checkpoint_bytes": 28447289145,
+    "checkpoint_sha256": "e66ef85d4e404465a5359b729f115d4bd7a5c5e8016c7b86b5f773d72cef8efa",
+    "checkpoint_source_commit": "7efb72e0f7c4d5d0cb6627dee134e3f8c7e7e178",
+    "loader": "PrithviWxC.model.PrithviWxC",
+    "source_tag": "v1.0.0",
+    "dtype": "fp32",
+    "trust_remote_code": true
+  },
+  "eval": {
+    "tasks": [
+      "MERRA2_global_weather_rollout"
+    ],
+    "protocol": {
+      "worker_input": "current_x_static_climate_input_time_lead_time_tensors_only",
+      "carrier": "dense_finite_fp32_prediction_tensors_at_6h_and_24h",
+      "trusted_metric": "per_variable_latitude_weighted_spatial_RMSE_divided_by_sqrt_anomaly_variance_then_mean",
+      "metric": "variable_normalized_latitude_weighted_RMSE_at_6h_and_24h",
+      "runtime_handoff_status": "FROZEN_OFFICIAL_V1_0_0",
+      "pre_admission_metric_validation": {
+        "status": "REQUIRED_BEFORE_FULL_PANEL_OR_COST_ADMISSION",
+        "reason": "The rollout-checkpoint one-sample normalized RMSE (436.07891845703125) is nearly unchanged from the superseded base-checkpoint smoke (436.0492), despite independently confirmed checkpoint weight differences.",
+        "procedure": "For the same first frozen initialization, compare model outputs and metric computation against the pinned official validation path, and record normalized RMSE per variable and per reported horizon.",
+        "smoke_effect": "None; the existing gpu_real_smoke_pass establishes exact-checkpoint loading and end-to-end execution only."
+      },
+      "official_mapping": {
+        "package_version": "1.0.0",
+        "validation_revision": "79dabfcd17abe77e2d5c696707c0164a04f2ec01",
+        "surface_variables": [
+          "EFLUX",
+          "GWETROOT",
+          "HFLUX",
+          "LAI",
+          "LWGAB",
+          "LWGEM",
+          "LWTUP",
+          "PS",
+          "QV2M",
+          "SLP",
+          "SWGNT",
+          "SWTNT",
+          "T2M",
+          "TQI",
+          "TQL",
+          "TQV",
+          "TS",
+          "U10M",
+          "V10M",
+          "Z0M"
+        ],
+        "static_surface_variables": [
+          "FRACI",
+          "FRLAND",
+          "FROCEAN",
+          "PHIS"
+        ],
+        "vertical_variables": [
+          "CLOUD",
+          "H",
+          "OMEGA",
+          "PL",
+          "QI",
+          "QL",
+          "QV",
+          "T",
+          "U",
+          "V"
+        ],
+        "levels": [
+          34.0,
+          39.0,
+          41.0,
+          43.0,
+          44.0,
+          45.0,
+          48.0,
+          51.0,
+          53.0,
+          56.0,
+          63.0,
+          68.0,
+          71.0,
+          72.0
+        ],
+        "channel_order": "surface_then_vertical_variable_major_level_minor",
+        "scalers": {
+          "input": "musigma_mu_sigma",
+          "static": "seven_unscaled_then_static_musigma",
+          "output": "sqrt_clamped_anomaly_variance"
+        },
+        "target_slicing": {
+          "+6h": 0,
+          "+24h": 3
+        }
+      }
+    },
+    "dataset_asset": {
+      "dataset_key": "prithvi_wxc_official_rollout",
+      "input": {
+        "relative_path": "inputs.jsonl",
+        "rows": 8
+      },
+      "reference": {
+        "relative_path": "evaluator_only/references.jsonl",
+        "rows": 8,
+        "evaluator_only": true
+      },
+      "selected_initializations": [
+        "2020-01-01T06:00:00Z",
+        "2020-01-01T18:00:00Z",
+        "2020-01-02T12:00:00Z",
+        "2020-01-03T00:00:00Z",
+        "2020-01-03T12:00:00Z",
+        "2020-01-04T00:00:00Z",
+        "2020-01-04T18:00:00Z",
+        "2020-01-05T06:00:00Z"
+      ]
+    },
+    "final_panel": {
+      "initial_panel_size": 8,
+      "final_panel_size": 8,
+      "panel_selection_rule": "retain all eight frozen initialization times in their existing manifest order; each remains a complete four-step rollout",
+      "final_execution_dtype": "fp32",
+      "loader_max_examples": 8
+    }
+  },
+  "failure_score": 0.0,
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "score_weight": 1.0
+}

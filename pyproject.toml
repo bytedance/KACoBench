@@ -1,0 +1,102 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kaco-bench"
+version = "0.2.0"
+description = "KACoBench kernel-algorithm co-optimization benchmark for neural-network workloads"
+requires-python = ">=3.11"
+license = {file = "LICENSE"}
+
+# Linux requires a preinstalled CUDA build of PyTorch and Triton: `make setup` creates a
+# --system-site-packages venv that reuses it and installs only the non-Torch dependencies.
+# Reference software versions: PyTorch 2.9.1, CUDA 12.9 and Triton 3.5.1.
+# macOS installs a CPU PyTorch for development checks only, not benchmark timing.
+# Exact versions of the remaining dependencies are recorded in uv.lock and requirements/gpu.txt.
+dependencies = [
+    "torch>=2.3,<2.13; sys_platform == 'darwin'",
+]
+
+# `kaco grade/suite` and `kaco agent run/batch/report`. Available after `uv sync` / `pip install -e .`.
+[project.scripts]
+kaco = "kacobench.cli:main"
+
+[project.optional-dependencies]
+# transformers spans 4.x and 5.x (kacobench/evaluation/cache_compat.py handles the KV/SSM cache API
+# difference); <5.14 excludes a later cache-API change. Benchmark runs use the exact pins in
+# requirements/: 5.12.1 in the main environment and 4.46.3 in the Transformers 4.46 environment.
+#
+# fixtures: checkpoint loading and tensor preparation.
+fixtures = [
+    "transformers>=4.40,<5.14",
+    "safetensors>=0.4,<1",
+]
+# datasets: building the L3 checkpoint/dataset caches and running task-quality evaluation.
+datasets = [
+    "pyarrow==24.0.0",
+    "transformers>=4.40,<5.14",
+    "safetensors>=0.4,<1",
+    "datasets>=2.18,<6",
+]
+# solver: packages installed by default in the self-check environment (not a guarantee to solutions).
+solver = [
+    "numpy",
+    "einops>=0.7,<1",
+    "triton",
+    "transformers>=4.40,<5.14",
+    "safetensors>=0.4,<1",
+    "datasets>=2.18,<6",
+]
+docs = []
+# run: agent configuration (kacobench.operations.config); see config.example.yaml.
+run = [
+    "pydantic>=2,<3",
+    "pyyaml>=6,<7",
+]
+# gpu: the full GPU run environment (run + solver + datasets).
+# None of these packages pulls in another torch build.
+gpu = [
+    "pyarrow==24.0.0",
+    "pydantic>=2,<3",
+    "pyyaml>=6,<7",
+    "numpy",
+    "einops>=0.7,<1",
+    "triton; sys_platform == 'linux'",
+    "transformers>=4.40,<5.14",
+    "safetensors>=0.4,<1",
+    "datasets>=2.18,<6",
+    "pillow",
+]
+
+[tool.uv]
+# Keep uv's cache inside the checkout (gitignored .kaco/) for every uv invocation, including ones
+# that do not go through make. Resolved relative to this file.
+cache-dir = ".kaco/uv-cache"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 88
+# Frozen INT8 reference solutions are graded artifacts; keep them byte-stable.
+extend-exclude = ["kacobench/evaluation/l2/int8_baselines"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+# Named lambdas are a style choice here, not an error.
+ignore = ["E731"]
+
+[tool.ruff.lint.per-file-ignores]
+# Entry-point scripts put the repository root on sys.path before importing the package.
+"scripts/**" = ["E402"]
+
+[tool.setuptools]
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md", "THIRD_PARTY_LICENSES/*.txt"]
+
+[tool.setuptools.packages.find]
+# Install input, evaluation, grading, and sandbox modules together.
+where = ["."]
+include = ["kacobench*"]
+
+[tool.setuptools.package-data]
+"kacobench.evaluation.l2.int8_baselines" = ["manifest.json"]
+"kacobench.data_assets" = ["recipes/*.json"]

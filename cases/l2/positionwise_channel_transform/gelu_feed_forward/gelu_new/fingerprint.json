@@ -1,0 +1,42 @@
+{
+  "case_id": "gelu_feed_forward",
+  "family": "positionwise_channel_transform",
+  "input_id": "gelu_new",
+  "internal_depth_scoring_input_count": 6,
+  "packages": [
+    {
+      "activations_file_sha256": "d8772498d93c57b0f88fb237bac17d2f51f00c4f8c496f91f8ee54adfbeab9db",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "gelu_feed_forward",
+      "input_id": "gelu_new",
+      "manifest_sha256": "349c4c64c92fb66be94602b7eefba37be6c12ca94169a7e0ba8ca1cdd2c0c0b3",
+      "package_id": "protgpt2_b3_gelu_feed_forward_gelu_new_fp32_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "B3:nferruz-ProtGPT2:gelu_feed_forward:gelu_new",
+      "states_file_sha256": null,
+      "weights_file_sha256": "b1e235557e4c560184f9bdd7b520797bc77b749a35680c6a62cf0f466f1dc651"
+    },
+    {
+      "activations_file_sha256": "2d810959d68bd71e148253becc7879933bdd0a35f71373cc2d712016d64c7b8d",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "gelu_feed_forward",
+      "input_id": "gelu_new",
+      "manifest_sha256": "c48aa758eb2f4114032a7efd614a46d0f0c249aad4af9a382bf95d72c83bba61",
+      "package_id": "gptneo_t2_2_gelu_feed_forward_gelu_new_fp32_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "T2-2:EleutherAI-gpt-neo-2.7B:gelu_feed_forward:gelu_new",
+      "states_file_sha256": null,
+      "weights_file_sha256": "1ff6b18896a1743e315b9bce93dcc1ae456ebcb1ec644e6e8ca3e007774a9141"
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 2
+}

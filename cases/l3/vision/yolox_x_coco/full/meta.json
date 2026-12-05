@@ -1,0 +1,72 @@
+{
+  "problem_id": "yolox_x_coco",
+  "case_id": "full",
+  "slot": "V2",
+  "level": "l3",
+  "family": "vision",
+  "input_kind": "real_checkpoint",
+  "quality_mode": "task_accuracy",
+  "metric_direction": "higher_is_better",
+  "runner": "frozen_yolox_forward_postprocess",
+  "generator": null,
+  "seed": 20260820,
+  "reference_dtype": "fp32",
+  "parameters": {
+    "phase": "forward_postprocess",
+    "batch_size": 1,
+    "test_size": [
+      640,
+      640
+    ],
+    "confidence_threshold": 0.01,
+    "nms_threshold": 0.65,
+    "max_detections": 100,
+    "model_config": {
+      "config_id": "yolox_x_0_1_1rc0",
+      "model_family": "yolox",
+      "task": "frozen_yolox",
+      "architecture": "YOLOX"
+    }
+  },
+  "model_recipe": {
+    "model": "Megvii-BaseDetection/YOLOX:yolox_x.pth@0.1.1rc0",
+    "revision": "e1052df71842031413f6030723c3607b839c80ce",
+    "loader": "official_yolox.exp.get_exp",
+    "dtype": "float32",
+    "trust_remote_code": true
+  },
+  "eval": {
+    "tasks": [
+      "COCO_val2017_detection"
+    ],
+    "protocol": {
+      "processor": "official_YOLOX_640_legacy_false_letterbox_fill114_HWC_BGR_to_CHW_BGR_FP32",
+      "postprocess": "official_YOLOX_decode_conf0_01_NMS0_65_then_top100",
+      "carrier": "strict_json_normalized_xyxy_score_class_index_0_to_79",
+      "trusted_mapping": "official_80_index_to_raw_COCO_category_id",
+      "metric": "pycocotools_COCOeval_bbox_mAP_50_95"
+    },
+    "self_check_fixture": {
+      "dataset_key": "coco_train2017_proxy"
+    },
+    "dataset_asset": {
+      "dataset_key": "coco_val2017_instances",
+      "input": {
+        "relative_path": "scoring_panel/inputs_1200.jsonl",
+        "rows": 1200
+      },
+      "reference": {
+        "evaluator_only": true,
+        "relative_path": "scoring_panel/references_1200.jsonl",
+        "rows": 1200
+      }
+    },
+    "final_panel": {
+      "final_panel_size": 1200,
+      "panel_selection_rule": "lowest SHA256('20260820:V2:' + opaque image_id), in hash-rank order; preserves all 80 categories and 13 empty images"
+    }
+  },
+  "failure_score": 0.0,
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "score_weight": 1.0
+}

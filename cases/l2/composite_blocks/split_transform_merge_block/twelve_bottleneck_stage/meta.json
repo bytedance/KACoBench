@@ -1,0 +1,137 @@
+{
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "problem_id": "split_transform_merge_block",
+  "failure_score": 0.0,
+  "family": "composite_blocks",
+  "formal_input_panel": {
+    "aggregation_policy": "EQUAL_WEIGHT_DEPTH_THEN_EQUAL_WEIGHT_SOURCE",
+    "depth_selection_policy": "EXPLICIT_SHALLOW_MIDDLE_DEEP_FIRST_MIDDLE_LAST_NO_DUPLICATION",
+    "internal_depth_scoring_input_count": 2,
+    "materialized_source_slots": [
+      "V2"
+    ],
+    "panel_schema": "kaco_l2_formal_input_panel_v1",
+    "payload_contract": {
+      "activations.pt": "REQUIRED",
+      "states.pt": "REQUIRED_IFF_BOUNDARY_HAS_STATE",
+      "weights.pt": "REQUIRED_IFF_BOUNDARY_HAS_CHECKPOINT_PARAMETERS"
+    },
+    "schema": "kaco_l2_formal_input_panel_case_declaration_v1",
+    "selected_source_slots": [
+      "V2"
+    ],
+    "source_coverage_status": "MATERIALIZED",
+    "source_package_count": 1,
+    "source_packages": [
+      {
+        "asset_package": "yolox_split_transform_merge_block_twelve_bottleneck_stage_fp32_v1_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "deep"
+        ],
+        "depth_scoring_input_count": 2,
+        "fingerprint": {
+          "activations_file_sha256": "bd6dc510d21942044c19fe7d16f8c608f49d2e30604bf65ccfe2439a0d2f03e6",
+          "available_depth_roles": [
+            "shallow",
+            "deep"
+          ],
+          "case_id": "split_transform_merge_block",
+          "input_id": "twelve_bottleneck_stage",
+          "manifest_sha256": "3fe151f59ebdf1fd2aadc1fc6aafdc487ebb4806786f40213e751ce339826142",
+          "package_id": "yolox_split_transform_merge_block_twelve_bottleneck_stage_fp32_v1_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "V2:YOLOX-X:split_transform_merge_block:twelve_bottleneck_stage",
+          "states_file_sha256": null,
+          "weights_file_sha256": "c68a4290c4f9e27839c90741f1fb59ca6c3a61dc400c5bd948defbc52b397d23"
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "1e68a06b0a10ae2d3105ebad622a8eef0e7fc647706c51b809cdef4d618bba96",
+          "status": "PASS"
+        },
+        "package_id": "yolox_split_transform_merge_block_twelve_bottleneck_stage_fp32_v1_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": true
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": null,
+            "execution_rank": 1,
+            "model_layer_index": null,
+            "module_path": "backbone.backbone.dark4.1",
+            "stack": null
+          },
+          "shallow": {
+            "axis_geometry": null,
+            "execution_rank": 0,
+            "model_layer_index": null,
+            "module_path": "backbone.backbone.dark3.1",
+            "stack": null
+          }
+        },
+        "source_id": "V2:YOLOX-X:split_transform_merge_block:twelve_bottleneck_stage"
+      }
+    ]
+  },
+  "formal_input_status": "MATERIALIZED",
+  "generator": "frozen_structural",
+  "case_id": "twelve_bottleneck_stage",
+  "input_kind": "real_slice",
+  "level": "l2",
+  "operation": "split_transform_merge_block",
+  "parameters": {
+    "operation": "split_transform_merge_block"
+  },
+  "recipe": {
+    "compatibility_instance": {
+      "observation_index": 0,
+      "package_id": "yolox_split_transform_merge_block_twelve_bottleneck_stage_rank0_fp32_v1",
+      "source_id": "V2:YOLOX-X:split_transform_merge_block:twelve_bottleneck_stage"
+    },
+    "expected_observation_indices": [
+      0,
+      1,
+      2
+    ],
+    "fixture_role": "materialized_observation_bundle_v3",
+    "manifest": "manifest.json",
+    "operation": "split_transform_merge_block",
+    "public_proxy": {
+      "dtype": "bfloat16",
+      "formal_scoring_allowed": false,
+      "generator": "frozen_structural",
+      "parameters": {
+        "operation": "split_transform_merge_block"
+      },
+      "purpose": "ABI_DEBUG_ONLY"
+    },
+    "schema": "kaco_l2_materialized_observation_v3",
+    "source_packages": [
+      {
+        "asset_package": "yolox_split_transform_merge_block_twelve_bottleneck_stage_rank0_fp32_v1",
+        "eligible_layer_rank": 0,
+        "hook_boundary": "real CSPLayer input through two Conv-BN-SiLU branches, the checkpoint-native residual bottleneck sequence, concatenation and final Conv-BN-SiLU merge",
+        "model_layer_index": "backbone.backbone.dark3.1",
+        "module_path": "backbone.backbone.dark3.1",
+        "package_id": "yolox_split_transform_merge_block_twelve_bottleneck_stage_rank0_fp32_v1",
+        "source_id": "V2:YOLOX-X:split_transform_merge_block:twelve_bottleneck_stage"
+      },
+      {
+        "asset_package": "yolox_split_transform_merge_block_twelve_bottleneck_stage_rank1_fp32_v1",
+        "eligible_layer_rank": 1,
+        "hook_boundary": "real CSPLayer input through two Conv-BN-SiLU branches, the checkpoint-native residual bottleneck sequence, concatenation and final Conv-BN-SiLU merge",
+        "model_layer_index": "backbone.backbone.dark4.1",
+        "module_path": "backbone.backbone.dark4.1",
+        "package_id": "yolox_split_transform_merge_block_twelve_bottleneck_stage_rank1_fp32_v1",
+        "source_id": "V2:YOLOX-X:split_transform_merge_block:twelve_bottleneck_stage"
+      }
+    ]
+  },
+  "reference_dtype": "fp32",
+  "runner": "frozen_structural_reference",
+  "score_weight": 1.0,
+  "source": "V2 YOLOX-X real COCO val2017 forward; complete frozen L3 phase FP32 precision context",
+  "track": ""
+}

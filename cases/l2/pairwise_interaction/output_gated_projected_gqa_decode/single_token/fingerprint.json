@@ -1,0 +1,26 @@
+{
+  "case_id": "output_gated_projected_gqa_decode",
+  "family": "pairwise_interaction",
+  "input_id": "single_token",
+  "internal_depth_scoring_input_count": 3,
+  "packages": [
+    {
+      "activations_file_sha256": "ca54a668646839f1ba8076f9d504494886fa9d9e2aeda821a8527bcb83a90151",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "output_gated_projected_gqa_decode",
+      "input_id": "single_token",
+      "manifest_sha256": "ab8189f513010bc0578879baa8f557a0a50416c1a86f6f584927b9cf548260ef",
+      "package_id": "qwen35_output_gated_projected_gqa_decode_bf16_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "T1-1:qwen-qwen3.5-0.8b:output_gated_projected_gqa_decode",
+      "states_file_sha256": "31b12242e9360d8039e9d9daa23e5b56dd2761321febe5d28696b2e3094dc51e",
+      "weights_file_sha256": "4a5494aa383b844883301d453a9524bc4f7d302a501313cfc47f504bb9585bdb"
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 1
+}

@@ -1,0 +1,382 @@
+{
+  "schema_version": 3,
+  "artifact_kind": "kaco_l1_case",
+  "level": "l1",
+  "family": "Recurrent Computation",
+  "problem_id": "corrective_matrix_state_recurrence",
+  "case_id": "accumulated_state_step__ifeval_p10_current",
+  "semantic_role": "accumulated_state_step",
+  "title": "Gated DeltaNet corrective recurrence, single step from accumulated state — ifeval_p10_current",
+  "public_operation": "Stilde_t = alpha_t*S_{t-1}; p_t = Stilde_t^T @ k_t; e_t = v_t - p_t; S_t = Stilde_t + beta_t*outer(k_t, e_t); y_t = S_t^T @ (q_t / sqrt(d_k))",
+  "tensor_boundary": "Warm up the same recurrence for P raw-prompt steps, then expose incoming state and directly generated current operands; no generated token or P+1 warm-up is used.",
+  "dtype": {
+    "execution_target": "bfloat16",
+    "boundary_operand_generation": "float32",
+    "note": "Operands and warm-up state are generated in float32. No scored operation, output, or final state is materialized."
+  },
+  "shape": {
+    "shape_id": "ifeval_p10_current",
+    "seq_len": 26,
+    "warmup_len": 25,
+    "scored_steps": 1,
+    "num_v_heads": 16,
+    "num_k_heads": 16,
+    "key_head_dim": 128,
+    "value_head_dim": 128
+  },
+  "numerical_and_structural_contract": {
+    "input": {
+      "state_reset": "warmup_trajectory",
+      "regime": "single_step_from_warmup_matrix_state"
+    },
+    "case": {
+      "operands": {
+        "q": {
+          "symbol": "q_t^(h)",
+          "role": "L2-normalized query",
+          "shape": "[T, num_v_heads, key_head_dim]",
+          "materialization": "source_supported",
+          "value_domain": "unit_l2_norm",
+          "time_varying": true,
+          "evidence": [
+            {
+              "level": "EXACT_OPERATOR",
+              "claim": "q is L2-normalized per head and scaled by 1/sqrt(d_k) for the state read"
+            }
+          ]
+        },
+        "k": {
+          "symbol": "k_t^(h)",
+          "role": "L2-normalized key for prediction and corrective write",
+          "shape": "[T, num_k_heads, key_head_dim]",
+          "materialization": "source_supported",
+          "value_domain": "unit_l2_norm",
+          "time_varying": true,
+          "evidence": [
+            {
+              "level": "EXACT_OPERATOR",
+              "claim": "k is L2-normalized per head and used in prediction/write"
+            }
+          ]
+        },
+        "v": {
+          "symbol": "v_t^(h)",
+          "role": "target value for corrective error",
+          "shape": "[T, num_v_heads, value_head_dim]",
+          "materialization": "source_supported",
+          "value_domain": "signed",
+          "time_varying": true,
+          "evidence": [
+            {
+              "level": "EXACT_OPERATOR",
+              "claim": "e=v-Stilde^T k"
+            }
+          ]
+        },
+        "alpha": {
+          "symbol": "alpha_t^(h)",
+          "role": "per-head scalar decay",
+          "shape": "[T, num_v_heads]",
+          "materialization": "source_supported",
+          "value_domain": "(0,1)",
+          "time_varying": true,
+          "evidence": [
+            {
+              "level": "EXACT_OPERATOR",
+              "claim": "alpha=exp(g), g<0"
+            },
+            {
+              "level": "MATCHED_PAPER",
+              "url": "https://arxiv.org/abs/2412.06464",
+              "claim": "data-dependent gated decay"
+            }
+          ]
+        },
+        "beta": {
+          "symbol": "beta_t^(h)",
+          "role": "per-head corrective write gate",
+          "shape": "[T, num_v_heads]",
+          "materialization": "source_supported",
+          "value_domain": "(0,1)",
+          "time_varying": true,
+          "evidence": [
+            {
+              "level": "EXACT_OPERATOR",
+              "claim": "beta=sigmoid(b_raw)"
+            }
+          ]
+        }
+      },
+      "state_geometry": {
+        "hidden_size": 1024,
+        "num_v_heads": 16,
+        "num_k_heads": 16,
+        "key_head_dim": 128,
+        "value_head_dim": 128,
+        "conv_kernel_dim": 4,
+        "full_attention_interval": 4,
+        "q_scale": "1/sqrt(128)",
+        "state_shape": "S[num_v_heads, key_head_dim, value_head_dim]",
+        "note": "num_v_heads=num_k_heads=16, so no head repeat is required."
+      },
+      "reference_recurrence": {
+        "source_implementation": "transformers qwen3_5.modeling_qwen3_5 Qwen3_5GatedDeltaNet torch_recurrent_gated_delta_rule",
+        "source_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5/modeling_qwen3_5.py",
+        "anchor_paper": {
+          "paper": "Gated Delta Networks: Improving Mamba2 with Delta Rule",
+          "url": "https://arxiv.org/abs/2412.06464",
+          "claim": "gated delta-rule update with corrective rank-one write formed from prediction error"
+        },
+        "boundary_note": "The boundary consumes L2-normalized q/k, v, alpha and beta. Upstream projections/convolution/gate generation and downstream normalization/projection are out of scope.",
+        "update_order": [
+          "decay",
+          "prediction",
+          "error",
+          "corrective_write",
+          "query_output"
+        ],
+        "coefficient_provenance": "alpha=exp(-exp(A_log)*softplus(a_raw+dt_bias)) in (0,1), beta=sigmoid(b_raw) in (0,1); q/k are L2-normalized; q is read with 1/sqrt(d_k).",
+        "write_is_corrective": "beta*outer(k,e) uses e=v-Stilde^T k, unlike a direct write."
+      },
+      "public_names": [
+        "Corrective Matrix-State Recurrence"
+      ]
+    }
+  },
+  "operand_visibility": {
+    "fixed_build_time": [],
+    "runtime": [
+      "incoming_state",
+      "current_operands"
+    ]
+  },
+  "evidence": {
+    "shape": {
+      "l3_case": "cases/l3/text/instruction_following_qwen_0_8b_joint/ifeval_official_prefix_60/meta.json",
+      "checkpoint": "Qwen/Qwen3.5-0.8B",
+      "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+      "config_rule": "hidden=1024, value_heads=16, key_heads=16, key_head_dim=128, value_head_dim=128",
+      "config_source": "pinned Qwen3.5 text_config",
+      "length_provenance_note": "Raw IFEval prompts, with no chat template, yield Qwen3.5 model-token nearest-rank P=25/74. RC-C01 scores P steps from zero. RC-C02 performs P unscored recurrence warm-up steps and then exposes one current step; warmup_len is P, not P+1, and no generated model token is required."
+    },
+    "numerical_and_structural": [
+      {
+        "level": "EXACT_OPERATOR",
+        "claim": "q is L2-normalized per head and scaled by 1/sqrt(d_k) for the state read"
+      },
+      {
+        "level": "EXACT_OPERATOR",
+        "claim": "k is L2-normalized per head and used in prediction/write"
+      },
+      {
+        "level": "EXACT_OPERATOR",
+        "claim": "e=v-Stilde^T k"
+      },
+      {
+        "level": "EXACT_OPERATOR",
+        "claim": "alpha=exp(g), g<0"
+      },
+      {
+        "level": "MATCHED_PAPER",
+        "url": "https://arxiv.org/abs/2412.06464",
+        "claim": "data-dependent gated decay"
+      },
+      {
+        "level": "EXACT_OPERATOR",
+        "claim": "beta=sigmoid(b_raw)"
+      }
+    ]
+  },
+  "generator_binding": {
+    "module": "kacobench.inputs.l1.case_generator",
+    "callable": "materialize_case_input",
+    "implementation_module": "kacobench.inputs.l1.corrective_matrix_state_recurrence",
+    "contract": "one caller-supplied seed deterministically generates one complete public payload"
+  },
+  "resolved_materialization": {
+    "manifest_header": {
+      "public_names": [
+        "Corrective Matrix-State Recurrence"
+      ],
+      "reference_recurrence": {
+        "source_implementation": "transformers qwen3_5.modeling_qwen3_5 Qwen3_5GatedDeltaNet torch_recurrent_gated_delta_rule",
+        "source_url": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5/modeling_qwen3_5.py",
+        "anchor_paper": {
+          "paper": "Gated Delta Networks: Improving Mamba2 with Delta Rule",
+          "url": "https://arxiv.org/abs/2412.06464",
+          "claim": "gated delta-rule update with corrective rank-one write formed from prediction error"
+        },
+        "boundary_note": "The boundary consumes L2-normalized q/k, v, alpha and beta. Upstream projections/convolution/gate generation and downstream normalization/projection are out of scope.",
+        "update_order": [
+          "decay",
+          "prediction",
+          "error",
+          "corrective_write",
+          "query_output"
+        ],
+        "coefficient_provenance": "alpha=exp(-exp(A_log)*softplus(a_raw+dt_bias)) in (0,1), beta=sigmoid(b_raw) in (0,1); q/k are L2-normalized; q is read with 1/sqrt(d_k).",
+        "write_is_corrective": "beta*outer(k,e) uses e=v-Stilde^T k, unlike a direct write."
+      },
+      "state_geometry": {
+        "hidden_size": 1024,
+        "num_v_heads": 16,
+        "num_k_heads": 16,
+        "key_head_dim": 128,
+        "value_head_dim": 128,
+        "conv_kernel_dim": 4,
+        "full_attention_interval": 4,
+        "q_scale": "1/sqrt(128)",
+        "state_shape": "S[num_v_heads, key_head_dim, value_head_dim]",
+        "note": "num_v_heads=num_k_heads=16, so no head repeat is required."
+      },
+      "operands": {
+        "q": {
+          "symbol": "q_t^(h)",
+          "role": "L2-normalized query",
+          "shape": "[T, num_v_heads, key_head_dim]",
+          "materialization": "source_supported",
+          "value_domain": "unit_l2_norm",
+          "time_varying": true,
+          "evidence": [
+            {
+              "level": "EXACT_OPERATOR",
+              "claim": "q is L2-normalized per head and scaled by 1/sqrt(d_k) for the state read"
+            }
+          ]
+        },
+        "k": {
+          "symbol": "k_t^(h)",
+          "role": "L2-normalized key for prediction and corrective write",
+          "shape": "[T, num_k_heads, key_head_dim]",
+          "materialization": "source_supported",
+          "value_domain": "unit_l2_norm",
+          "time_varying": true,
+          "evidence": [
+            {
+              "level": "EXACT_OPERATOR",
+              "claim": "k is L2-normalized per head and used in prediction/write"
+            }
+          ]
+        },
+        "v": {
+          "symbol": "v_t^(h)",
+          "role": "target value for corrective error",
+          "shape": "[T, num_v_heads, value_head_dim]",
+          "materialization": "source_supported",
+          "value_domain": "signed",
+          "time_varying": true,
+          "evidence": [
+            {
+              "level": "EXACT_OPERATOR",
+              "claim": "e=v-Stilde^T k"
+            }
+          ]
+        },
+        "alpha": {
+          "symbol": "alpha_t^(h)",
+          "role": "per-head scalar decay",
+          "shape": "[T, num_v_heads]",
+          "materialization": "source_supported",
+          "value_domain": "(0,1)",
+          "time_varying": true,
+          "evidence": [
+            {
+              "level": "EXACT_OPERATOR",
+              "claim": "alpha=exp(g), g<0"
+            },
+            {
+              "level": "MATCHED_PAPER",
+              "url": "https://arxiv.org/abs/2412.06464",
+              "claim": "data-dependent gated decay"
+            }
+          ]
+        },
+        "beta": {
+          "symbol": "beta_t^(h)",
+          "role": "per-head corrective write gate",
+          "shape": "[T, num_v_heads]",
+          "materialization": "source_supported",
+          "value_domain": "(0,1)",
+          "time_varying": true,
+          "evidence": [
+            {
+              "level": "EXACT_OPERATOR",
+              "claim": "beta=sigmoid(b_raw)"
+            }
+          ]
+        }
+      },
+      "shape_source": {
+        "l3_case": "cases/l3/text/instruction_following_qwen_0_8b_joint/ifeval_official_prefix_60/meta.json",
+        "checkpoint": "Qwen/Qwen3.5-0.8B",
+        "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+        "config_rule": "hidden=1024, value_heads=16, key_heads=16, key_head_dim=128, value_head_dim=128",
+        "config_source": "pinned Qwen3.5 text_config",
+        "length_provenance_note": "Raw IFEval prompts, with no chat template, yield Qwen3.5 model-token nearest-rank P=25/74. RC-C01 scores P steps from zero. RC-C02 performs P unscored recurrence warm-up steps and then exposes one current step; warmup_len is P, not P+1, and no generated model token is required."
+      },
+      "dtype": {
+        "execution_target": "bfloat16",
+        "boundary_operand_generation": "float32",
+        "note": "Operands and warm-up state are generated in float32. No scored operation, output, or final state is materialized."
+      }
+    },
+    "profile": {
+      "input_id": "RC-C02",
+      "label": "Gated DeltaNet corrective recurrence, single step from accumulated state",
+      "regime": "single_step_from_warmup_matrix_state",
+      "state_reset": "warmup_trajectory",
+      "materialization_status": "READY",
+      "description": "Warm up the same recurrence for P raw-prompt steps, then expose incoming state and directly generated current operands; no generated token or P+1 warm-up is used.",
+      "length_provenance": {
+        "kind": "workload_token_length_distribution",
+        "source_leaf": {
+          "relative_path": "assets/datasets/ifeval_official_541/ifeval_inputs.jsonl",
+          "sha256": "4e8d74c04b3e2fd1ee11c529a6f69875ef52ecdd51734a76d46bdafe06a55cf4"
+        },
+        "tokenizer": "Qwen/Qwen3.5-0.8B",
+        "tokenizer_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+        "abi": "same raw IFEval prompt distribution; P unscored recurrence warm-up steps; current operands generated directly; no chat template and no generated token",
+        "method": "nearest_rank",
+        "count": 541,
+        "minimum": 13,
+        "maximum": 364,
+        "percentiles": {
+          "p10": 25,
+          "p90": 74
+        },
+        "ordered_lengths_sha256": "df6bba5a7378790397f375a1084450d7b85878284e4269f26d4aa2e8d997a882",
+        "shape_bindings": [
+          {
+            "shape_id": "ifeval_p10_current",
+            "percentile": "p10",
+            "bound_shape_field": "warmup_len"
+          },
+          {
+            "shape_id": "ifeval_p90_current",
+            "percentile": "p90",
+            "bound_shape_field": "warmup_len"
+          }
+        ],
+        "derivation": "P is the same raw-prompt token length used by RC-C01. Run exactly P unscored recurrence updates to obtain incoming state, then generate one current-step operand set directly. seq_len=P+1 only counts generated operand blocks; warmup_len remains P."
+      },
+      "shapes": [
+        {
+          "shape_id": "ifeval_p10_current",
+          "seq_len": 26,
+          "warmup_len": 25,
+          "scored_steps": 1,
+          "num_v_heads": 16,
+          "num_k_heads": 16,
+          "key_head_dim": 128,
+          "value_head_dim": 128
+        }
+      ]
+    },
+    "dependencies": []
+  },
+  "provenance": {
+    "source_profile_id": "RC-C02",
+    "source_shape_id": "ifeval_p10_current",
+    "source_profile_label": "Gated DeltaNet corrective recurrence, single step from accumulated state"
+  }
+}

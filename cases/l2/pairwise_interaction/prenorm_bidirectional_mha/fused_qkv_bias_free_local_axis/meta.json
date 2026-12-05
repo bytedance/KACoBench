@@ -1,0 +1,198 @@
+{
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "problem_id": "prenorm_bidirectional_mha",
+  "failure_score": 0.0,
+  "family": "pairwise_interaction",
+  "formal_input_panel": {
+    "aggregation_policy": "EQUAL_WEIGHT_DEPTH_THEN_EQUAL_WEIGHT_SOURCE",
+    "depth_selection_policy": "EXPLICIT_SHALLOW_MIDDLE_DEEP_FIRST_MIDDLE_LAST_NO_DUPLICATION",
+    "internal_depth_scoring_input_count": 3,
+    "materialized_source_slots": [
+      "E1"
+    ],
+    "panel_schema": "kaco_l2_formal_input_panel_v1",
+    "payload_contract": {
+      "activations.pt": "REQUIRED",
+      "states.pt": "REQUIRED_IFF_BOUNDARY_HAS_STATE",
+      "weights.pt": "REQUIRED_IFF_BOUNDARY_HAS_CHECKPOINT_PARAMETERS"
+    },
+    "schema": "kaco_l2_formal_input_panel_case_declaration_v1",
+    "selected_source_slots": [
+      "E1"
+    ],
+    "source_coverage_status": "MATERIALIZED",
+    "source_package_count": 1,
+    "source_packages": [
+      {
+        "asset_package": "prithvi_wxc_e1_prenorm_bidirectional_mha_fused_qkv_bias_free_local_axis_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "76798c94a0540183385e9952d152db830c0a4fb74e740b75dcd78d076c691918",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "prenorm_bidirectional_mha",
+          "input_id": "fused_qkv_bias_free_local_axis",
+          "manifest_sha256": "0f8159abbae5026e8ad4cbeb49dcb64d4b85b1e00e0ba3b299f6e8b77d55c7c4",
+          "package_id": "prithvi_wxc_e1_prenorm_bidirectional_mha_fused_qkv_bias_free_local_axis_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "E1:Prithvi-WxC:prenorm_bidirectional_mha:fused_qkv_bias_free_local_axis",
+          "states_file_sha256": null,
+          "weights_file_sha256": "f5ee54babc351b6d2d338590a6d410dad4a8ff317b4099839215db1850655a5b"
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "28ca781f3dfc22a83e9f64cc736ddca6b2e9ab1af3f84344d96cbfc66aa20b2a",
+          "scope": "TENSOR_PAYLOAD_AND_EXECUTION_BEFORE_METADATA_ONLY_AMENDMENT",
+          "status": "PASS",
+          "validated_manifest_sha256": "e9f0da2b37d3827a275934ceb5ab643c936f1b39c93b50f31da80982fb7f2d66"
+        },
+        "package_id": "prithvi_wxc_e1_prenorm_bidirectional_mha_fused_qkv_bias_free_local_axis_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": true
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": "local",
+            "execution_rank": 15,
+            "model_layer_index": 4,
+            "module_path": "model.decoder.lgl_block.transformers[4].attention",
+            "stack": "decoder"
+          },
+          "middle": {
+            "axis_geometry": "local",
+            "execution_rank": 8,
+            "model_layer_index": 16,
+            "module_path": "model.encoder.lgl_block.transformers[16].attention",
+            "stack": "encoder"
+          },
+          "shallow": {
+            "axis_geometry": "local",
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "model.encoder.lgl_block.transformers[0].attention",
+            "stack": "encoder"
+          }
+        },
+        "source_id": "E1:Prithvi-WxC:prenorm_bidirectional_mha:fused_qkv_bias_free_local_axis"
+      }
+    ]
+  },
+  "formal_input_status": "MATERIALIZED",
+  "formal_source_slots": [
+    "E1"
+  ],
+  "generator": "frozen_pairwise",
+  "case_id": "fused_qkv_bias_free_local_axis",
+  "input_kind": "real_slice",
+  "level": "l2",
+  "operation": "prenorm_bidirectional_mha_fused_qkv_bias_free",
+  "parameters": {
+    "attention_mask_profile": "local_axis",
+    "norm_eps": 1e-05,
+    "operation": "prenorm_bidirectional_mha_fused_qkv_bias_free"
+  },
+  "public_proxy_only": true,
+  "recipe": {
+    "compatibility_instance": {
+      "observation_index": 0,
+      "package_id": "prithvi_wxc_e1_prenorm_bidirectional_mha_fused_qkv_bias_free_encoder_block0_fp32_v1",
+      "source_id": "E1:Prithvi-WxC:prenorm_bidirectional_mha:fused_qkv_bias_free_local_axis"
+    },
+    "expected_observation_indices": [
+      0,
+      1,
+      2
+    ],
+    "fixture_role": "materialized_observation_bundle_v3",
+    "manifest": "manifest.json",
+    "operation": "prenorm_bidirectional_mha_fused_qkv_bias_free",
+    "public_proxy": {
+      "dtype": "bfloat16",
+      "formal_scoring_allowed": false,
+      "generator": "frozen_pairwise",
+      "parameters": {
+        "attention_mask_profile": "local_axis",
+        "axis_size": 4,
+        "batch_size": 1,
+        "head_dim": 16,
+        "heads": 4,
+        "hidden_size": 64,
+        "intermediate_size": 128,
+        "norm_eps": 1e-05,
+        "operation": "prenorm_bidirectional_mha_fused_qkv_bias_free",
+        "seq_len": 16
+      },
+      "purpose": "ABI-only debug input; never used for formal baseline or scoring"
+    },
+    "source_packages": [
+      {
+        "asset_package": "prithvi_wxc_e1_prenorm_bidirectional_mha_fused_qkv_bias_free_encoder_block0_fp32_v1",
+        "eligible_layer_rank": 0,
+        "hook_boundary": "weather tokens through biased pre-attention LayerNorm, fused bias-free QKV projection, mask-aware bidirectional attention within the block's window and bias-free output projection; output is the attention branch immediately before the residual add",
+        "model_layer_index": 0,
+        "module_path": "model.encoder.lgl_block.transformers[0].attention",
+        "package_id": "prithvi_wxc_e1_prenorm_bidirectional_mha_fused_qkv_bias_free_encoder_block0_fp32_v1",
+        "source_id": "E1:Prithvi-WxC:prenorm_bidirectional_mha:fused_qkv_bias_free_local_axis"
+      },
+      {
+        "asset_package": "prithvi_wxc_e1_prenorm_bidirectional_mha_fused_qkv_bias_free_encoder_block12_fp32_v1",
+        "eligible_layer_rank": 6,
+        "hook_boundary": "weather tokens through biased pre-attention LayerNorm, fused bias-free QKV projection, mask-aware bidirectional attention within the block's window and bias-free output projection; output is the attention branch immediately before the residual add",
+        "model_layer_index": 12,
+        "module_path": "model.encoder.lgl_block.transformers[12].attention",
+        "package_id": "prithvi_wxc_e1_prenorm_bidirectional_mha_fused_qkv_bias_free_encoder_block12_fp32_v1",
+        "source_id": "E1:Prithvi-WxC:prenorm_bidirectional_mha:fused_qkv_bias_free_local_axis"
+      },
+      {
+        "asset_package": "prithvi_wxc_e1_prenorm_bidirectional_mha_fused_qkv_bias_free_encoder_block24_fp32_v1",
+        "eligible_layer_rank": 12,
+        "hook_boundary": "weather tokens through biased pre-attention LayerNorm, fused bias-free QKV projection, mask-aware bidirectional attention within the block's window and bias-free output projection; output is the attention branch immediately before the residual add",
+        "model_layer_index": 24,
+        "module_path": "model.encoder.lgl_block.transformers[24].attention",
+        "package_id": "prithvi_wxc_e1_prenorm_bidirectional_mha_fused_qkv_bias_free_encoder_block24_fp32_v1",
+        "source_id": "E1:Prithvi-WxC:prenorm_bidirectional_mha:fused_qkv_bias_free_local_axis"
+      },
+      {
+        "asset_package": "prithvi_wxc_e1_prenorm_bidirectional_mha_fused_qkv_bias_free_decoder_block0_fp32_v1",
+        "eligible_layer_rank": 0,
+        "hook_boundary": "weather tokens through biased pre-attention LayerNorm, fused bias-free QKV projection, mask-aware bidirectional attention within the block's window and bias-free output projection; output is the attention branch immediately before the residual add",
+        "model_layer_index": 0,
+        "module_path": "model.decoder.lgl_block.transformers[0].attention",
+        "package_id": "prithvi_wxc_e1_prenorm_bidirectional_mha_fused_qkv_bias_free_decoder_block0_fp32_v1",
+        "source_id": "E1:Prithvi-WxC:prenorm_bidirectional_mha:fused_qkv_bias_free_local_axis"
+      },
+      {
+        "asset_package": "prithvi_wxc_e1_prenorm_bidirectional_mha_fused_qkv_bias_free_decoder_block2_fp32_v1",
+        "eligible_layer_rank": 1,
+        "hook_boundary": "weather tokens through biased pre-attention LayerNorm, fused bias-free QKV projection, mask-aware bidirectional attention within the block's window and bias-free output projection; output is the attention branch immediately before the residual add",
+        "model_layer_index": 2,
+        "module_path": "model.decoder.lgl_block.transformers[2].attention",
+        "package_id": "prithvi_wxc_e1_prenorm_bidirectional_mha_fused_qkv_bias_free_decoder_block2_fp32_v1",
+        "source_id": "E1:Prithvi-WxC:prenorm_bidirectional_mha:fused_qkv_bias_free_local_axis"
+      },
+      {
+        "asset_package": "prithvi_wxc_e1_prenorm_bidirectional_mha_fused_qkv_bias_free_decoder_block4_fp32_v1",
+        "eligible_layer_rank": 2,
+        "hook_boundary": "weather tokens through biased pre-attention LayerNorm, fused bias-free QKV projection, mask-aware bidirectional attention within the block's window and bias-free output projection; output is the attention branch immediately before the residual add",
+        "model_layer_index": 4,
+        "module_path": "model.decoder.lgl_block.transformers[4].attention",
+        "package_id": "prithvi_wxc_e1_prenorm_bidirectional_mha_fused_qkv_bias_free_decoder_block4_fp32_v1",
+        "source_id": "E1:Prithvi-WxC:prenorm_bidirectional_mha:fused_qkv_bias_free_local_axis"
+      }
+    ]
+  },
+  "reference_dtype": "bf16",
+  "runner": "frozen_pairwise_reference",
+  "score_weight": 1.0,
+  "source": "declared formal source packages use frozen L3 phase precision and real forward observations; the public proxy is ABI-only",
+  "track": ""
+}

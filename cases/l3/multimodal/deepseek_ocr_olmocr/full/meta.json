@@ -1,0 +1,83 @@
+{
+  "problem_id": "deepseek_ocr_olmocr",
+  "case_id": "full",
+  "slot": "M1-1",
+  "level": "l3",
+  "family": "multimodal",
+  "input_kind": "real_checkpoint",
+  "quality_mode": "task_accuracy",
+  "metric_direction": "higher_is_better",
+  "runner": "frozen_document_generate",
+  "generator": null,
+  "seed": 20260820,
+  "reference_dtype": "bf16",
+  "parameters": {
+    "phase": "document_generate",
+    "batch_size": 1,
+    "raster_dpi": 144,
+    "base_size": 512,
+    "image_size": 512,
+    "max_new_tokens": 2048,
+    "crop_mode": false,
+    "model_config": {
+      "task": "frozen_document_generate"
+    }
+  },
+  "model_recipe": {
+    "model": "deepseek-ai/DeepSeek-OCR",
+    "revision": "9f30c71f441d010e5429c532364a86705536c53a",
+    "loader": "transformers.AutoModel_official_infer",
+    "prompt": "<image>\nFree OCR. ",
+    "dtype": "bfloat16",
+    "trust_remote_code": true,
+    "size_exception": "APPROVED_SIZE_EXCEPTION"
+  },
+  "eval": {
+    "self_check_fixture": {
+      "dataset_key": "synthetic_document_ocr_8_self_check"
+    },
+    "tasks": [
+      "olmOCR_Bench_official_full"
+    ],
+    "protocol": {
+      "raster": "trusted_pdftoppm_single_page_RGB_144dpi_bounded_then_DeepSeek_resize512",
+      "carrier": "strict_json_sample_id_and_bounded_markdown",
+      "trusted_scorer": {
+        "repository": "allenai/olmocr",
+        "revision": "f7cfe4c22098b154c76b6ec950d1c0a464eecf8d",
+        "available_source_files": [
+          "benchmark.py",
+          "tests.py",
+          "utils.py",
+          "repeatdetect.py",
+          "katex/render.py",
+          "table_parsing.py"
+        ],
+        "status": "EXACT_SOURCE_BOUND"
+      },
+      "metric": "official_machine_checkable_fact_pass_rate_and_category_aggregation"
+    },
+    "dataset_asset": {
+      "dataset_key": "olmocr_bench_official_full_1403",
+      "input": {
+        "relative_path": "scoring_panel/inputs_21.jsonl",
+        "rows": 21
+      },
+      "reference": {
+        "evaluator_only": true,
+        "relative_path": "scoring_panel/references_21.jsonl",
+        "rows": 21
+      },
+      "facts": 126
+    },
+    "final_panel": {
+      "initial_panel_size": 1403,
+      "final_panel_size": 21,
+      "panel_selection_rule": "source-order positions 1, 6, and 12 within each of seven official olmOCR-Bench categories",
+      "final_execution_dtype": "bf16"
+    }
+  },
+  "failure_score": 0.0,
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "score_weight": 1.0
+}

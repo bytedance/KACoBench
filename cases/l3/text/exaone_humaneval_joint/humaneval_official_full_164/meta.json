@@ -1,0 +1,87 @@
+{
+  "problem_id": "exaone_humaneval_joint",
+  "case_id": "humaneval_official_full_164",
+  "slot": "T4-1",
+  "level": "l3",
+  "family": "text",
+  "input_kind": "real_checkpoint",
+  "quality_mode": "task_accuracy",
+  "metric_direction": "higher_is_better",
+  "runner": "frozen_text_generation_reference",
+  "generator": null,
+  "seed": 20260820,
+  "reference_dtype": "bf16",
+  "parameters": {
+    "model_config": {
+      "config_id": "exaone_4_1_2b",
+      "model_family": "exaone",
+      "task": "frozen_text_generation",
+      "generation": {
+        "do_sample": false,
+        "num_beams": 1,
+        "max_new_tokens": 512
+      }
+    },
+    "batch_size": 1,
+    "panel_batch_size": 1,
+    "seq_len": 0,
+    "phase": "joint",
+    "phase_kind": "composite",
+    "phase_protocol": "autoregressive_joint_v1",
+    "state_visibility": "candidate_private"
+  },
+  "model_recipe": {
+    "model": "LGAI-EXAONE/EXAONE-4.0-1.2B",
+    "revision": "3abf2810673c7c0778df64a73c2d52eab32d91c4",
+    "dtype": "bf16",
+    "trust_remote_code": true
+  },
+  "eval": {
+    "tasks": [
+      "frozen_text_generation"
+    ],
+    "max_examples": null,
+    "text_runtime": {
+      "implementation_priority": "official HumanEval function in the pinned EXAONE non-thinking chat template; complete Python program with optional Markdown fence; official tests and executor at revision 6d43fb9",
+      "asset_subdir": "humaneval_official_164",
+      "input_leaf": {
+        "relative_path": "humaneval_inputs.jsonl",
+        "rows": 164
+      },
+      "reference_leaf": {
+        "relative_path": "humaneval_references.jsonl",
+        "rows": 164
+      },
+      "id_key": "sample_id",
+      "reference_field": "canonical_solution",
+      "prompt_id": "humaneval_official_prompt_v1",
+      "metric": "humaneval_pass_at_1",
+      "generation": {
+        "do_sample": false,
+        "num_beams": 1,
+        "max_new_tokens": 512
+      },
+      "primitive_carrier": "strict_json_sample_id_text_v1",
+      "trusted_scorer": "vendored OpenAI HumanEval check_correctness@6d43fb980f9fee3c892a914eda09951f772ad10d",
+      "generated_code_executor": "independent_nsjail_low_privilege_executor_v1"
+    },
+    "final_panel": {
+      "final_panel_size": 156,
+      "panel_selection_rule": "all 164 tasks in frozen source order except the 8 public self-check tasks at zero-based indices 35 through 42",
+      "loader_max_examples": 156
+    },
+    "self_check_fixture": {
+      "kind": "humaneval",
+      "dataset_key": "humaneval_official_164",
+      "max_examples": 8,
+      "source": "HumanEval official tasks at zero-based source indices 35 through 42, excluded from formal scoring",
+      "files": {
+        "inputs": "humaneval_inputs.jsonl",
+        "references": "humaneval_references.jsonl"
+      }
+    }
+  },
+  "failure_score": 0.0,
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "score_weight": 1.0
+}

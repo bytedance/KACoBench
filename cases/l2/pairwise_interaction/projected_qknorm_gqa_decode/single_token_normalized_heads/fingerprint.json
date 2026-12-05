@@ -1,0 +1,26 @@
+{
+  "case_id": "projected_qknorm_gqa_decode",
+  "family": "pairwise_interaction",
+  "input_id": "single_token_normalized_heads",
+  "internal_depth_scoring_input_count": 3,
+  "packages": [
+    {
+      "activations_file_sha256": "52c1dfe569f1b758d57d3291cca4217e9826bb2d4a464d263b4aa137e618200b",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "projected_qknorm_gqa_decode",
+      "input_id": "single_token_normalized_heads",
+      "manifest_sha256": "f5dd412a98480dbe828a2e7a3a626be7a968f0df5e57db99a9df9c57ffd505d5",
+      "package_id": "exaone4_projected_qknorm_gqa_decode_single_token_normalized_heads_bf16_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "T4-1:exaone-4.0-1.2b:projected_qknorm_gqa_decode",
+      "states_file_sha256": "48f9fb1f2a3b388d838891af703795baa0ef57c5e3af757bf741cc1845717e80",
+      "weights_file_sha256": "84f7b2c0b6831124037b2f4a9a836178ffd5ebc6e2c3f860387ece70bbaaee46"
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 1
+}

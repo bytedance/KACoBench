@@ -1,0 +1,257 @@
+{
+  "schema_version": 3,
+  "artifact_kind": "kaco_l1_case",
+  "level": "l1",
+  "family": "Matrix Multiplication",
+  "problem_id": "batched_gemm",
+  "case_id": "pv_context__gpt_neo_p90_prefill",
+  "semantic_role": "pv_context",
+  "title": "GPT-Neo MHA PV context prefill — gpt_neo_p90_prefill",
+  "public_operation": "O = P @ V",
+  "tensor_boundary": "per-head attention probability rows x per-head value rows; the score/mask/softmax path that produces P is upstream of this public product",
+  "dtype": "float32",
+  "shape": {
+    "shape_id": "gpt_neo_p90_prefill",
+    "hq": 20,
+    "hkv": 20,
+    "m": 60,
+    "l": 60,
+    "d": 128
+  },
+  "numerical_and_structural_contract": {
+    "input": {
+      "operand_left": {
+        "role": "P",
+        "kind": "attention_causal_softmax_probabilities",
+        "score_generator": {
+          "query_tail_probability": 0.02,
+          "query_tail_scale": 6.0,
+          "key_outlier_channels": 8,
+          "key_outlier_gain_min": 4.0,
+          "key_outlier_gain_max": 8.0,
+          "scale": "1/sqrt(d)"
+        },
+        "causal": true,
+        "softmax_invariant": "nonnegative_row_stochastic",
+        "parameter_provenance": "benchmark_materialization_choice",
+        "properties": [
+          "nonnegative",
+          "row_sum_one",
+          "causal_masked",
+          "derived_from_shared_k_qk_scores"
+        ],
+        "evidence": [
+          {
+            "paper": "SparQ Attention",
+            "url": "https://arxiv.org/abs/2312.04985",
+            "claim": "attention score distributions are concentrated, so the softmax output is sparse/peaked rather than uniform"
+          }
+        ]
+      },
+      "operand_right": {
+        "role": "V",
+        "kind": "attention_value_signed_dense",
+        "std": 1.0,
+        "parameter_provenance": "benchmark_materialization_choice",
+        "properties": [
+          "signed",
+          "zero_centered",
+          "no_persistent_channel_outlier"
+        ],
+        "evidence": [
+          {
+            "paper": "KIVI",
+            "url": "https://arxiv.org/abs/2402.02750",
+            "claim": "value cache lacks the per-channel outlier structure of the key cache, motivating per-token value quantization"
+          }
+        ]
+      },
+      "head_sharing": {
+        "hq": 20,
+        "hkv": 20,
+        "group_size": 1,
+        "physical_operand": "right",
+        "shared_operand": "V",
+        "mechanism": "compact_hkv_with_query_to_kv_map"
+      },
+      "architecture": {
+        "family": "gpt_neo",
+        "class": "GPTNeoForCausalLM",
+        "attention": "multi_head_attention",
+        "kv_head_sharing": false,
+        "note": "GPT-Neo attention is standard MHA: Hq == Hkv, no grouped sharing (group size 1)."
+      }
+    },
+    "case": {
+      "head_sharing_contract": {
+        "mechanism": "grouped_query_attention",
+        "physical_kv_operand": "right",
+        "mapping": "query_head_to_kv_head[h] = floor(h / (Hq/Hkv))",
+        "storage": "compact_hkv_no_physical_replication",
+        "note": "The right operand (K for QK, V for PV) is physically materialized with only Hkv heads; each group of Hq/Hkv query heads addresses one shared physical K/V head through the explicit mapping. Multi-head attention is the degenerate case Hq == Hkv (group size 1)."
+      }
+    }
+  },
+  "operand_visibility": {
+    "fixed_build_time": [
+      "product",
+      "hq",
+      "hkv"
+    ],
+    "runtime": [
+      "left",
+      "right_physical"
+    ]
+  },
+  "evidence": {
+    "shape": {
+      "l3_case": "cases/l3/text/gpt_neo_2_7b_arc_challenge/arc_challenge_official_test/meta.json",
+      "checkpoint": "EleutherAI/gpt-neo-2.7B",
+      "revision": "e24fa291132763e59f4a5422741b424fb5d59056",
+      "config_id": "gpt_neo_2_7b",
+      "dataset_payload_sha256": "761665406de970bda6c127c79ad345baeb01c3d501029d48789c722358f036f7",
+      "tokenizer_files_sha256": {
+        "tokenizer_config.json": "99ad558db2a2e29ab36a12df517e856472029dcdd1bd82f270181a9da034eee0",
+        "vocab.json": "3ba3c3109ff33976c4bd966589c11ee14fcaa1f4c9e5e154c2ed7f99d80709e7",
+        "merges.txt": "fe36cab26d4f4421ed725e10a2e9ddb7f799449c603a96e7f29b5a3c82a95862"
+      },
+      "prompt_abi": "kacobench.evaluation.l3.eval_tasks._encode_pair(context, ' '+choice): trailing context spaces move to continuation, context+continuation tokenize together, add_special_tokens=False; every choice is one invocation",
+      "scoring_invocation_count": 4687,
+      "ordered_scoring_sha256": "eb0f9a3af733af7008e4f4ff5354f4e5a77ad36ef91a9a94970c734200ee8181",
+      "config_rule": "hidden 2560; 20 query heads; 20 KV heads; head_dim 128; standard MHA (Hq == Hkv, no grouped sharing)",
+      "workload_statistic": "ARC-Challenge official test context+(delimiter+choice) loglikelihood scoring invocations: 4687 effective unpadded sequences, token-count nearest-rank (ceil(q*N), 1-based) p10/p90 = 20/60; prefill query length M equals scoring sequence length L; ordered scoring-length SHA-256 eb0f9a3af733af7008e4f4ff5354f4e5a77ad36ef91a9a94970c734200ee8181"
+    },
+    "numerical_and_structural": [
+      {
+        "paper": "SparQ Attention",
+        "url": "https://arxiv.org/abs/2312.04985",
+        "claim": "attention score distributions are concentrated, so the softmax output is sparse/peaked rather than uniform"
+      },
+      {
+        "paper": "KIVI",
+        "url": "https://arxiv.org/abs/2402.02750",
+        "claim": "value cache lacks the per-channel outlier structure of the key cache, motivating per-token value quantization"
+      }
+    ]
+  },
+  "generator_binding": {
+    "module": "kacobench.inputs.l1.case_generator",
+    "callable": "materialize_case_input",
+    "implementation_module": "kacobench.inputs.l1.batched_gemm",
+    "contract": "one caller-supplied seed deterministically generates one complete public payload"
+  },
+  "resolved_materialization": {
+    "manifest_header": {
+      "head_sharing_contract": {
+        "mechanism": "grouped_query_attention",
+        "physical_kv_operand": "right",
+        "mapping": "query_head_to_kv_head[h] = floor(h / (Hq/Hkv))",
+        "storage": "compact_hkv_no_physical_replication",
+        "note": "The right operand (K for QK, V for PV) is physically materialized with only Hkv heads; each group of Hq/Hkv query heads addresses one shared physical K/V head through the explicit mapping. Multi-head attention is the degenerate case Hq == Hkv (group size 1)."
+      }
+    },
+    "profile": {
+      "input_id": "MM-B07",
+      "label": "GPT-Neo MHA PV context prefill",
+      "product": "pv_context",
+      "public_operation": "O = P @ V",
+      "tensor_boundary": "per-head attention probability rows x per-head value rows; the score/mask/softmax path that produces P is upstream of this public product",
+      "dtype": "float32",
+      "materialization_status": "READY",
+      "head_sharing": {
+        "hq": 20,
+        "hkv": 20,
+        "group_size": 1,
+        "physical_operand": "right",
+        "shared_operand": "V",
+        "mechanism": "compact_hkv_with_query_to_kv_map"
+      },
+      "architecture": {
+        "family": "gpt_neo",
+        "class": "GPTNeoForCausalLM",
+        "attention": "multi_head_attention",
+        "kv_head_sharing": false,
+        "note": "GPT-Neo attention is standard MHA: Hq == Hkv, no grouped sharing (group size 1)."
+      },
+      "operand_left": {
+        "role": "P",
+        "kind": "attention_causal_softmax_probabilities",
+        "score_generator": {
+          "query_tail_probability": 0.02,
+          "query_tail_scale": 6.0,
+          "key_outlier_channels": 8,
+          "key_outlier_gain_min": 4.0,
+          "key_outlier_gain_max": 8.0,
+          "scale": "1/sqrt(d)"
+        },
+        "causal": true,
+        "softmax_invariant": "nonnegative_row_stochastic",
+        "parameter_provenance": "benchmark_materialization_choice",
+        "properties": [
+          "nonnegative",
+          "row_sum_one",
+          "causal_masked",
+          "derived_from_shared_k_qk_scores"
+        ],
+        "evidence": [
+          {
+            "paper": "SparQ Attention",
+            "url": "https://arxiv.org/abs/2312.04985",
+            "claim": "attention score distributions are concentrated, so the softmax output is sparse/peaked rather than uniform"
+          }
+        ]
+      },
+      "operand_right": {
+        "role": "V",
+        "kind": "attention_value_signed_dense",
+        "std": 1.0,
+        "parameter_provenance": "benchmark_materialization_choice",
+        "properties": [
+          "signed",
+          "zero_centered",
+          "no_persistent_channel_outlier"
+        ],
+        "evidence": [
+          {
+            "paper": "KIVI",
+            "url": "https://arxiv.org/abs/2402.02750",
+            "claim": "value cache lacks the per-channel outlier structure of the key cache, motivating per-token value quantization"
+          }
+        ]
+      },
+      "shape_source": {
+        "l3_case": "cases/l3/text/gpt_neo_2_7b_arc_challenge/arc_challenge_official_test/meta.json",
+        "checkpoint": "EleutherAI/gpt-neo-2.7B",
+        "revision": "e24fa291132763e59f4a5422741b424fb5d59056",
+        "config_id": "gpt_neo_2_7b",
+        "dataset_payload_sha256": "761665406de970bda6c127c79ad345baeb01c3d501029d48789c722358f036f7",
+        "tokenizer_files_sha256": {
+          "tokenizer_config.json": "99ad558db2a2e29ab36a12df517e856472029dcdd1bd82f270181a9da034eee0",
+          "vocab.json": "3ba3c3109ff33976c4bd966589c11ee14fcaa1f4c9e5e154c2ed7f99d80709e7",
+          "merges.txt": "fe36cab26d4f4421ed725e10a2e9ddb7f799449c603a96e7f29b5a3c82a95862"
+        },
+        "prompt_abi": "kacobench.evaluation.l3.eval_tasks._encode_pair(context, ' '+choice): trailing context spaces move to continuation, context+continuation tokenize together, add_special_tokens=False; every choice is one invocation",
+        "scoring_invocation_count": 4687,
+        "ordered_scoring_sha256": "eb0f9a3af733af7008e4f4ff5354f4e5a77ad36ef91a9a94970c734200ee8181",
+        "config_rule": "hidden 2560; 20 query heads; 20 KV heads; head_dim 128; standard MHA (Hq == Hkv, no grouped sharing)",
+        "workload_statistic": "ARC-Challenge official test context+(delimiter+choice) loglikelihood scoring invocations: 4687 effective unpadded sequences, token-count nearest-rank (ceil(q*N), 1-based) p10/p90 = 20/60; prefill query length M equals scoring sequence length L; ordered scoring-length SHA-256 eb0f9a3af733af7008e4f4ff5354f4e5a77ad36ef91a9a94970c734200ee8181"
+      },
+      "shapes": [
+        {
+          "shape_id": "gpt_neo_p90_prefill",
+          "hq": 20,
+          "hkv": 20,
+          "m": 60,
+          "l": 60,
+          "d": 128
+        }
+      ]
+    },
+    "dependencies": []
+  },
+  "provenance": {
+    "source_profile_id": "MM-B07",
+    "source_shape_id": "gpt_neo_p90_prefill",
+    "source_profile_label": "GPT-Neo MHA PV context prefill"
+  }
+}

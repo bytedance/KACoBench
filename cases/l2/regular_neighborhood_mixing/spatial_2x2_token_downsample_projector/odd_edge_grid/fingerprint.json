@@ -1,0 +1,24 @@
+{
+  "case_id": "spatial_2x2_token_downsample_projector",
+  "family": "regular_neighborhood_mixing",
+  "input_id": "odd_edge_grid",
+  "internal_depth_scoring_input_count": 1,
+  "packages": [
+    {
+      "activations_file_sha256": "8f2e2ead59f3f1a3f7a19ab990321aae66db4646ef5857367209de9491006f37",
+      "available_depth_roles": [
+        "shallow"
+      ],
+      "case_id": "spatial_2x2_token_downsample_projector",
+      "input_id": "odd_edge_grid",
+      "manifest_sha256": "7f99315459351e62bd680d117f39f8e38da34b2269914d6d2a0808fcf0b1ea7a",
+      "package_id": "longvila_vd1_spatial_2x2_token_downsample_projector_odd_edge_grid_fp16_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "VD1:LongVILA-1.5B-256f:spatial_2x2_token_downsample_projector:odd_edge_grid",
+      "states_file_sha256": null,
+      "weights_file_sha256": "2914ccf25d5adf3c710649577535c5d27f28ea24e2ebbc11dd445ff607c8c727"
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 1
+}

@@ -1,0 +1,287 @@
+{
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "problem_id": "swiglu_feed_forward",
+  "failure_score": 0.0,
+  "family": "positionwise_channel_transform",
+  "formal_input_panel": {
+    "aggregation_policy": "EQUAL_WEIGHT_DEPTH_THEN_EQUAL_WEIGHT_SOURCE",
+    "depth_selection_policy": "EXPLICIT_SHALLOW_MIDDLE_DEEP_FIRST_MIDDLE_LAST_NO_DUPLICATION",
+    "internal_depth_scoring_input_count": 9,
+    "materialized_source_slots": [
+      "A2",
+      "T3-2",
+      "VD1"
+    ],
+    "panel_schema": "kaco_l2_formal_input_panel_v1",
+    "payload_contract": {
+      "activations.pt": "REQUIRED",
+      "states.pt": "REQUIRED_IFF_BOUNDARY_HAS_STATE",
+      "weights.pt": "REQUIRED_IFF_BOUNDARY_HAS_CHECKPOINT_PARAMETERS"
+    },
+    "schema": "kaco_l2_formal_input_panel_case_declaration_v1",
+    "selected_source_slots": [
+      "A2",
+      "T3-2",
+      "VD1"
+    ],
+    "source_coverage_status": "MATERIALIZED",
+    "source_package_count": 3,
+    "source_packages": [
+      {
+        "asset_package": "voxtral_a2_swiglu_feed_forward_separate_gate_up_bf16_v1_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "e23c5541ccf9f9c6fb6518bdba05c5096b61e8ef6230b8c79f92a58925ad9863",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "swiglu_feed_forward",
+          "input_id": "separate_gate_up",
+          "manifest_sha256": "b8c8a5b757daf5aa8b028ec898a532dcc382b09249070c2db5bb8fae0a3e112f",
+          "package_id": "voxtral_a2_swiglu_feed_forward_separate_gate_up_bf16_v1_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "A2:mistralai-Voxtral-Mini-3B-2507:swiglu_feed_forward:separate_gate_up",
+          "states_file_sha256": null,
+          "weights_file_sha256": "2da56b095302bf09582addf85d7ef4a1ba995072a0e2e0e03c0d4c7b115dec33"
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "e0fd0c4fbb26edad551b5140dcafe6db858fa53f9adcd405d658a61864f678ca",
+          "status": "PASS"
+        },
+        "package_id": "voxtral_a2_swiglu_feed_forward_separate_gate_up_bf16_v1_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": true
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": null,
+            "execution_rank": 29,
+            "model_layer_index": 29,
+            "module_path": "language_model.model.layers.29.mlp",
+            "stack": "decoder"
+          },
+          "middle": {
+            "axis_geometry": null,
+            "execution_rank": 15,
+            "model_layer_index": 15,
+            "module_path": "language_model.model.layers.15.mlp",
+            "stack": "decoder"
+          },
+          "shallow": {
+            "axis_geometry": null,
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "language_model.model.layers.0.mlp",
+            "stack": "decoder"
+          }
+        },
+        "source_id": "A2:mistralai-Voxtral-Mini-3B-2507:swiglu_feed_forward:separate_gate_up"
+      },
+      {
+        "asset_package": "qwen18_t3_2_swiglu_feed_forward_separate_gate_up_bf16_v1_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "6d124be589a421e178a0f6011ad176e73f2c2aad821fcb241fb967c3a1293567",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "swiglu_feed_forward",
+          "input_id": "separate_gate_up",
+          "manifest_sha256": "bcf4169e9fbd277cdf9bfd322127bb8e71ad92e4b1039d365b4351df8b6b6502",
+          "package_id": "qwen18_t3_2_swiglu_feed_forward_separate_gate_up_bf16_v1_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "T3-2:Qwen-Qwen-1_8B:swiglu_feed_forward:separate_gate_up",
+          "states_file_sha256": null,
+          "weights_file_sha256": "7376543f7422234eab8700bd51d5e3d41b9d8e49d681d3659ae88b5a013f54d7"
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "f12cd8fe71667d5a51bb56a11ad5f2b34fa0991122378ffcaf885f26052cbbf0",
+          "status": "PASS"
+        },
+        "package_id": "qwen18_t3_2_swiglu_feed_forward_separate_gate_up_bf16_v1_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": true
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": null,
+            "execution_rank": 23,
+            "model_layer_index": 23,
+            "module_path": "transformer.h.23.mlp",
+            "stack": "decoder"
+          },
+          "middle": {
+            "axis_geometry": null,
+            "execution_rank": 12,
+            "model_layer_index": 12,
+            "module_path": "transformer.h.12.mlp",
+            "stack": "decoder"
+          },
+          "shallow": {
+            "axis_geometry": null,
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "transformer.h.0.mlp",
+            "stack": "decoder"
+          }
+        },
+        "source_id": "T3-2:Qwen-Qwen-1_8B:swiglu_feed_forward:separate_gate_up"
+      },
+      {
+        "asset_package": "longvila_vd1_swiglu_feed_forward_separate_gate_up_fp16_v1_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "536109f8f38a5879ee90e60ef2aa38b38e4e47a625aba1fca58233579bc09acd",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "swiglu_feed_forward",
+          "input_id": "separate_gate_up",
+          "manifest_sha256": "2ffd6371376a8bc417e65d1dfe437d484ccc30ab791fdc002834042d553a3f73",
+          "package_id": "longvila_vd1_swiglu_feed_forward_separate_gate_up_fp16_v1_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "VD1:LongVILA-1.5B-256f:swiglu_feed_forward:separate_gate_up",
+          "states_file_sha256": null,
+          "weights_file_sha256": "a21454a464131967a88883647ada1b2b8bdab562be652d4c8b975a19c4b921f4"
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "e024802275a37d07b80c4bee8768c7726769903d0206582cc8cbb0f5d6102e05",
+          "status": "PASS"
+        },
+        "package_id": "longvila_vd1_swiglu_feed_forward_separate_gate_up_fp16_v1_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": true
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": null,
+            "execution_rank": 27,
+            "model_layer_index": 27,
+            "module_path": "llm.model.layers.27.mlp",
+            "stack": "decoder"
+          },
+          "middle": {
+            "axis_geometry": null,
+            "execution_rank": 14,
+            "model_layer_index": 14,
+            "module_path": "llm.model.layers.14.mlp",
+            "stack": "decoder"
+          },
+          "shallow": {
+            "axis_geometry": null,
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "llm.model.layers.0.mlp",
+            "stack": "decoder"
+          }
+        },
+        "source_id": "VD1:LongVILA-1.5B-256f:swiglu_feed_forward:separate_gate_up"
+      }
+    ]
+  },
+  "formal_input_status": "MATERIALIZED",
+  "formal_source_slots": [
+    "T3-2",
+    "VD1",
+    "A2"
+  ],
+  "generator": "frozen_positionwise",
+  "case_id": "separate_gate_up",
+  "input_kind": "real_slice",
+  "level": "l2",
+  "operation": "swiglu_feed_forward_separate_gate_up",
+  "parameters": {
+    "operation": "swiglu_feed_forward_separate_gate_up"
+  },
+  "public_proxy_only": true,
+  "recipe": {
+    "compatibility_instance": {
+      "observation_index": 0,
+      "package_id": "qwen18_t3_2_swiglu_feed_forward_separate_gate_up_layer12_bf16_v1",
+      "source_id": "T3-2:Qwen-Qwen-1_8B:swiglu_feed_forward:separate_gate_up"
+    },
+    "expected_observation_indices": [
+      0,
+      1,
+      2
+    ],
+    "fixture_role": "materialized_observation_bundle_v3",
+    "manifest": "manifest.json",
+    "operation": "swiglu_feed_forward_separate_gate_up",
+    "public_proxy": {
+      "dtype": "bfloat16",
+      "formal_scoring_allowed": false,
+      "generator": "frozen_positionwise",
+      "parameters": {
+        "batch_size": 2,
+        "hidden_size": 64,
+        "intermediate_size": 256,
+        "operation": "swiglu_feed_forward_separate_gate_up",
+        "out_features": 64,
+        "seq_len": 32
+      },
+      "purpose": "ABI-only debug input; never used for formal baseline or scoring"
+    },
+    "source_packages": [
+      {
+        "asset_package": "qwen18_t3_2_swiglu_feed_forward_separate_gate_up_layer0_bf16_v1",
+        "eligible_layer_rank": 0,
+        "hook_boundary": "post-ln_2 RMSNorm hidden through bias-free w1 and w2 with the w1 * SiLU(w2) gate product and bias-free c_proj; output is the FFN branch update immediately before the residual add (ln_2 and the residual are excluded)",
+        "model_layer_index": 0,
+        "module_path": "transformer.h.0.mlp",
+        "package_id": "qwen18_t3_2_swiglu_feed_forward_separate_gate_up_layer0_bf16_v1",
+        "source_id": "T3-2:Qwen-Qwen-1_8B:swiglu_feed_forward:separate_gate_up"
+      },
+      {
+        "asset_package": "qwen18_t3_2_swiglu_feed_forward_separate_gate_up_layer12_bf16_v1",
+        "eligible_layer_rank": 12,
+        "hook_boundary": "post-ln_2 RMSNorm hidden through bias-free w1 and w2 with the w1 * SiLU(w2) gate product and bias-free c_proj; output is the FFN branch update immediately before the residual add (ln_2 and the residual are excluded)",
+        "model_layer_index": 12,
+        "module_path": "transformer.h.12.mlp",
+        "package_id": "qwen18_t3_2_swiglu_feed_forward_separate_gate_up_layer12_bf16_v1",
+        "source_id": "T3-2:Qwen-Qwen-1_8B:swiglu_feed_forward:separate_gate_up"
+      },
+      {
+        "asset_package": "qwen18_t3_2_swiglu_feed_forward_separate_gate_up_layer23_bf16_v1",
+        "eligible_layer_rank": 23,
+        "hook_boundary": "post-ln_2 RMSNorm hidden through bias-free w1 and w2 with the w1 * SiLU(w2) gate product and bias-free c_proj; output is the FFN branch update immediately before the residual add (ln_2 and the residual are excluded)",
+        "model_layer_index": 23,
+        "module_path": "transformer.h.23.mlp",
+        "package_id": "qwen18_t3_2_swiglu_feed_forward_separate_gate_up_layer23_bf16_v1",
+        "source_id": "T3-2:Qwen-Qwen-1_8B:swiglu_feed_forward:separate_gate_up"
+      }
+    ]
+  },
+  "reference_dtype": "bf16",
+  "runner": "frozen_positionwise_reference",
+  "score_weight": 1.0,
+  "source": "Qwen/Qwen-1_8B@fa6e214ccbbc6a55235c26ef406355b6bfdf5eed T3-2 real CNN/DailyMail prefill forwards",
+  "track": ""
+}

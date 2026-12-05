@@ -1,0 +1,92 @@
+{
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "problem_id": "duration_sequence_expansion",
+  "failure_score": 0.0,
+  "family": "composite_blocks",
+  "formal_input_panel": {
+    "aggregation_policy": "EQUAL_WEIGHT_DEPTH_THEN_EQUAL_WEIGHT_SOURCE",
+    "depth_selection_policy": "EXPLICIT_SHALLOW_MIDDLE_DEEP_FIRST_MIDDLE_LAST_NO_DUPLICATION",
+    "internal_depth_scoring_input_count": 1,
+    "materialized_source_slots": [
+      "A3"
+    ],
+    "panel_schema": "kaco_l2_formal_input_panel_v1",
+    "payload_contract": {
+      "activations.pt": "REQUIRED",
+      "states.pt": "REQUIRED_IFF_BOUNDARY_HAS_STATE",
+      "weights.pt": "REQUIRED_IFF_BOUNDARY_HAS_CHECKPOINT_PARAMETERS"
+    },
+    "schema": "kaco_l2_formal_input_panel_case_declaration_v1",
+    "selected_source_slots": [
+      "A3"
+    ],
+    "source_coverage_status": "MATERIALIZED",
+    "source_package_count": 1,
+    "source_packages": [
+      {
+        "asset_package": "seamless_a3_duration_sequence_expansion_masked_zero_duration_fp32_v1_panel_v1",
+        "available_depth_roles": [
+          "shallow"
+        ],
+        "depth_scoring_input_count": 1,
+        "fingerprint": {
+          "activations_file_sha256": "60a94322dbaa1ee32daff0d4c2ae4ad53ff01a27c78aa8f55e569efbd236ec29",
+          "available_depth_roles": [
+            "shallow"
+          ],
+          "case_id": "duration_sequence_expansion",
+          "input_id": "masked_zero_duration",
+          "manifest_sha256": "f9c4ad5f0ed33a62e8918050664b2c049a5fc8b2fc9c3fd7b1d32e1db6ffce97",
+          "package_id": "seamless_a3_duration_sequence_expansion_masked_zero_duration_fp32_v1_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "A3:seamless-m4t-v2-large:duration_sequence_expansion:masked_zero_duration",
+          "states_file_sha256": null,
+          "weights_file_sha256": "9db31bb8acc0c7b59ab4dc3519ac041a2821aa0a9aad341fc339c89f2491039d"
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "8876101c4ac5c4e71f5518e4b1f981a83dae94a5d5b9e37c5938b52efe7a8d9e",
+          "status": "PASS"
+        },
+        "package_id": "seamless_a3_duration_sequence_expansion_masked_zero_duration_fp32_v1_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": true
+        },
+        "selected_modules": {
+          "shallow": {
+            "axis_geometry": "final_l3_executed_geometry",
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "t2u_model.model.decoder.duration_predictor",
+            "stack": null
+          }
+        },
+        "source_id": "A3:seamless-m4t-v2-large:duration_sequence_expansion:masked_zero_duration"
+      }
+    ]
+  },
+  "formal_input_status": "MATERIALIZED",
+  "generator": "frozen_structural",
+  "case_id": "masked_zero_duration",
+  "input_kind": "random",
+  "level": "l2",
+  "operation": "duration_sequence_expansion",
+  "parameters": {
+    "batch_size": 2,
+    "duration_kernel_size": 3,
+    "hidden_size": 32,
+    "norm_eps": 1e-05,
+    "operation": "duration_sequence_expansion",
+    "padding_policy": "masked_zero_duration",
+    "predictor_hidden_size": 32,
+    "predictor_uses_padding_mask": true,
+    "seq_len": 12
+  },
+  "reference_dtype": "fp32",
+  "runner": "frozen_structural_reference",
+  "score_weight": 1.0,
+  "seed": 2853,
+  "source": "SeamlessM4T v2 duration expansion masked-zero contract proxy",
+  "track": ""
+}

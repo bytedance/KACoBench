@@ -1,0 +1,162 @@
+{
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "problem_id": "gelu_feed_forward_with_layernorm",
+  "failure_score": 0.0,
+  "family": "positionwise_channel_transform",
+  "formal_input_panel": {
+    "aggregation_policy": "EQUAL_WEIGHT_DEPTH_THEN_EQUAL_WEIGHT_SOURCE",
+    "depth_selection_policy": "EXPLICIT_SHALLOW_MIDDLE_DEEP_FIRST_MIDDLE_LAST_NO_DUPLICATION",
+    "internal_depth_scoring_input_count": 3,
+    "materialized_source_slots": [
+      "M1-2"
+    ],
+    "panel_schema": "kaco_l2_formal_input_panel_v1",
+    "payload_contract": {
+      "activations.pt": "REQUIRED",
+      "states.pt": "REQUIRED_IFF_BOUNDARY_HAS_STATE",
+      "weights.pt": "REQUIRED_IFF_BOUNDARY_HAS_CHECKPOINT_PARAMETERS"
+    },
+    "schema": "kaco_l2_formal_input_panel_case_declaration_v1",
+    "selected_source_slots": [
+      "M1-2"
+    ],
+    "source_coverage_status": "MATERIALIZED",
+    "source_package_count": 1,
+    "source_packages": [
+      {
+        "asset_package": "kosmos2_gelu_feed_forward_with_layernorm_compact_sequence_fp32_v1_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "c0879a275784b7fa2a5a219ec873d26e5b505feabf72347c91dcac9271317fb0",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "gelu_feed_forward_with_layernorm",
+          "input_id": "compact_sequence",
+          "manifest_sha256": "cc3803f416c47b85de112c17a70b7cb3b4a1b8ace0680d6e13d81d55c08d86a3",
+          "package_id": "kosmos2_gelu_feed_forward_with_layernorm_compact_sequence_fp32_v1_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "M1-2:Kosmos-2:gelu_feed_forward_with_layernorm",
+          "states_file_sha256": null,
+          "weights_file_sha256": "ae048c6e799bc8adb186bb31e6ec6a0387606e09719bab2365c0659e912c00a8"
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "6b952695e25aff191b8693f48daae7cf75e1d881d696a76099883652a6ef0333",
+          "scope": "TENSOR_PAYLOAD_AND_EXECUTION_BEFORE_METADATA_ONLY_AMENDMENT",
+          "status": "PASS",
+          "validated_manifest_sha256": "ae78eb16f8ae944bf084240a3ed000a8053358896f014526622f6aae0145eb99"
+        },
+        "package_id": "kosmos2_gelu_feed_forward_with_layernorm_compact_sequence_fp32_v1_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": true
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": null,
+            "execution_rank": 23,
+            "model_layer_index": 23,
+            "module_path": "text_model.model.layers.23.ffn",
+            "stack": null
+          },
+          "middle": {
+            "axis_geometry": null,
+            "execution_rank": 12,
+            "model_layer_index": 12,
+            "module_path": "text_model.model.layers.12.ffn",
+            "stack": null
+          },
+          "shallow": {
+            "axis_geometry": null,
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "text_model.model.layers.0.ffn",
+            "stack": null
+          }
+        },
+        "source_id": "M1-2:Kosmos-2:gelu_feed_forward_with_layernorm"
+      }
+    ]
+  },
+  "formal_input_status": "MATERIALIZED",
+  "generator": "frozen_structural",
+  "case_id": "compact_sequence",
+  "input_kind": "real_slice",
+  "level": "l2",
+  "operation": "gelu_feed_forward_with_layernorm",
+  "parameters": {
+    "operation": "gelu_feed_forward_with_layernorm"
+  },
+  "recipe": {
+    "compatibility_instance": {
+      "observation_index": 0,
+      "package_id": "kosmos2_gelu_feed_forward_with_layernorm_compact_sequence_layer12_fp32_v1",
+      "source_id": "M1-2:Kosmos-2:gelu_feed_forward_with_layernorm"
+    },
+    "expected_observation_indices": [
+      0,
+      1,
+      2
+    ],
+    "fixture_role": "materialized_observation_bundle_v3",
+    "manifest": "manifest.json",
+    "operation": "gelu_feed_forward_with_layernorm",
+    "public_proxy": {
+      "dtype": "float32",
+      "formal_scoring_allowed": false,
+      "generator": "frozen_structural",
+      "parameters": {
+        "batch_size": 1,
+        "head_dim": 16,
+        "heads": 4,
+        "hidden_size": 64,
+        "intermediate_size": 128,
+        "operation": "gelu_feed_forward_with_layernorm",
+        "seq_len": 8
+      },
+      "purpose": "ABI-only debug input; never used for formal baseline or scoring"
+    },
+    "source_packages": [
+      {
+        "asset_package": "kosmos2_gelu_feed_forward_with_layernorm_compact_sequence_layer0_fp32_v1",
+        "eligible_layer_rank": 0,
+        "hook_boundary": "final_layer_norm output through biased fc1, exact GELU, ffn_layernorm over the 8192-wide intermediate state and biased fc2; excludes outer final_layer_norm, dropout and residual addition",
+        "model_layer_index": 0,
+        "module_path": "text_model.model.layers.0.ffn",
+        "package_id": "kosmos2_gelu_feed_forward_with_layernorm_compact_sequence_layer0_fp32_v1",
+        "source_id": "M1-2:Kosmos-2:gelu_feed_forward_with_layernorm"
+      },
+      {
+        "asset_package": "kosmos2_gelu_feed_forward_with_layernorm_compact_sequence_layer12_fp32_v1",
+        "eligible_layer_rank": 12,
+        "hook_boundary": "final_layer_norm output through biased fc1, exact GELU, ffn_layernorm over the 8192-wide intermediate state and biased fc2; excludes outer final_layer_norm, dropout and residual addition",
+        "model_layer_index": 12,
+        "module_path": "text_model.model.layers.12.ffn",
+        "package_id": "kosmos2_gelu_feed_forward_with_layernorm_compact_sequence_layer12_fp32_v1",
+        "source_id": "M1-2:Kosmos-2:gelu_feed_forward_with_layernorm"
+      },
+      {
+        "asset_package": "kosmos2_gelu_feed_forward_with_layernorm_compact_sequence_layer23_fp32_v1",
+        "eligible_layer_rank": 23,
+        "hook_boundary": "final_layer_norm output through biased fc1, exact GELU, ffn_layernorm over the 8192-wide intermediate state and biased fc2; excludes outer final_layer_norm, dropout and residual addition",
+        "model_layer_index": 23,
+        "module_path": "text_model.model.layers.23.ffn",
+        "package_id": "kosmos2_gelu_feed_forward_with_layernorm_compact_sequence_layer23_fp32_v1",
+        "source_id": "M1-2:Kosmos-2:gelu_feed_forward_with_layernorm"
+      }
+    ]
+  },
+  "reference_dtype": "fp32",
+  "runner": "frozen_structural_reference",
+  "score_weight": 1.0,
+  "source": "microsoft/kosmos-2-patch14-224@e91cfbcb4ce051b6a55bfb5f96165a3bbf5eb82c M1-2 real COCO forwards",
+  "track": ""
+}

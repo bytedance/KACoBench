@@ -1,0 +1,42 @@
+{
+  "case_id": "bidirectional_mha",
+  "family": "pairwise_interaction",
+  "input_id": "postnorm_source",
+  "internal_depth_scoring_input_count": 6,
+  "packages": [
+    {
+      "activations_file_sha256": "436539784e970d1ea4b84999d48824bd4dda76c86578064d4ed2d253bac97068",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "bidirectional_mha",
+      "input_id": "postnorm_source",
+      "manifest_sha256": "333e1f7543d75e955104dd5bd143cd1c00c555faa8869d023e2a1fff35b74864",
+      "package_id": "dnabert_module_bidirectional_mha_postnorm_source_fp32_v2_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "B1:DNA_bert_3:bidirectional_mha:separate_qkv",
+      "states_file_sha256": null,
+      "weights_file_sha256": "4d3ea54b7598654bab65c696d730535d021b9a4b9d8276a20c567ede308a6546"
+    },
+    {
+      "activations_file_sha256": "7cc4d7ab80c7674ce65a4f692bd491b004adff4c1eaf6b3214c759574adb1be6",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "bidirectional_mha",
+      "input_id": "postnorm_source",
+      "manifest_sha256": "7b5db024363302473c80c9640d5c17f6ff23cace434d905381d5b9b9e9d6a57d",
+      "package_id": "bge_t6_module_bidirectional_mha_postnorm_source_fp32_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "T6:BGE-reranker-large:bidirectional_mha:separate_qkv",
+      "states_file_sha256": null,
+      "weights_file_sha256": "8509707f8ba5b2ab4db26429797ce87ff16b9a72a2568a6e2d6b0eb868cd2ccb"
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 2
+}

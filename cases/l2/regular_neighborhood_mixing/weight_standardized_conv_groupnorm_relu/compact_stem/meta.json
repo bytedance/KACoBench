@@ -1,0 +1,113 @@
+{
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "problem_id": "weight_standardized_conv_groupnorm_relu",
+  "failure_score": 0.0,
+  "family": "regular_neighborhood_mixing",
+  "formal_input_panel": {
+    "aggregation_policy": "EQUAL_WEIGHT_DEPTH_THEN_EQUAL_WEIGHT_SOURCE",
+    "depth_selection_policy": "EXPLICIT_SHALLOW_MIDDLE_DEEP_FIRST_MIDDLE_LAST_NO_DUPLICATION",
+    "internal_depth_scoring_input_count": 3,
+    "materialized_source_slots": [
+      "R1"
+    ],
+    "panel_schema": "kaco_l2_formal_input_panel_v1",
+    "payload_contract": {
+      "activations.pt": "REQUIRED",
+      "states.pt": "REQUIRED_IFF_BOUNDARY_HAS_STATE",
+      "weights.pt": "REQUIRED_IFF_BOUNDARY_HAS_CHECKPOINT_PARAMETERS"
+    },
+    "schema": "kaco_l2_formal_input_panel_case_declaration_v1",
+    "selected_source_slots": [
+      "R1"
+    ],
+    "source_coverage_status": "MATERIALIZED",
+    "source_package_count": 1,
+    "source_packages": [
+      {
+        "asset_package": "octo_r1_weight_standardized_conv_groupnorm_relu_compact_stem_fp32_v1_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "1617591efeec1209e376a8b4496563bbf364e05c05b8477d1f9f6b2e63b904f5",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "weight_standardized_conv_groupnorm_relu",
+          "input_id": "compact_stem",
+          "manifest_sha256": "b655325ef8ec72dce1a2cf851e5d6a673f3c8884549b520b44a9cf81e6d5c40b",
+          "package_id": "octo_r1_weight_standardized_conv_groupnorm_relu_compact_stem_fp32_v1_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "R1:Octo-Base:weight_standardized_conv_groupnorm_relu:compact_stem",
+          "states_file_sha256": null,
+          "weights_file_sha256": "7fc233ee38a3e49e14ba1618b5b6734e8d40220c9ebd2d75786755eac6519edc"
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "a2a94635d35eec4acea9769067ddccb9c4482016396552bff0c1f4538a935265",
+          "status": "PASS"
+        },
+        "package_id": "octo_r1_weight_standardized_conv_groupnorm_relu_compact_stem_fp32_v1_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": true
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": null,
+            "execution_rank": 7,
+            "model_layer_index": 3,
+            "module_path": "/octo_transformer/observation_tokenizers_wrist/SmallStem16_0/StdConv_3",
+            "stack": null
+          },
+          "middle": {
+            "axis_geometry": null,
+            "execution_rank": 4,
+            "model_layer_index": 0,
+            "module_path": "/octo_transformer/observation_tokenizers_wrist/SmallStem16_0/StdConv_0",
+            "stack": null
+          },
+          "shallow": {
+            "axis_geometry": null,
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "/octo_transformer/observation_tokenizers_primary/SmallStem16_0/StdConv_0",
+            "stack": null
+          }
+        },
+        "source_id": "R1:Octo-Base:weight_standardized_conv_groupnorm_relu:compact_stem"
+      }
+    ]
+  },
+  "formal_input_status": "MATERIALIZED",
+  "generator": "frozen_structural",
+  "case_id": "compact_stem",
+  "input_kind": "random",
+  "level": "l2",
+  "operation": "weight_standardized_conv_groupnorm_relu",
+  "parameters": {
+    "batch_size": 2,
+    "channels": 8,
+    "height": 12,
+    "hidden_size": 8,
+    "norm_eps": 1e-06,
+    "num_groups": 4,
+    "operation": "weight_standardized_conv_groupnorm_relu",
+    "out_channels": 16,
+    "standardize_eps": 1e-05,
+    "standardize_formula": "std_plus_eps",
+    "stride": 2,
+    "width": 12
+  },
+  "reference_dtype": "fp32",
+  "runner": "frozen_structural_reference",
+  "score_weight": 1.0,
+  "seed": 2857,
+  "source": "Octo-Base SmallStem16 architecture proxy",
+  "track": ""
+}

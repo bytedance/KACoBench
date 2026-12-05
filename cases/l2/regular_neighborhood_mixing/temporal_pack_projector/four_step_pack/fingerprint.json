@@ -1,0 +1,24 @@
+{
+  "case_id": "temporal_pack_projector",
+  "family": "regular_neighborhood_mixing",
+  "input_id": "four_step_pack",
+  "internal_depth_scoring_input_count": 1,
+  "packages": [
+    {
+      "activations_file_sha256": "b99b75de9cc407456942216c95d991da0333cef4227e4c078d204ccbe84feea7",
+      "available_depth_roles": [
+        "shallow"
+      ],
+      "case_id": "temporal_pack_projector",
+      "input_id": "four_step_pack",
+      "manifest_sha256": "67a5effac72116f2031771a0f49d0f6bab4f85ea852cdaa9e05e00720dffce94",
+      "package_id": "voxtral_a2_temporal_pack_projector_four_step_pack_bf16_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "A2:mistralai-Voxtral-Mini-3B-2507:temporal_pack_projector:four_step_pack",
+      "states_file_sha256": null,
+      "weights_file_sha256": "af71704d33df3d48fcc38fa1c96513652dbcdb4f475501f517e94db1d0811657"
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 1
+}

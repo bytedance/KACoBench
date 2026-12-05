@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use KACoBench, please cite the paper below."
+title: "KACoBench: Kernel-Algorithm Co-optimization Benchmark"
+type: software
+# Kept consistent with pyproject.toml ([project].version).
+version: "0.2.0"
+authors:
+  - name: "KACoBench Contributors"
+license: Apache-2.0
+preferred-citation:
+  type: article
+  title: "KACoBench: Kernel-Algorithm Co-Optimization for Neural Network Inference"
+  authors:
+    - family-names: Zhan
+      given-names: Heshen
+    - family-names: Zhu
+      given-names: Ziwei
+    - family-names: Li
+      given-names: Jiahao
+    - family-names: Zheng
+      given-names: Size
+    - family-names: Cao
+      given-names: Jialun
+    - family-names: Guo
+      given-names: Haorui
+    - family-names: Huang
+      given-names: Youhan
+    - family-names: Song
+      given-names: Yufan
+    - family-names: Sun
+      given-names: Hanshi
+    - family-names: Sun
+      given-names: Ruoyu
+  journal: arXiv
+  year: 2026
+  url: "https://arxiv.org/abs/2612.05286v1"
+  identifiers:
+    - type: other
+      value: "arXiv:2612.05286"

@@ -1,0 +1,26 @@
+{
+  "case_id": "relu_feed_forward",
+  "family": "positionwise_channel_transform",
+  "input_id": "long_prefill",
+  "internal_depth_scoring_input_count": 3,
+  "packages": [
+    {
+      "activations_file_sha256": "4b606716711968c31b9f103c412ab1d92983279e77f2fa0f3ca97be8921e036e",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "relu_feed_forward",
+      "input_id": "long_prefill",
+      "manifest_sha256": "d1ffbb145daf3e325ea269fade9f1d7a87662786dcb59708afd44f08c4fb9122",
+      "package_id": "opt125m_t1_3_relu_feed_forward_long_prefill_fp16_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "T1-3:facebook-opt-125m:relu-ffn",
+      "states_file_sha256": null,
+      "weights_file_sha256": "f1da156371f4a5531ce772263b4b64dc0487725982ecf5fbb8afa6554ab89512"
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 1
+}

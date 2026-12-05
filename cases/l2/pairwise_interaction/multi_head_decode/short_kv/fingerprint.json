@@ -1,0 +1,58 @@
+{
+  "case_id": "multi_head_decode",
+  "family": "pairwise_interaction",
+  "input_id": "short_kv",
+  "internal_depth_scoring_input_count": 9,
+  "packages": [
+    {
+      "activations_file_sha256": "989b8058c5ce964faf66f0156e838a743fd3cd4d98c809f3c5e4f2236e908807",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "multi_head_decode",
+      "input_id": "short_kv",
+      "manifest_sha256": "f6c2443097011a1b862b0c1e6c1a2f75b81f62df9a1e58bc3c46782a0d86cc6e",
+      "package_id": "whisper_a1_multi_head_decode_short_kv_fp16_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "A1:Whisper-large-v3:multi_head_decode:short_kv",
+      "states_file_sha256": null,
+      "weights_file_sha256": null
+    },
+    {
+      "activations_file_sha256": "9a2e715cfd21e9641a3488ae7df40944fe3e12373465778f5aaebbb764981bf8",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "multi_head_decode",
+      "input_id": "short_kv",
+      "manifest_sha256": "862d522c36c39d5d7d66466233b1d10fa077fe42f341858e3f655a71a4b536e0",
+      "package_id": "qwen18_multi_head_decode_short_bf16_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "T3-2:Qwen-Qwen-1_8B:multi_head_decode_short",
+      "states_file_sha256": null,
+      "weights_file_sha256": null
+    },
+    {
+      "activations_file_sha256": "ff14a928348c27ae862f99c7f76111b83f82d839d8b91d390833d42a39de5080",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "multi_head_decode",
+      "input_id": "short_kv",
+      "manifest_sha256": "c17fe750dfa98337f395da9470df63ef53afec790b27d91dff640268a0cda047",
+      "package_id": "deepseek_vl_v1_multi_head_decode_short_bf16_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "V1:deepseek-ai-deepseek-vl-1.3b-base:multi_head_decode_short",
+      "states_file_sha256": null,
+      "weights_file_sha256": null
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 3
+}

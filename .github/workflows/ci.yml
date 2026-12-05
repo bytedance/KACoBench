@@ -1,0 +1,49 @@
+name: KACoBench CI
+
+# CI runs CPU-only repository checks with no weight downloads:
+#   1. ruff lint and format checks (rules in pyproject.toml),
+#   2. a formal L1 identity smoke check,
+#   3. no trailing whitespace or conflict markers.
+# GPU wiring checks and resource preparation run on a GPU host; see
+# docs/tutorial.md#optional-wiring-checks.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Keep the smoke check offline; the formal L1 inputs are generated locally.
+env:
+  HF_HUB_OFFLINE: "1"
+  TRANSFORMERS_OFFLINE: "1"
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install runtime deps (CPU torch + transformers + config layer)
+        # Use CPU PyTorch for the smoke checks; no model weights are downloaded.
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install transformers safetensors "pydantic>=2,<3" "pyyaml>=6,<7"
+
+      - name: Ruff lint and format
+        run: |
+          python -m pip install "ruff==0.17.6"
+          ruff check .
+          ruff format --check .
+
+      - name: Formal L1 identity smoke check
+        run: make smoke RUN=python
+
+      - name: No trailing whitespace / conflict markers
+        # A clean checkout has no working-tree diff, so check every tracked file against the
+        # empty tree (works under the default shallow checkout).
+        run: git diff --check "$(git hash-object -t tree /dev/null)" HEAD

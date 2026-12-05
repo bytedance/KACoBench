@@ -1,0 +1,26 @@
+{
+  "case_id": "projected_innernorm_causal_mha_prefill",
+  "family": "pairwise_interaction",
+  "input_id": "causal_sequence",
+  "internal_depth_scoring_input_count": 3,
+  "packages": [
+    {
+      "activations_file_sha256": "0f99a1dba8497b057a9375f83e16b58de1dbad0d5b5c462a721e8dc9421e2ad3",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "projected_innernorm_causal_mha_prefill",
+      "input_id": "causal_sequence",
+      "manifest_sha256": "a6edfe62c8ef399df2a4a66f3ca798df56354b03e83689e83d85073b9cce8171",
+      "package_id": "kosmos2_projected_innernorm_causal_mha_prefill_causal_sequence_fp32_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "M1-2:Kosmos-2:projected_innernorm_causal_mha_prefill",
+      "states_file_sha256": "461dd2034186acb22c690329b84038684cb442db2fba47b904e1583aa06703c3",
+      "weights_file_sha256": "68eb90e54722023c15a7bd92dde8bc33dd61d428741112e55291963eb9450980"
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 1
+}

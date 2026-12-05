@@ -1,0 +1,26 @@
+{
+  "case_id": "projected_deformable_sampling_module",
+  "family": "regular_neighborhood_mixing",
+  "input_id": "dynamic_offset_grid",
+  "internal_depth_scoring_input_count": 3,
+  "packages": [
+    {
+      "activations_file_sha256": "323c10ff18382d7510dac4528c5097e387c0efd752f88bcfd4cf0deee007bec1",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "projected_deformable_sampling_module",
+      "input_id": "dynamic_offset_grid",
+      "manifest_sha256": "cacc48872b58a30aba55e119149629cf720b147ce576d327efb653b1bbe7c709",
+      "package_id": "internimage_v3_projected_deformable_sampling_module_dynamic_offset_grid_fp32_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "V3:InternImage-T:projected_deformable_sampling_module:dynamic_offset_grid",
+      "states_file_sha256": null,
+      "weights_file_sha256": "302ffff840ac0f675b6d08e6026df811ab524ae8f8a91cf1d1840adeb45d59b8"
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 1
+}

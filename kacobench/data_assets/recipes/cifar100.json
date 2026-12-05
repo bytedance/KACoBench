@@ -1,0 +1,9 @@
+{
+  "hf_id": "uoft-cs/cifar100",
+  "revision": "aadb3af77e9048adbea6b47c21a81e47dd092ae5",
+  "source_files": [
+    "README.md",
+    "cifar100/train-00000-of-00001.parquet",
+    "cifar100/test-00000-of-00001.parquet"
+  ]
+}

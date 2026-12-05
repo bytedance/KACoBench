@@ -1,0 +1,26 @@
+{
+  "case_id": "decomposed_2d_relative_position_attention",
+  "family": "pairwise_interaction",
+  "input_id": "compact_grid",
+  "internal_depth_scoring_input_count": 3,
+  "packages": [
+    {
+      "activations_file_sha256": "6b58200b7789c4906bb58bd23a1fc8bcc4fd47871047d37ddf386336de6619b3",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "decomposed_2d_relative_position_attention",
+      "input_id": "compact_grid",
+      "manifest_sha256": "3eb5788f8da80d280b346d1d2d165ba6d039d17c17d501b4b38eeb7322f072e4",
+      "package_id": "deepseek_ocr_m1_1_decomposed_2d_relative_position_attention_compact_grid_bf16_autocast_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "M1-1:DeepSeek-OCR:decomposed_2d_relative_position_attention:compact_grid",
+      "states_file_sha256": null,
+      "weights_file_sha256": "66b61c2f167c6eb96cc92d9d53056edd7dfcafea642ecbaebad4b7b83a6e93ac"
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 1
+}

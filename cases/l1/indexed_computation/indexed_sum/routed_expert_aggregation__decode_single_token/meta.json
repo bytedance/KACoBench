@@ -1,0 +1,286 @@
+{
+  "schema_version": 3,
+  "artifact_kind": "kaco_l1_case",
+  "level": "l1",
+  "family": "Indexed Computation",
+  "problem_id": "indexed_sum",
+  "case_id": "routed_expert_aggregation__decode_single_token",
+  "semantic_role": "routed_expert_aggregation",
+  "title": "DeepSeek-OCR routed expert output aggregation — decode_single_token",
+  "public_operation": "out[d] = sum over allowed sources s of weight[d,s] * value[s]",
+  "tensor_boundary": "per-token routed weights, route-aligned signed expert-output vectors, and the token destination relation",
+  "dtype": [
+    "float32",
+    "int64"
+  ],
+  "shape": {
+    "shape_id": "decode_single_token",
+    "num_tokens": 1,
+    "n_routed_experts": 64,
+    "num_experts_per_tok": 6,
+    "hidden": 1280
+  },
+  "numerical_and_structural_contract": {
+    "input": {
+      "operands": {
+        "weights": {
+          "dtype": "float32",
+          "shape": "[num_tokens, 6]",
+          "role": "runtime",
+          "properties": [
+            "nonnegative",
+            "not_renormalized"
+          ]
+        },
+        "values": {
+          "dtype": "float32",
+          "shape": "[num_tokens, 6, hidden]",
+          "role": "runtime",
+          "properties": [
+            "signed",
+            "route_aligned"
+          ]
+        },
+        "expert_ids": {
+          "dtype": "int64",
+          "shape": "[num_tokens, 6]",
+          "properties": [
+            "distinct_per_token",
+            "range_0_63"
+          ]
+        },
+        "destinations": {
+          "kind": "per_token",
+          "shape": "[num_tokens, 6] contributions map to their own token"
+        }
+      },
+      "generator": {
+        "kind": "deepseek_routed_expert_aggregation",
+        "router_logit_distribution": "standard_normal",
+        "routing_normalization": "softmax_over_64_then_top6_no_renorm_no_scale",
+        "expert_output_distribution": "standard_normal_signed",
+        "parameter_provenance": "benchmark_materialization_choice"
+      },
+      "structural_contract": {
+        "relation": "deepseek_ocr_topk_routed",
+        "n_routed_experts": 64,
+        "num_experts_per_tok": 6,
+        "fixed_fan_in": 6,
+        "distinct_experts_per_token": true,
+        "scoring_func": "softmax",
+        "norm_topk_prob": false,
+        "routed_scaling_factor": 1.0,
+        "weight_semantics": "nonnegative raw top-6 gate values from a 64-way softmax; NOT re-normalized because config norm_topk_prob is False and routed_scaling_factor is 1.0 (both DeepseekV2 defaults; the fields are absent from the DeepSeek-OCR config), so per-token routed mass stays strictly below one",
+        "shared_branch_scope": "the always-on shared-expert branch (n_shared_experts=2) and the final routed+shared addition are L2 branch composition, outside indexed_sum; excluding them is a scope boundary, not the cause of the no-renorm semantics",
+        "values_route_aligned": true,
+        "represented_pairs_only": true
+      }
+    },
+    "case": {
+      "index_value_binding": "For IX-S01 the Octo token-group layout jointly produces the destination relation (index), the softmax weights (formed from allowed QK scores through the real normalization path), and the value rows. For IX-S02 one router+top-k pass jointly produces the per-token expert ownership (index/destinations), the routed weights, and the route-aligned expert-output values. In neither profile is the weight or value sampled independently of the destination relation."
+    }
+  },
+  "operand_visibility": {
+    "fixed_build_time": [],
+    "runtime": [
+      "weights",
+      "values",
+      "source_indices_or_expert_ids",
+      "destination_relation"
+    ]
+  },
+  "evidence": {
+    "shape": {
+      "l3_case": "cases/l3/multimodal/deepseek_ocr_olmocr/full/meta.json",
+      "l3_meta_binding": {
+        "case_id": "deepseek_ocr_olmocr",
+        "input_id": "full",
+        "slot": "M1-1",
+        "model_recipe.model": "deepseek-ai/DeepSeek-OCR",
+        "model_recipe.revision": "9f30c71f441d010e5429c532364a86705536c53a"
+      },
+      "checkpoint": "deepseek-ai/DeepSeek-OCR",
+      "revision": "9f30c71f441d010e5429c532364a86705536c53a",
+      "config_rule": "config.json language_config (DeepseekV2ForCausalLM) @ 9f30c71: hidden_size=1280, n_routed_experts=64, num_experts_per_tok=6, n_shared_experts=2, topk_method=greedy, scoring_func default softmax, norm_topk_prob default False, routed_scaling_factor default 1.0 (last three absent from config; defaults from configuration_deepseek_v2.py). MoEGate: scores=softmax(logits); topk_weight,idx=topk(scores,6); no renorm/scale when norm_topk_prob is False"
+    },
+    "numerical_and_structural": [
+      {
+        "kind": "EXACT_OPERATOR",
+        "operand": "relation",
+        "source": "DeepseekV2 MoEGate top-k selection (modeling_deepseekv2.py @ 9f30c71)",
+        "claim": "each token owns exactly 6 distinct routed experts out of 64; the always-on shared branch and the final routed+shared addition are L2 branch composition, not indexed sum"
+      },
+      {
+        "kind": "EXACT_OPERATOR",
+        "operand": "weights",
+        "source": "DeepseekV2 MoEGate softmax + top-k (modeling_deepseekv2.py @ 9f30c71)",
+        "claim": "routed gate values are nonnegative top-6 entries of a 64-way softmax; with norm_topk_prob=False and routed_scaling_factor=1.0 they are neither re-normalized nor scaled, so per-token routed mass is strictly below one"
+      },
+      {
+        "kind": "EXACT_CONFIG",
+        "operand": "router_config",
+        "source": "deepseek-ai/DeepSeek-OCR config.json + configuration_deepseek_v2.py @ 9f30c71",
+        "claim": "n_routed_experts=64, num_experts_per_tok=6, hidden_size=1280, scoring_func=softmax, norm_topk_prob=False, routed_scaling_factor=1.0"
+      },
+      {
+        "kind": "EXACT_OPERATOR",
+        "operand": "values",
+        "source": "routed expert MLP output",
+        "claim": "expert-output vectors are signed and aligned with the selected expert route"
+      },
+      {
+        "kind": "MATCHED_PAPER",
+        "operand": "scene",
+        "paper": "DeepSeek-V2",
+        "url": "https://arxiv.org/abs/2405.04434",
+        "claim": "DeepSeekMoE combines top-k routed expert outputs with per-token gating weights alongside shared experts"
+      }
+    ]
+  },
+  "generator_binding": {
+    "module": "kacobench.inputs.l1.case_generator",
+    "callable": "materialize_case_input",
+    "implementation_module": "kacobench.inputs.l1.indexed_sum",
+    "contract": "one caller-supplied seed deterministically generates one complete public payload"
+  },
+  "resolved_materialization": {
+    "manifest_header": {
+      "index_value_binding": "For IX-S01 the Octo token-group layout jointly produces the destination relation (index), the softmax weights (formed from allowed QK scores through the real normalization path), and the value rows. For IX-S02 one router+top-k pass jointly produces the per-token expert ownership (index/destinations), the routed weights, and the route-aligned expert-output values. In neither profile is the weight or value sampled independently of the destination relation."
+    },
+    "profile": {
+      "input_id": "IX-S02",
+      "label": "DeepSeek-OCR routed expert output aggregation",
+      "tensor_boundary": "per-token routed weights, route-aligned signed expert-output vectors, and the token destination relation",
+      "structural_contract": {
+        "relation": "deepseek_ocr_topk_routed",
+        "n_routed_experts": 64,
+        "num_experts_per_tok": 6,
+        "fixed_fan_in": 6,
+        "distinct_experts_per_token": true,
+        "scoring_func": "softmax",
+        "norm_topk_prob": false,
+        "routed_scaling_factor": 1.0,
+        "weight_semantics": "nonnegative raw top-6 gate values from a 64-way softmax; NOT re-normalized because config norm_topk_prob is False and routed_scaling_factor is 1.0 (both DeepseekV2 defaults; the fields are absent from the DeepSeek-OCR config), so per-token routed mass stays strictly below one",
+        "shared_branch_scope": "the always-on shared-expert branch (n_shared_experts=2) and the final routed+shared addition are L2 branch composition, outside indexed_sum; excluding them is a scope boundary, not the cause of the no-renorm semantics",
+        "values_route_aligned": true,
+        "represented_pairs_only": true
+      },
+      "generator": {
+        "kind": "deepseek_routed_expert_aggregation",
+        "router_logit_distribution": "standard_normal",
+        "routing_normalization": "softmax_over_64_then_top6_no_renorm_no_scale",
+        "expert_output_distribution": "standard_normal_signed",
+        "parameter_provenance": "benchmark_materialization_choice"
+      },
+      "operands": {
+        "weights": {
+          "dtype": "float32",
+          "shape": "[num_tokens, 6]",
+          "role": "runtime",
+          "properties": [
+            "nonnegative",
+            "not_renormalized"
+          ]
+        },
+        "values": {
+          "dtype": "float32",
+          "shape": "[num_tokens, 6, hidden]",
+          "role": "runtime",
+          "properties": [
+            "signed",
+            "route_aligned"
+          ]
+        },
+        "expert_ids": {
+          "dtype": "int64",
+          "shape": "[num_tokens, 6]",
+          "properties": [
+            "distinct_per_token",
+            "range_0_63"
+          ]
+        },
+        "destinations": {
+          "kind": "per_token",
+          "shape": "[num_tokens, 6] contributions map to their own token"
+        }
+      },
+      "source": {
+        "l3_case": "cases/l3/multimodal/deepseek_ocr_olmocr/full/meta.json",
+        "l3_meta_binding": {
+          "case_id": "deepseek_ocr_olmocr",
+          "input_id": "full",
+          "slot": "M1-1",
+          "model_recipe.model": "deepseek-ai/DeepSeek-OCR",
+          "model_recipe.revision": "9f30c71f441d010e5429c532364a86705536c53a"
+        },
+        "checkpoint": "deepseek-ai/DeepSeek-OCR",
+        "revision": "9f30c71f441d010e5429c532364a86705536c53a",
+        "config_rule": "config.json language_config (DeepseekV2ForCausalLM) @ 9f30c71: hidden_size=1280, n_routed_experts=64, num_experts_per_tok=6, n_shared_experts=2, topk_method=greedy, scoring_func default softmax, norm_topk_prob default False, routed_scaling_factor default 1.0 (last three absent from config; defaults from configuration_deepseek_v2.py). MoEGate: scores=softmax(logits); topk_weight,idx=topk(scores,6); no renorm/scale when norm_topk_prob is False"
+      },
+      "evidence": [
+        {
+          "kind": "EXACT_OPERATOR",
+          "operand": "relation",
+          "source": "DeepseekV2 MoEGate top-k selection (modeling_deepseekv2.py @ 9f30c71)",
+          "claim": "each token owns exactly 6 distinct routed experts out of 64; the always-on shared branch and the final routed+shared addition are L2 branch composition, not indexed sum"
+        },
+        {
+          "kind": "EXACT_OPERATOR",
+          "operand": "weights",
+          "source": "DeepseekV2 MoEGate softmax + top-k (modeling_deepseekv2.py @ 9f30c71)",
+          "claim": "routed gate values are nonnegative top-6 entries of a 64-way softmax; with norm_topk_prob=False and routed_scaling_factor=1.0 they are neither re-normalized nor scaled, so per-token routed mass is strictly below one"
+        },
+        {
+          "kind": "EXACT_CONFIG",
+          "operand": "router_config",
+          "source": "deepseek-ai/DeepSeek-OCR config.json + configuration_deepseek_v2.py @ 9f30c71",
+          "claim": "n_routed_experts=64, num_experts_per_tok=6, hidden_size=1280, scoring_func=softmax, norm_topk_prob=False, routed_scaling_factor=1.0"
+        },
+        {
+          "kind": "EXACT_OPERATOR",
+          "operand": "values",
+          "source": "routed expert MLP output",
+          "claim": "expert-output vectors are signed and aligned with the selected expert route"
+        },
+        {
+          "kind": "MATCHED_PAPER",
+          "operand": "scene",
+          "paper": "DeepSeek-V2",
+          "url": "https://arxiv.org/abs/2405.04434",
+          "claim": "DeepSeekMoE combines top-k routed expert outputs with per-token gating weights alongside shared experts"
+        }
+      ],
+      "cardinality_provenance": {
+        "status": "VERIFIED_FROM_PINNED_SOURCE",
+        "n_routed_experts": {
+          "value": 64,
+          "source": "config.json @ 9f30c71 language_config.n_routed_experts"
+        },
+        "num_experts_per_tok": {
+          "value": 6,
+          "source": "config.json @ 9f30c71 language_config.num_experts_per_tok"
+        },
+        "hidden": {
+          "value": 1280,
+          "source": "config.json @ 9f30c71 language_config.hidden_size"
+        },
+        "token_count_blocker": "Only the decode single-row regime (num_tokens=1) is frozen by the batch-1 autoregressive execution boundary and the pinned DeepSeek-OCR router configuration (64 routed experts, top-6 routing). A prefill token count is workload-dependent and varies with the rasterized document/image, so no unsupported fixed prefill shape is admitted."
+      },
+      "shapes": [
+        {
+          "shape_id": "decode_single_token",
+          "num_tokens": 1,
+          "n_routed_experts": 64,
+          "num_experts_per_tok": 6,
+          "hidden": 1280
+        }
+      ]
+    },
+    "dependencies": []
+  },
+  "provenance": {
+    "source_profile_id": "IX-S02",
+    "source_shape_id": "decode_single_token",
+    "source_profile_label": "DeepSeek-OCR routed expert output aggregation"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "case_id": "postnorm_gelu_encoder_layer",
+  "family": "composite_blocks",
+  "input_id": "graph_biased_separate_qkv",
+  "internal_depth_scoring_input_count": 3,
+  "packages": [
+    {
+      "activations_file_sha256": "5cbd110f40de90fae81ce649ec3f58a98d9b46f5284e0334ba8ee90e47e91e6f",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "postnorm_gelu_encoder_layer",
+      "input_id": "graph_biased_separate_qkv",
+      "manifest_sha256": "c5a7a5afbcb03eb7d90ef9c61de3cf0e467958fbe02600989ecf2d7d6e59a757",
+      "package_id": "graphormer_c1_postnorm_encoder_fp32_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "C1:Graphormer:postnorm_gelu_encoder_layer:graph_biased_separate_qkv",
+      "states_file_sha256": null,
+      "weights_file_sha256": "c78f30a4cc1ccefcb6c9fef42e30d16568689ee92961237a8b908fcf019ab517"
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 1
+}

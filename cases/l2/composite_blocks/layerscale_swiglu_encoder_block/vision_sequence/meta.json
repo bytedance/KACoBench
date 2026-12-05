@@ -1,0 +1,161 @@
+{
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "problem_id": "layerscale_swiglu_encoder_block",
+  "failure_score": 0.0,
+  "family": "composite_blocks",
+  "formal_input_panel": {
+    "aggregation_policy": "EQUAL_WEIGHT_DEPTH_THEN_EQUAL_WEIGHT_SOURCE",
+    "depth_selection_policy": "EXPLICIT_SHALLOW_MIDDLE_DEEP_FIRST_MIDDLE_LAST_NO_DUPLICATION",
+    "internal_depth_scoring_input_count": 3,
+    "materialized_source_slots": [
+      "V4"
+    ],
+    "panel_schema": "kaco_l2_formal_input_panel_v1",
+    "payload_contract": {
+      "activations.pt": "REQUIRED",
+      "states.pt": "REQUIRED_IFF_BOUNDARY_HAS_STATE",
+      "weights.pt": "REQUIRED_IFF_BOUNDARY_HAS_CHECKPOINT_PARAMETERS"
+    },
+    "schema": "kaco_l2_formal_input_panel_case_declaration_v1",
+    "selected_source_slots": [
+      "V4"
+    ],
+    "source_coverage_status": "MATERIALIZED",
+    "source_package_count": 1,
+    "source_packages": [
+      {
+        "asset_package": "dinov2_v4_layerscale_swiglu_encoder_block_vision_sequence_fp32_v1_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "44971640b4946fcbc224912f18f83e3625824ed731a037a071f84122b7b3edf7",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "layerscale_swiglu_encoder_block",
+          "input_id": "vision_sequence",
+          "manifest_sha256": "68546f469b18bb171a5c5bf67e38de47e7307abbc2667967c41c7b15ac98a9fd",
+          "package_id": "dinov2_v4_layerscale_swiglu_encoder_block_vision_sequence_fp32_v1_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "V4:DINOv2-Giant:layerscale_swiglu_encoder_block",
+          "states_file_sha256": null,
+          "weights_file_sha256": "fe7111871d87f9363f4031907b7ee52558712827a50c5fdad8b4028332db23a0"
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "209fc4d706b1a11cf8a574ac64f6a8d33a066229c9942d4a4d26b1e9f312964c",
+          "status": "PASS"
+        },
+        "package_id": "dinov2_v4_layerscale_swiglu_encoder_block_vision_sequence_fp32_v1_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": true
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": null,
+            "execution_rank": 39,
+            "model_layer_index": 39,
+            "module_path": "encoder.layer.39",
+            "stack": null
+          },
+          "middle": {
+            "axis_geometry": null,
+            "execution_rank": 20,
+            "model_layer_index": 20,
+            "module_path": "encoder.layer.20",
+            "stack": null
+          },
+          "shallow": {
+            "axis_geometry": null,
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "encoder.layer.0",
+            "stack": null
+          }
+        },
+        "source_id": "V4:DINOv2-Giant:layerscale_swiglu_encoder_block"
+      }
+    ]
+  },
+  "formal_input_status": "MATERIALIZED",
+  "generator": "frozen_structural",
+  "case_id": "vision_sequence",
+  "input_kind": "real_slice",
+  "level": "l2",
+  "operation": "layerscale_swiglu_encoder_block",
+  "parameters": {
+    "operation": "layerscale_swiglu_encoder_block"
+  },
+  "recipe": {
+    "compatibility_instance": {
+      "observation_index": 0,
+      "package_id": "dinov2_v4_layerscale_swiglu_encoder_block_vision_sequence_layer20_fp32_v1",
+      "source_id": "V4:DINOv2-Giant:layerscale_swiglu_encoder_block"
+    },
+    "expected_observation_indices": [
+      0,
+      1,
+      2
+    ],
+    "fixture_role": "materialized_observation_bundle_v3",
+    "manifest": "manifest.json",
+    "operation": "layerscale_swiglu_encoder_block",
+    "public_proxy": {
+      "dtype": "float32",
+      "formal_scoring_allowed": false,
+      "generator": "frozen_structural",
+      "parameters": {
+        "batch_size": 1,
+        "head_dim": 16,
+        "heads": 4,
+        "hidden_size": 64,
+        "intermediate_size": 128,
+        "norm_eps": 1e-06,
+        "operation": "layerscale_swiglu_encoder_block",
+        "seq_len": 17
+      },
+      "purpose": "ABI-only debug input; never used for formal baseline or scoring"
+    },
+    "source_packages": [
+      {
+        "asset_package": "dinov2_v4_layerscale_swiglu_encoder_block_vision_sequence_layer0_fp32_v1",
+        "eligible_layer_rank": 0,
+        "hook_boundary": "complete Dinov2Layer: biased norm1, global attention, output projection, layer_scale1 and residual, followed by biased norm2, fused biased SwiGLU, layer_scale2 and residual",
+        "model_layer_index": 0,
+        "module_path": "encoder.layer.0",
+        "package_id": "dinov2_v4_layerscale_swiglu_encoder_block_vision_sequence_layer0_fp32_v1",
+        "source_id": "V4:DINOv2-Giant:layerscale_swiglu_encoder_block"
+      },
+      {
+        "asset_package": "dinov2_v4_layerscale_swiglu_encoder_block_vision_sequence_layer20_fp32_v1",
+        "eligible_layer_rank": 20,
+        "hook_boundary": "complete Dinov2Layer: biased norm1, global attention, output projection, layer_scale1 and residual, followed by biased norm2, fused biased SwiGLU, layer_scale2 and residual",
+        "model_layer_index": 20,
+        "module_path": "encoder.layer.20",
+        "package_id": "dinov2_v4_layerscale_swiglu_encoder_block_vision_sequence_layer20_fp32_v1",
+        "source_id": "V4:DINOv2-Giant:layerscale_swiglu_encoder_block"
+      },
+      {
+        "asset_package": "dinov2_v4_layerscale_swiglu_encoder_block_vision_sequence_layer39_fp32_v1",
+        "eligible_layer_rank": 39,
+        "hook_boundary": "complete Dinov2Layer: biased norm1, global attention, output projection, layer_scale1 and residual, followed by biased norm2, fused biased SwiGLU, layer_scale2 and residual",
+        "model_layer_index": 39,
+        "module_path": "encoder.layer.39",
+        "package_id": "dinov2_v4_layerscale_swiglu_encoder_block_vision_sequence_layer39_fp32_v1",
+        "source_id": "V4:DINOv2-Giant:layerscale_swiglu_encoder_block"
+      }
+    ]
+  },
+  "reference_dtype": "fp32",
+  "runner": "frozen_structural_reference",
+  "score_weight": 1.0,
+  "source": "V4 DINOv2 real CIFAR-100 forwards; for multi-source variants the complete frozen L3 phase precision context and manifest geometry of each source package are authoritative",
+  "track": ""
+}

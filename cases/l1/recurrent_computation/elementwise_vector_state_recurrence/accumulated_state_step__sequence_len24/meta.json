@@ -1,0 +1,374 @@
+{
+  "schema_version": 3,
+  "artifact_kind": "kaco_l1_case",
+  "level": "l1",
+  "family": "Recurrent Computation",
+  "problem_id": "elementwise_vector_state_recurrence",
+  "case_id": "accumulated_state_step__sequence_len24",
+  "semantic_role": "accumulated_state_step",
+  "title": "Mamba-1 selective recurrence, single step from accumulated state — sequence_len24",
+  "public_operation": "h_t[d,n] = a_t[d,n]*h_{t-1}[d,n] + u_t[d]*B_t[n]; y_t[d] = sum_n C_t[n]*h_t[d,n] + D[d]*x_t[d]",
+  "tensor_boundary": "Use a directly observed length-24 HellaSwag scoring trajectory. Warm up its first 23 causal steps with the same recurrence, then expose the 24th step's operands together with the resulting nonzero incoming state. Materialization does not execute the public current step and stores neither its output nor post-step state.",
+  "dtype": {
+    "execution_target": "float16",
+    "materialization_and_warmup": "float32",
+    "note": "Operands and any unscored warm-up state are materialized in float32 for exact causal continuity, then public execution operands/state use float16 to match the formal L3 recipe. RC-E01 starts from zero; RC-E02 exposes one step after a 23-step causal warm-up. No scored output or post-step state is materialized."
+  },
+  "shape": {
+    "shape_id": "sequence_len24",
+    "seq_len": 24,
+    "warmup_len": 23,
+    "scored_steps": 1,
+    "d_inner": 5120,
+    "d_state": 16
+  },
+  "numerical_and_structural_contract": {
+    "input": {
+      "state_reset": "warmup_trajectory",
+      "regime": "single_step_from_warmup_state"
+    },
+    "case": {
+      "operands": {
+        "a": {
+          "symbol": "a_t[d,n]",
+          "role": "per-cell decay gate",
+          "shape": "[T, d_inner, d_state]",
+          "materialization": "source_supported",
+          "value_domain": "latent float32 in (0,1); public FP16 in (0,1] after rounding",
+          "time_varying": true,
+          "evidence": [
+            {
+              "level": "EXACT_OPERATOR",
+              "claim": "before public FP16 rounding, a_t = exp(delta_t * A) with delta_t>0 and A<0 lies strictly in (0,1) and decays monotonically with state index n under the S4D-real A=-(n+1) init"
+            },
+            {
+              "level": "MATCHED_PAPER",
+              "url": "https://arxiv.org/abs/2312.00752",
+              "claim": "selective, input-dependent decay per channel"
+            }
+          ]
+        },
+        "u": {
+          "symbol": "u_t[d]",
+          "role": "discretized per-channel input drive (delta_t * x_t)",
+          "shape": "[T, d_inner]",
+          "materialization": "source_supported",
+          "value_domain": "signed",
+          "time_varying": true,
+          "evidence": [
+            {
+              "level": "EXACT_GENERATIVE_CHAIN",
+              "claim": "u_t = delta_t * x_t reproduces selective_scan_ref deltaB_u = delta*B*u; drive is the same underlying x_t used by the D skip"
+            }
+          ]
+        },
+        "B": {
+          "symbol": "B_t[n]",
+          "role": "input projection shared across the channel axis",
+          "shape": "[T, d_state]",
+          "materialization": "source_supported",
+          "value_domain": "signed",
+          "time_varying": true,
+          "evidence": [
+            {
+              "level": "EXACT_OPERATOR",
+              "claim": "B_t is a single d_state vector broadcast over all d_inner channels (channel-shared); it is a signed selective projection"
+            }
+          ]
+        },
+        "C": {
+          "symbol": "C_t[n]",
+          "role": "output projection shared across the channel axis",
+          "shape": "[T, d_state]",
+          "materialization": "source_supported",
+          "value_domain": "signed",
+          "time_varying": true,
+          "evidence": [
+            {
+              "level": "EXACT_OPERATOR",
+              "claim": "C_t is a single d_state vector broadcast over all d_inner channels for the reduction y=C.h; it is a signed selective projection"
+            }
+          ]
+        },
+        "x": {
+          "symbol": "x_t[d]",
+          "role": "per-channel skip input",
+          "shape": "[T, d_inner]",
+          "materialization": "source_supported",
+          "value_domain": "signed",
+          "time_varying": true,
+          "evidence": [
+            {
+              "level": "EXACT_OPERATOR",
+              "claim": "the D skip reads the same per-channel ssm input x_t that drives the write; out = y + u*D uses this x"
+            }
+          ]
+        },
+        "D": {
+          "symbol": "D[d]",
+          "role": "static per-channel skip coefficient",
+          "shape": "[d_inner]",
+          "materialization": "source_supported",
+          "value_domain": "near_one",
+          "time_varying": false,
+          "fixed_for_operator": true,
+          "evidence": [
+            {
+              "level": "EXACT_OPERATOR",
+              "claim": "D is a learned per-channel skip parameter (initialized to ones) and is time-invariant across the trajectory"
+            }
+          ]
+        }
+      },
+      "state_geometry": {
+        "d_model": 2560,
+        "expand": 2,
+        "d_inner": 5120,
+        "d_state": 16,
+        "d_conv": 4,
+        "dt_rank": 160,
+        "a4d_init": "A[d,n] = -(n+1) for n in [0, d_state)",
+        "state_shape": "h[d_inner, d_state]",
+        "note": "d_inner = expand * d_model = 2 * 2560; d_state and d_conv are Mamba-1 defaults (empty ssm_cfg). The diagonal state has one independent cell per (channel, state) pair."
+      },
+      "reference_recurrence": {
+        "source_implementation": "state-spaces/mamba mamba_ssm.ops.selective_scan_interface.selective_scan_ref",
+        "source_url": "https://github.com/state-spaces/mamba/blob/main/mamba_ssm/ops/selective_scan_interface.py",
+        "anchor_paper": {
+          "paper": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
+          "url": "https://arxiv.org/abs/2312.00752",
+          "claim": "selective diagonal state-space recurrence with input-dependent decay/projection coefficients and a per-channel D skip"
+        },
+        "boundary_note": "The L1 boundary consumes the already-discretized coefficients. Selective coefficient generation, discretization, projections, causal convolution, gates, and normalization are upstream and out of scope; only the elementwise/diagonal state recurrence is scored.",
+        "coefficient_provenance": "a_t = exp(delta_t * A) with A = -(n+1) S4D-real initialization and delta_t = softplus(dt_raw + dt_bias); u_t = delta_t * x_t is the discretized input drive; B_t, C_t are the input-dependent projections shared across the channel axis; D is the static per-channel skip (init ones)."
+      },
+      "public_names": [
+        "Elementwise Vector-State Recurrence"
+      ]
+    }
+  },
+  "operand_visibility": {
+    "fixed_build_time": [
+      "D"
+    ],
+    "runtime": [
+      "incoming_state",
+      "current_operands_except_D"
+    ]
+  },
+  "evidence": {
+    "shape": {
+      "l3_case": "cases/l3/text/mamba_2_8b_hellaswag_choice_loglikelihood_forward/hellaswag_validation_panel/meta.json",
+      "checkpoint": "state-spaces/mamba-2.8b",
+      "revision": "e886be8192cbb383b01559a3877dfd5e6bfb3e55",
+      "config_rule": "MambaConfig d_model=2560, n_layer=64, empty ssm_cfg -> Mamba defaults expand=2 (d_inner=5120), d_state=16, d_conv=4, dt_rank=ceil(d_model/16)=160",
+      "dtype_provenance": "L3 recipe model_recipe.dtype and reference_dtype are fp16",
+      "length_provenance_note": "State geometry (d_inner, d_state) remains frozen from the checkpoint config. Trajectory lengths come from the effective unpadded context+choice sequences actually evaluated by the pinned HellaSwag choice-loglikelihood forward workload. RC-E01 uses nearest-rank p10/p90 = 36/114 over all 40,168 scoring invocations. RC-E02 uses a directly observed length-24 trajectory: 23 causal warm-up steps form the incoming state and the 24th step is public. Padding lengths and the removed decode kv_len are not L1 shape sources."
+    },
+    "numerical_and_structural": [
+      {
+        "level": "EXACT_OPERATOR",
+        "claim": "before public FP16 rounding, a_t = exp(delta_t * A) with delta_t>0 and A<0 lies strictly in (0,1) and decays monotonically with state index n under the S4D-real A=-(n+1) init"
+      },
+      {
+        "level": "MATCHED_PAPER",
+        "url": "https://arxiv.org/abs/2312.00752",
+        "claim": "selective, input-dependent decay per channel"
+      },
+      {
+        "level": "EXACT_GENERATIVE_CHAIN",
+        "claim": "u_t = delta_t * x_t reproduces selective_scan_ref deltaB_u = delta*B*u; drive is the same underlying x_t used by the D skip"
+      },
+      {
+        "level": "EXACT_OPERATOR",
+        "claim": "B_t is a single d_state vector broadcast over all d_inner channels (channel-shared); it is a signed selective projection"
+      },
+      {
+        "level": "EXACT_OPERATOR",
+        "claim": "C_t is a single d_state vector broadcast over all d_inner channels for the reduction y=C.h; it is a signed selective projection"
+      },
+      {
+        "level": "EXACT_OPERATOR",
+        "claim": "the D skip reads the same per-channel ssm input x_t that drives the write; out = y + u*D uses this x"
+      },
+      {
+        "level": "EXACT_OPERATOR",
+        "claim": "D is a learned per-channel skip parameter (initialized to ones) and is time-invariant across the trajectory"
+      }
+    ]
+  },
+  "generator_binding": {
+    "module": "kacobench.inputs.l1.case_generator",
+    "callable": "materialize_case_input",
+    "implementation_module": "kacobench.inputs.l1.elementwise_vector_state_recurrence",
+    "contract": "one caller-supplied seed deterministically generates one complete public payload"
+  },
+  "resolved_materialization": {
+    "manifest_header": {
+      "public_names": [
+        "Elementwise Vector-State Recurrence"
+      ],
+      "reference_recurrence": {
+        "source_implementation": "state-spaces/mamba mamba_ssm.ops.selective_scan_interface.selective_scan_ref",
+        "source_url": "https://github.com/state-spaces/mamba/blob/main/mamba_ssm/ops/selective_scan_interface.py",
+        "anchor_paper": {
+          "paper": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
+          "url": "https://arxiv.org/abs/2312.00752",
+          "claim": "selective diagonal state-space recurrence with input-dependent decay/projection coefficients and a per-channel D skip"
+        },
+        "boundary_note": "The L1 boundary consumes the already-discretized coefficients. Selective coefficient generation, discretization, projections, causal convolution, gates, and normalization are upstream and out of scope; only the elementwise/diagonal state recurrence is scored.",
+        "coefficient_provenance": "a_t = exp(delta_t * A) with A = -(n+1) S4D-real initialization and delta_t = softplus(dt_raw + dt_bias); u_t = delta_t * x_t is the discretized input drive; B_t, C_t are the input-dependent projections shared across the channel axis; D is the static per-channel skip (init ones)."
+      },
+      "state_geometry": {
+        "d_model": 2560,
+        "expand": 2,
+        "d_inner": 5120,
+        "d_state": 16,
+        "d_conv": 4,
+        "dt_rank": 160,
+        "a4d_init": "A[d,n] = -(n+1) for n in [0, d_state)",
+        "state_shape": "h[d_inner, d_state]",
+        "note": "d_inner = expand * d_model = 2 * 2560; d_state and d_conv are Mamba-1 defaults (empty ssm_cfg). The diagonal state has one independent cell per (channel, state) pair."
+      },
+      "operands": {
+        "a": {
+          "symbol": "a_t[d,n]",
+          "role": "per-cell decay gate",
+          "shape": "[T, d_inner, d_state]",
+          "materialization": "source_supported",
+          "value_domain": "latent float32 in (0,1); public FP16 in (0,1] after rounding",
+          "time_varying": true,
+          "evidence": [
+            {
+              "level": "EXACT_OPERATOR",
+              "claim": "before public FP16 rounding, a_t = exp(delta_t * A) with delta_t>0 and A<0 lies strictly in (0,1) and decays monotonically with state index n under the S4D-real A=-(n+1) init"
+            },
+            {
+              "level": "MATCHED_PAPER",
+              "url": "https://arxiv.org/abs/2312.00752",
+              "claim": "selective, input-dependent decay per channel"
+            }
+          ]
+        },
+        "u": {
+          "symbol": "u_t[d]",
+          "role": "discretized per-channel input drive (delta_t * x_t)",
+          "shape": "[T, d_inner]",
+          "materialization": "source_supported",
+          "value_domain": "signed",
+          "time_varying": true,
+          "evidence": [
+            {
+              "level": "EXACT_GENERATIVE_CHAIN",
+              "claim": "u_t = delta_t * x_t reproduces selective_scan_ref deltaB_u = delta*B*u; drive is the same underlying x_t used by the D skip"
+            }
+          ]
+        },
+        "B": {
+          "symbol": "B_t[n]",
+          "role": "input projection shared across the channel axis",
+          "shape": "[T, d_state]",
+          "materialization": "source_supported",
+          "value_domain": "signed",
+          "time_varying": true,
+          "evidence": [
+            {
+              "level": "EXACT_OPERATOR",
+              "claim": "B_t is a single d_state vector broadcast over all d_inner channels (channel-shared); it is a signed selective projection"
+            }
+          ]
+        },
+        "C": {
+          "symbol": "C_t[n]",
+          "role": "output projection shared across the channel axis",
+          "shape": "[T, d_state]",
+          "materialization": "source_supported",
+          "value_domain": "signed",
+          "time_varying": true,
+          "evidence": [
+            {
+              "level": "EXACT_OPERATOR",
+              "claim": "C_t is a single d_state vector broadcast over all d_inner channels for the reduction y=C.h; it is a signed selective projection"
+            }
+          ]
+        },
+        "x": {
+          "symbol": "x_t[d]",
+          "role": "per-channel skip input",
+          "shape": "[T, d_inner]",
+          "materialization": "source_supported",
+          "value_domain": "signed",
+          "time_varying": true,
+          "evidence": [
+            {
+              "level": "EXACT_OPERATOR",
+              "claim": "the D skip reads the same per-channel ssm input x_t that drives the write; out = y + u*D uses this x"
+            }
+          ]
+        },
+        "D": {
+          "symbol": "D[d]",
+          "role": "static per-channel skip coefficient",
+          "shape": "[d_inner]",
+          "materialization": "source_supported",
+          "value_domain": "near_one",
+          "time_varying": false,
+          "fixed_for_operator": true,
+          "evidence": [
+            {
+              "level": "EXACT_OPERATOR",
+              "claim": "D is a learned per-channel skip parameter (initialized to ones) and is time-invariant across the trajectory"
+            }
+          ]
+        }
+      },
+      "shape_source": {
+        "l3_case": "cases/l3/text/mamba_2_8b_hellaswag_choice_loglikelihood_forward/hellaswag_validation_panel/meta.json",
+        "checkpoint": "state-spaces/mamba-2.8b",
+        "revision": "e886be8192cbb383b01559a3877dfd5e6bfb3e55",
+        "config_rule": "MambaConfig d_model=2560, n_layer=64, empty ssm_cfg -> Mamba defaults expand=2 (d_inner=5120), d_state=16, d_conv=4, dt_rank=ceil(d_model/16)=160",
+        "dtype_provenance": "L3 recipe model_recipe.dtype and reference_dtype are fp16",
+        "length_provenance_note": "State geometry (d_inner, d_state) remains frozen from the checkpoint config. Trajectory lengths come from the effective unpadded context+choice sequences actually evaluated by the pinned HellaSwag choice-loglikelihood forward workload. RC-E01 uses nearest-rank p10/p90 = 36/114 over all 40,168 scoring invocations. RC-E02 uses a directly observed length-24 trajectory: 23 causal warm-up steps form the incoming state and the 24th step is public. Padding lengths and the removed decode kv_len are not L1 shape sources."
+      },
+      "dtype": {
+        "execution_target": "float16",
+        "materialization_and_warmup": "float32",
+        "note": "Operands and any unscored warm-up state are materialized in float32 for exact causal continuity, then public execution operands/state use float16 to match the formal L3 recipe. RC-E01 starts from zero; RC-E02 exposes one step after a 23-step causal warm-up. No scored output or post-step state is materialized."
+      }
+    },
+    "profile": {
+      "input_id": "RC-E02",
+      "label": "Mamba-1 selective recurrence, single step from accumulated state",
+      "regime": "single_step_from_warmup_state",
+      "state_reset": "warmup_trajectory",
+      "materialization_status": "READY",
+      "description": "Use a directly observed length-24 HellaSwag scoring trajectory. Warm up its first 23 causal steps with the same recurrence, then expose the 24th step's operands together with the resulting nonzero incoming state. Materialization does not execute the public current step and stores neither its output nor post-step state.",
+      "length_provenance": {
+        "kind": "observed_sequence_position",
+        "source_leaf_sha256": "0a1c18d1939dc286643ade9ac6bb261cf57d87b72fcc78ff50afb3b74452378a",
+        "ordered_lengths_sha256": "427c8f958ce16e96bb608945153ddd8066016b590571be733a2af713939539e3",
+        "field": "effective_unpadded_scoring_sequence_length",
+        "value": 24,
+        "observed_sequence_count": 191,
+        "bound_shape_field": "warmup_len",
+        "derivation": "Length 24 occurs in 191 effective unpadded scoring sequences of the frozen HellaSwag workload. RC-E02 selects the final position of that real trajectory: warmup_len = 24 - 1 = 23 and scored_steps = 1. This is a causal position within the formal forward workload, not a synthetic decode kv_len."
+      },
+      "shapes": [
+        {
+          "shape_id": "sequence_len24",
+          "seq_len": 24,
+          "warmup_len": 23,
+          "scored_steps": 1,
+          "d_inner": 5120,
+          "d_state": 16
+        }
+      ]
+    },
+    "dependencies": []
+  },
+  "provenance": {
+    "source_profile_id": "RC-E02",
+    "source_shape_id": "sequence_len24",
+    "source_profile_label": "Mamba-1 selective recurrence, single step from accumulated state"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "case_id": "prenorm_bidirectional_mha",
+  "family": "pairwise_interaction",
+  "input_id": "separate_qkv_key_bias_free",
+  "internal_depth_scoring_input_count": 3,
+  "packages": [
+    {
+      "activations_file_sha256": "f1db165426f5cef902e4aab097b30d516bbb1b8fd43b788fe039f963127d46f9",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "prenorm_bidirectional_mha",
+      "input_id": "separate_qkv_key_bias_free",
+      "manifest_sha256": "64f2b6c95ecb71cf81c0e615c58abb6d4f6fe1be02d6294ddf606b3da5e407cd",
+      "package_id": "whisper_a1_prenorm_bidirectional_mha_key_bias_free_fp16_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "A1:Whisper-large-v3:prenorm_bidirectional_mha:key_bias_free",
+      "states_file_sha256": null,
+      "weights_file_sha256": "afb1969932d692b19b97a3592fbb7ebe0b641d60e0de54725addc7338963af8c"
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 1
+}

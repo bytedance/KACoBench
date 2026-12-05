@@ -1,0 +1,26 @@
+{
+  "case_id": "time_conditioned_residual_conv",
+  "family": "composite_blocks",
+  "input_id": "latent_feature_map",
+  "internal_depth_scoring_input_count": 3,
+  "packages": [
+    {
+      "activations_file_sha256": "b85cc3558dccec7b22ba2a6d60968553e9563ff0ce58af79e606d070bcdd348b",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "time_conditioned_residual_conv",
+      "input_id": "latent_feature_map",
+      "manifest_sha256": "e91b77b32122c8276bf03570754db85503b5b279770ef1ef12da7a070cd9214f",
+      "package_id": "stable_diffusion_v5_time_conditioned_residual_conv_latent_feature_map_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "V5:CompVis-stable-diffusion-v1-4:time_conditioned_residual_conv",
+      "states_file_sha256": null,
+      "weights_file_sha256": "e64e9552a9c1a4ff28aa4a27821d0f94dac534b2eace066d0e2aa04a73ebc86d"
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 1
+}

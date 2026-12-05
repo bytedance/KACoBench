@@ -1,0 +1,234 @@
+{
+  "schema_version": 3,
+  "artifact_kind": "kaco_l1_case",
+  "level": "l1",
+  "family": "Convolution",
+  "problem_id": "depthwise_convolution",
+  "case_id": "gated_temporal_conv__conformer_frames_p10",
+  "semantic_role": "gated_temporal_conv",
+  "title": "Seamless Conformer gated temporal wide depthwise convolution — conformer_frames_p10",
+  "public_operation": "Y[c] = sum_j W[c,0,j] * Xpad[c, ...+j]  (one independent kernel per channel; groups == channels)",
+  "tensor_boundary": "post-GLU Conformer branch x[B,C,T] into the wide depthwise causal conv1d; conv1d fixed weight W[C,1,K] and left-only causal padding K-1; the following depthwise-LayerNorm and activation are outside the public operation",
+  "dtype": "float32",
+  "shape": {
+    "shape_id": "conformer_frames_p10",
+    "batch": 1,
+    "channels": 1024,
+    "length": 329,
+    "sample_length": 105600,
+    "percentile": "p10"
+  },
+  "numerical_and_structural_contract": {
+    "input": {
+      "generator": {
+        "kind": "glu_gated_temporal_1d",
+        "glu_dim": "channel",
+        "correlation_time": 4.0,
+        "parameter_provenance": "benchmark_materialization_choice",
+        "evidence": [
+          {
+            "paper": "Conformer (Gulati et al. 2020)",
+            "url": "https://arxiv.org/abs/2005.08100",
+            "claim": "the Conformer convolution module applies LayerNorm, a pointwise projection, a GLU gate, then a wide depthwise 1D convolution to model local temporal speech dependencies",
+            "qualification": "exact operator topology and architecture-class support for temporal locality; correlation_time is still a benchmark choice"
+          }
+        ]
+      },
+      "weight": {
+        "kind": "iid_uniform_depthwise",
+        "half_range": "sqrt(1/K)",
+        "fixed_for_operator": true,
+        "properties": [
+          "one_independent_kernel_per_channel",
+          "zero_centered",
+          "symmetric",
+          "fully_dense",
+          "wide_temporal_support"
+        ],
+        "parameter_provenance": "benchmark_materialization_choice",
+        "evidence": [
+          {
+            "paper": "Kaiming He et al., Delving Deep into Rectifiers",
+            "url": "https://arxiv.org/abs/1502.01852",
+            "claim": "fan-in scaled uniform initialization is the standard ordinary-weight law for convolution kernels",
+            "qualification": "benchmark selects a standard dense conv-weight law; no source establishes a checkpoint kernel histogram"
+          }
+        ]
+      },
+      "convolution": {
+        "kind": "causal_depthwise_1d",
+        "kernel_size": 31,
+        "stride": 1,
+        "dilation": 1,
+        "padding_mode": "causal_left",
+        "left_pad": 30,
+        "right_pad": 0,
+        "bias": false,
+        "groups_rule": "equals_channels",
+        "channels_per_group": 1,
+        "structure_provenance": "exact_source_operator",
+        "source_operator": "transformers.models.seamless_m4t_v2.modeling_seamless_m4t_v2.SeamlessM4Tv2ConformerConvolutionModule.depthwise_conv = nn.Conv1d(hidden_size, hidden_size, conv_depthwise_kernel_size, groups=hidden_size, bias=False) with forward left pad (kernel_size-1, 0)"
+      }
+    },
+    "case": {}
+  },
+  "operand_visibility": {
+    "fixed_build_time": [
+      "weight",
+      "bias",
+      "spatial_rank",
+      "conv_spec"
+    ],
+    "runtime": [
+      "x"
+    ]
+  },
+  "evidence": {
+    "shape": {
+      "l3_case": "cases/l3/audio/seamless_m4t_fleurs_s2st/full/meta.json",
+      "checkpoint": "facebook/seamless-m4t-v2-large",
+      "revision": "5f8cc790b19fc3f67a61c105133b20b34e3dcb76",
+      "checkpoint_config_sha256": "4b2fa9d863cc3033adaf261e6c3e32ad90347ee2f199a349ba1c77d5e26a605f",
+      "preprocessor_config_sha256": "59294da7ee216cf80f8083180cdb0ace7efabbe35a8b9009c5cab341af2bd1c7",
+      "config_rule": "SeamlessM4Tv2Config hidden_size=1024, conv_depthwise_kernel_size=31 => depthwise conv1d channels=1024, groups=1024, kernel_size=31, causal left pad 30, bias=False; the Conformer temporal length T is bound by the frozen FLEURS front-end frame-length statistic (see length_provenance)",
+      "channels_provenance": "channels=1024 is the exact SeamlessM4Tv2Config.hidden_size"
+    },
+    "numerical_and_structural": [
+      {
+        "paper": "Conformer (Gulati et al. 2020)",
+        "url": "https://arxiv.org/abs/2005.08100",
+        "claim": "the Conformer convolution module applies LayerNorm, a pointwise projection, a GLU gate, then a wide depthwise 1D convolution to model local temporal speech dependencies",
+        "qualification": "exact operator topology and architecture-class support for temporal locality; correlation_time is still a benchmark choice"
+      },
+      {
+        "paper": "Kaiming He et al., Delving Deep into Rectifiers",
+        "url": "https://arxiv.org/abs/1502.01852",
+        "claim": "fan-in scaled uniform initialization is the standard ordinary-weight law for convolution kernels",
+        "qualification": "benchmark selects a standard dense conv-weight law; no source establishes a checkpoint kernel histogram"
+      }
+    ]
+  },
+  "generator_binding": {
+    "module": "kacobench.inputs.l1.case_generator",
+    "callable": "materialize_case_input",
+    "implementation_module": "kacobench.inputs.l1.depthwise_convolution",
+    "contract": "one caller-supplied seed deterministically generates one complete public payload"
+  },
+  "resolved_materialization": {
+    "manifest_header": {
+      "materialization_note": "Case-authoring input materialization only. This artifact defines the public operands (fixed per-channel kernel W and runtime feature X), their shapes, dtypes, distribution provenance, and per-channel joint structure. Evaluation and scoring policy are intentionally absent. Every input is either READY (materializable, carries shapes) or BLOCKED (non-executable, carries a blocker and no shapes)."
+    },
+    "profile": {
+      "input_id": "CV-D02",
+      "label": "Seamless Conformer gated temporal wide depthwise convolution",
+      "materialization_status": "READY",
+      "spatial_rank": 1,
+      "tensor_boundary": "post-GLU Conformer branch x[B,C,T] into the wide depthwise causal conv1d; conv1d fixed weight W[C,1,K] and left-only causal padding K-1; the following depthwise-LayerNorm and activation are outside the public operation",
+      "dtype": "float32",
+      "convolution": {
+        "kind": "causal_depthwise_1d",
+        "kernel_size": 31,
+        "stride": 1,
+        "dilation": 1,
+        "padding_mode": "causal_left",
+        "left_pad": 30,
+        "right_pad": 0,
+        "bias": false,
+        "groups_rule": "equals_channels",
+        "channels_per_group": 1,
+        "structure_provenance": "exact_source_operator",
+        "source_operator": "transformers.models.seamless_m4t_v2.modeling_seamless_m4t_v2.SeamlessM4Tv2ConformerConvolutionModule.depthwise_conv = nn.Conv1d(hidden_size, hidden_size, conv_depthwise_kernel_size, groups=hidden_size, bias=False) with forward left pad (kernel_size-1, 0)"
+      },
+      "generator": {
+        "kind": "glu_gated_temporal_1d",
+        "glu_dim": "channel",
+        "correlation_time": 4.0,
+        "parameter_provenance": "benchmark_materialization_choice",
+        "evidence": [
+          {
+            "paper": "Conformer (Gulati et al. 2020)",
+            "url": "https://arxiv.org/abs/2005.08100",
+            "claim": "the Conformer convolution module applies LayerNorm, a pointwise projection, a GLU gate, then a wide depthwise 1D convolution to model local temporal speech dependencies",
+            "qualification": "exact operator topology and architecture-class support for temporal locality; correlation_time is still a benchmark choice"
+          }
+        ]
+      },
+      "weight": {
+        "kind": "iid_uniform_depthwise",
+        "half_range": "sqrt(1/K)",
+        "fixed_for_operator": true,
+        "properties": [
+          "one_independent_kernel_per_channel",
+          "zero_centered",
+          "symmetric",
+          "fully_dense",
+          "wide_temporal_support"
+        ],
+        "parameter_provenance": "benchmark_materialization_choice",
+        "evidence": [
+          {
+            "paper": "Kaiming He et al., Delving Deep into Rectifiers",
+            "url": "https://arxiv.org/abs/1502.01852",
+            "claim": "fan-in scaled uniform initialization is the standard ordinary-weight law for convolution kernels",
+            "qualification": "benchmark selects a standard dense conv-weight law; no source establishes a checkpoint kernel histogram"
+          }
+        ]
+      },
+      "shape_source": {
+        "l3_case": "cases/l3/audio/seamless_m4t_fleurs_s2st/full/meta.json",
+        "checkpoint": "facebook/seamless-m4t-v2-large",
+        "revision": "5f8cc790b19fc3f67a61c105133b20b34e3dcb76",
+        "checkpoint_config_sha256": "4b2fa9d863cc3033adaf261e6c3e32ad90347ee2f199a349ba1c77d5e26a605f",
+        "preprocessor_config_sha256": "59294da7ee216cf80f8083180cdb0ace7efabbe35a8b9009c5cab341af2bd1c7",
+        "config_rule": "SeamlessM4Tv2Config hidden_size=1024, conv_depthwise_kernel_size=31 => depthwise conv1d channels=1024, groups=1024, kernel_size=31, causal left pad 30, bias=False; the Conformer temporal length T is bound by the frozen FLEURS front-end frame-length statistic (see length_provenance)",
+        "channels_provenance": "channels=1024 is the exact SeamlessM4Tv2Config.hidden_size"
+      },
+      "length_provenance": {
+        "frozen_artifact": "cases/l3/audio/seamless_m4t_fleurs_s2st/full/meta.json",
+        "artifact_sha256": "2f0ad72123c690ca6df30f5de5671683a6768baf057fbc88a07c643ddc693b45",
+        "checkpoint": "facebook/seamless-m4t-v2-large",
+        "revision": "5f8cc790b19fc3f67a61c105133b20b34e3dcb76",
+        "checkpoint_config_sha256": "4b2fa9d863cc3033adaf261e6c3e32ad90347ee2f199a349ba1c77d5e26a605f",
+        "preprocessor_config_sha256": "59294da7ee216cf80f8083180cdb0ace7efabbe35a8b9009c5cab341af2bd1c7",
+        "processor_source": "AutoProcessor / SeamlessM4Tv2 feature extractor for facebook/seamless-m4t-v2-large",
+        "dataset": "google/fleurs de_de test split, frozen test.tsv",
+        "dataset_revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+        "dataset_tsv_sha256": "82fab72c58a347345675c238f2492bb997105a4ab45d69e2a2b34ed29082fa97",
+        "dataset_rows": 862,
+        "frame_length": 400,
+        "hop_length": 160,
+        "center": false,
+        "frame_count_rule": "F = 1 + floor((N - 400) / 160) over the exact center=false frame_length=400 hop=160 feature extractor",
+        "encoder_length_rule": "the pinned SeamlessM4TFeatureExtractor has stride=2: after padding the frame axis to a multiple of 2 it stacks each adjacent pair and selects mask positions 1,3,...; the effective (unmasked) length is T = floor(F / 2)",
+        "boundary_trace": "pinned feature extractor mask -> stride-2 adjacent-frame stacking -> Conformer feature projection (LayerNorm+Linear, length preserving) -> Conformer layer GLU branch; the convolution module preserves T and CV-D02 consumes this independently traced post-GLU tensor length",
+        "method": "nearest_rank",
+        "sample_lengths": {
+          "p10": 105600,
+          "p90": 352320
+        },
+        "boundary_lengths": {
+          "p10": 329,
+          "p90": 1100
+        },
+        "ordered_t_sha256": "9a73c9eb941c31694344f7d2b9fa8329ee3ea0547595ca5706d2f8ee8282e7dc",
+        "derivation": "Over the 862 frozen FLEURS de_de test samples, the nearest-rank p10/p90 waveform lengths are 105600 and 352320; applying F=1+floor((N-400)/160) then the pinned feature extractor's stride-2 mask rule T=floor(F/2) yields CV-D02 boundary lengths 329 and 1100. The ordered per-sample boundary-length vector fingerprints to ordered_t_sha256. This trace is performed for the CV-D02 post-GLU Conformer boundary itself; equality with CV-R01 is an outcome, not a cross-input inference."
+      },
+      "shapes": [
+        {
+          "shape_id": "conformer_frames_p10",
+          "batch": 1,
+          "channels": 1024,
+          "length": 329,
+          "sample_length": 105600,
+          "percentile": "p10"
+        }
+      ]
+    },
+    "dependencies": []
+  },
+  "provenance": {
+    "source_profile_id": "CV-D02",
+    "source_shape_id": "conformer_frames_p10",
+    "source_profile_label": "Seamless Conformer gated temporal wide depthwise convolution"
+  }
+}

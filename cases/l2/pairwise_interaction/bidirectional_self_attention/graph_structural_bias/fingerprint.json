@@ -1,0 +1,26 @@
+{
+  "case_id": "bidirectional_self_attention",
+  "family": "pairwise_interaction",
+  "input_id": "graph_structural_bias",
+  "internal_depth_scoring_input_count": 3,
+  "packages": [
+    {
+      "activations_file_sha256": "19e7a73876a24918ff025e2b275e05e04e4cdd8c7920b568acd56efdc40e439d",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "bidirectional_self_attention",
+      "input_id": "graph_structural_bias",
+      "manifest_sha256": "b4914fa5c60754b8074e85f10932d823ced7def05dcb11573898ca7f90f0ca7a",
+      "package_id": "graphormer_bidirectional_core_fp32_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "C1:Graphormer:bidirectional_self_attention:graph_structural_bias",
+      "states_file_sha256": null,
+      "weights_file_sha256": null
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 1
+}

@@ -1,0 +1,106 @@
+{
+  "case_id": "bidirectional_self_attention",
+  "family": "pairwise_interaction",
+  "input_id": "plain_encode",
+  "internal_depth_scoring_input_count": 18,
+  "packages": [
+    {
+      "activations_file_sha256": "44b3edf7d8d2768e930da1b976edf85528a7a51d812907837e1069292d06e7f0",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "bidirectional_self_attention",
+      "input_id": "plain_encode",
+      "manifest_sha256": "ec52227e3cbcbaeb7802a5de93c6eb4ab7ae0bfe6c4ebaedf47dd9397318627b",
+      "package_id": "whisper_a1_bidirectional_self_attention_plain_encode_fp16_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "A1:Whisper-large-v3:bidirectional_self_attention:plain_encode",
+      "states_file_sha256": null,
+      "weights_file_sha256": null
+    },
+    {
+      "activations_file_sha256": "4dfb03981abf3328c105c4f9b80747e06f5d3f798e413a14a53bd1a144fe901d",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "bidirectional_self_attention",
+      "input_id": "plain_encode",
+      "manifest_sha256": "0cd942dba4f9d0e3321770868682c919f2cf1fa9b809d75332231c62598c1041",
+      "package_id": "dnabert_core_bidirectional_self_attention_plain_encode_fp32_v2_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "B1:DNA_bert_3:bidirectional_self_attention:plain",
+      "states_file_sha256": null,
+      "weights_file_sha256": null
+    },
+    {
+      "activations_file_sha256": "c8cb49616a5927134dd050e0975aaafc2c473668bf22a37a6a7343a9a7074861",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "bidirectional_self_attention",
+      "input_id": "plain_encode",
+      "manifest_sha256": "9a0042a546794cd5cbebc53586c809d49a492a5720e5b2fc34a26f99399fbed6",
+      "package_id": "prithvi_wxc_e1_bidirectional_self_attention_plain_encode_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "E1:Prithvi-WxC:bidirectional_self_attention:plain_encode",
+      "states_file_sha256": null,
+      "weights_file_sha256": null
+    },
+    {
+      "activations_file_sha256": "79faf3df9c6836d997ee9896b0a93c7e9c1a718a8ca61540b1aefb8d2c8b7dfa",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "bidirectional_self_attention",
+      "input_id": "plain_encode",
+      "manifest_sha256": "909a738c6018bd38e21af97171ba5515cf5c6fdcdd2e15bece2c0f85348272f2",
+      "package_id": "exaone_path_bidirectional_core_fp32_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "H1:EXAONE-Path-2.0:bidirectional_self_attention:fused_qkv",
+      "states_file_sha256": null,
+      "weights_file_sha256": null
+    },
+    {
+      "activations_file_sha256": "323fb2788d23299efead61925d4ca95ebbd6c590c2afcbd7343db8d92178e84b",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "bidirectional_self_attention",
+      "input_id": "plain_encode",
+      "manifest_sha256": "b60e6628690bbe3a5e24d736ddca52a44caccb37e669918f8a183e3aa7a4365d",
+      "package_id": "bge_t6_core_bidirectional_self_attention_plain_encode_fp32_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "T6:BGE-reranker-large:bidirectional_self_attention:plain",
+      "states_file_sha256": null,
+      "weights_file_sha256": null
+    },
+    {
+      "activations_file_sha256": "6e95de93f0b84775701f3ecabcfb0e957a8f99a9087bcaba8aaab4f446bfc452",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "bidirectional_self_attention",
+      "input_id": "plain_encode",
+      "manifest_sha256": "173ffa4318c97f69ee10b6057391fd113ed7dc131d89fc7286eb4e5fd3e077c8",
+      "package_id": "dinov2_v4_bidirectional_self_attention_plain_encode_fp32_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "V4:DINOv2-Giant:bidirectional_self_attention:global",
+      "states_file_sha256": null,
+      "weights_file_sha256": null
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 6
+}

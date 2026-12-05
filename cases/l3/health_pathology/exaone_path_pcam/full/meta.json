@@ -1,0 +1,116 @@
+{
+  "problem_id": "exaone_path_pcam",
+  "case_id": "full",
+  "slot": "H1",
+  "level": "l3",
+  "family": "health_pathology",
+  "input_kind": "real_checkpoint",
+  "quality_mode": "task_accuracy",
+  "metric_direction": "higher_is_better",
+  "runner": "frozen_pathology_embedding_reference",
+  "generator": null,
+  "seed": 20260820,
+  "reference_dtype": "bf16",
+  "parameters": {
+    "model_config": {
+      "config_id": "exaone_path_2",
+      "model_family": "exaone_path",
+      "task": "frozen_pathology_knn",
+      "architecture": "EXAONEPathV20.model_first_stg"
+    },
+    "phase": "embedding_forward",
+    "embedding_dim": 768,
+    "batch_size": 1
+  },
+  "model_recipe": {
+    "model": "LGAI-EXAONE/EXAONE-Path-2.0",
+    "revision": "dfa9c5f85e193bdee4429115fd96b55fe5d5ae7a",
+    "loader": "official_exaonepath.EXAONEPathV20",
+    "dtype": "bf16",
+    "trust_remote_code": true
+  },
+  "eval": {
+    "tasks": [
+      "pcam_tumor_knn"
+    ],
+    "protocol": {
+      "processor": "minimum_preflight_contract_rgb_bicubic_256_float01",
+      "processor_basis": "official checkpoint preflight stage-1 float tensor [1,3,256,256]",
+      "embedding": "model_first_stg_output_L2_normalized",
+      "knn_k": 20,
+      "temperature": 0.07,
+      "positive_score": "temperature_weighted_fraction_of_label_1_neighbors",
+      "carrier": "strict_json_sample_id_and_finite_embedding",
+      "metric": "AUROC"
+    },
+    "dataset_asset": {
+      "dataset_key": "pcam_knn_train10000_test5000",
+      "reference_bank": {
+        "input": {
+          "path": "train_bank_inputs.jsonl",
+          "rows": 10000
+        },
+        "images": {
+          "path": "train_bank_images.npy",
+          "rows": 10000,
+          "shape": [
+            10000,
+            96,
+            96,
+            3
+          ],
+          "dtype": "uint8"
+        },
+        "reference": {
+          "path": "train_bank_references.jsonl",
+          "rows": 10000,
+          "evaluator_only": true
+        }
+      },
+      "scoring": {
+        "input": {
+          "path": "test_scoring_inputs.jsonl",
+          "rows": 5000
+        },
+        "images": {
+          "path": "test_scoring_images.npy",
+          "rows": 5000,
+          "shape": [
+            5000,
+            96,
+            96,
+            3
+          ],
+          "dtype": "uint8"
+        },
+        "reference": {
+          "path": "test_scoring_references.jsonl",
+          "rows": 5000,
+          "evaluator_only": true
+        }
+      }
+    },
+    "final_panel": {
+      "initial_panel_size": 15000,
+      "final_panel_size": 10700,
+      "panel_selection_rule": "class-balanced source-order prefixes: 4,500 train-bank images and 850 test queries per binary class; k=20 bank and both-class AUROC semantics retained",
+      "final_execution_dtype": "bf16_autocast",
+      "panel_structure": {
+        "reference_bank_per_class": 4500,
+        "reference_bank_total": 9000,
+        "scoring_per_class": 850,
+        "scoring_total": 1700
+      }
+    },
+    "self_check_fixture": {
+      "kind": "pcam",
+      "dataset_key": "pcam_knn_train10000_test5000",
+      "max_examples": 256,
+      "bank_per_class": 128,
+      "source": "PCAM train: disjoint public bank and query subsets"
+    }
+  },
+  "failure_score": 0.0,
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "score_weight": 1.0
+}

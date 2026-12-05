@@ -1,0 +1,110 @@
+{
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "problem_id": "prenorm_projected_cross_attention",
+  "failure_score": 0.0,
+  "family": "pairwise_interaction",
+  "formal_input_panel": {
+    "aggregation_policy": "EQUAL_WEIGHT_DEPTH_THEN_EQUAL_WEIGHT_SOURCE",
+    "depth_selection_policy": "EXPLICIT_SHALLOW_MIDDLE_DEEP_FIRST_MIDDLE_LAST_NO_DUPLICATION",
+    "internal_depth_scoring_input_count": 3,
+    "materialized_source_slots": [
+      "A3"
+    ],
+    "panel_schema": "kaco_l2_formal_input_panel_v1",
+    "payload_contract": {
+      "activations.pt": "REQUIRED",
+      "states.pt": "REQUIRED_IFF_BOUNDARY_HAS_STATE",
+      "weights.pt": "REQUIRED_IFF_BOUNDARY_HAS_CHECKPOINT_PARAMETERS"
+    },
+    "schema": "kaco_l2_formal_input_panel_case_declaration_v1",
+    "selected_source_slots": [
+      "A3"
+    ],
+    "source_coverage_status": "MATERIALIZED",
+    "source_package_count": 1,
+    "source_packages": [
+      {
+        "asset_package": "seamless_a3_prenorm_projected_cross_attention_encoder_decoder_branch_fp32_v1_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "e710f8b22ffe3b2ffb6585f06c0acfcc673dfa2a332bc505979b39f9b75633a9",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "prenorm_projected_cross_attention",
+          "input_id": "encoder_decoder_branch",
+          "manifest_sha256": "07886b75dc4207dc8b2b878122d391f4815a909d7631064282941c8b3dbda523",
+          "package_id": "seamless_a3_prenorm_projected_cross_attention_encoder_decoder_branch_fp32_v1_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "A3:seamless-m4t-v2-large:prenorm_projected_cross_attention:encoder_decoder_branch",
+          "states_file_sha256": null,
+          "weights_file_sha256": "2c40e8696b37062551236a1baaf8964cdef277f0626fa9e70c52818e187dcaef"
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "2c830028384c43dd1f02f090631201ce4772f9786fe0c78d0d5e446171773780",
+          "status": "PASS"
+        },
+        "package_id": "seamless_a3_prenorm_projected_cross_attention_encoder_decoder_branch_fp32_v1_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": true
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": "final_l3_executed_geometry",
+            "execution_rank": 23,
+            "model_layer_index": 23,
+            "module_path": "text_decoder.layers.23.cross_attention",
+            "stack": "decoder"
+          },
+          "middle": {
+            "axis_geometry": "final_l3_executed_geometry",
+            "execution_rank": 12,
+            "model_layer_index": 12,
+            "module_path": "text_decoder.layers.12.cross_attention",
+            "stack": "decoder"
+          },
+          "shallow": {
+            "axis_geometry": "final_l3_executed_geometry",
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "text_decoder.layers.0.cross_attention",
+            "stack": "decoder"
+          }
+        },
+        "source_id": "A3:seamless-m4t-v2-large:prenorm_projected_cross_attention:encoder_decoder_branch"
+      }
+    ]
+  },
+  "formal_input_status": "MATERIALIZED",
+  "generator": "frozen_pairwise",
+  "case_id": "encoder_decoder_branch",
+  "input_kind": "random",
+  "level": "l2",
+  "operation": "prenorm_projected_cross_attention",
+  "parameters": {
+    "attention_scale": 0.125,
+    "batch_size": 1,
+    "head_dim": 64,
+    "heads": 16,
+    "hidden_size": 1024,
+    "kv_len": 162,
+    "norm_eps": 1e-05,
+    "operation": "prenorm_projected_cross_attention",
+    "seq_len": 2
+  },
+  "reference_dtype": "fp32",
+  "runner": "frozen_pairwise_reference",
+  "score_weight": 1.0,
+  "seed": 2606,
+  "source": "SeamlessM4T v2 projected cross-attention branch",
+  "track": ""
+}

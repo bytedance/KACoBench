@@ -1,0 +1,16 @@
+{
+  "zenodo_record": 16605299,
+  "sources": {
+    "train": {
+      "path": "human_enhancers_cohn_train.csv.gz",
+      "rows": 20843
+    },
+    "test": {
+      "path": "human_enhancers_cohn_test.csv.gz",
+      "rows": 6948
+    },
+    "record": {
+      "path": "zenodo_record.json"
+    }
+  }
+}

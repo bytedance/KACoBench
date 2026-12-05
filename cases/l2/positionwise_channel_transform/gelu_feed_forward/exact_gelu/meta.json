@@ -1,0 +1,719 @@
+{
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "problem_id": "gelu_feed_forward",
+  "failure_score": 0.0,
+  "family": "positionwise_channel_transform",
+  "formal_input_panel": {
+    "aggregation_policy": "EQUAL_WEIGHT_DEPTH_THEN_EQUAL_WEIGHT_SOURCE",
+    "depth_selection_policy": "EXPLICIT_SHALLOW_MIDDLE_DEEP_FIRST_MIDDLE_LAST_NO_DUPLICATION",
+    "internal_depth_scoring_input_count": 21,
+    "materialized_source_slots": [
+      "A1",
+      "B1",
+      "C1",
+      "E1",
+      "H1",
+      "T6",
+      "V3"
+    ],
+    "panel_schema": "kaco_l2_formal_input_panel_v1",
+    "payload_contract": {
+      "activations.pt": "REQUIRED",
+      "states.pt": "REQUIRED_IFF_BOUNDARY_HAS_STATE",
+      "weights.pt": "REQUIRED_IFF_BOUNDARY_HAS_CHECKPOINT_PARAMETERS"
+    },
+    "schema": "kaco_l2_formal_input_panel_case_declaration_v1",
+    "selected_source_slots": [
+      "A1",
+      "B1",
+      "C1",
+      "E1",
+      "H1",
+      "T6",
+      "V3"
+    ],
+    "source_coverage_status": "MATERIALIZED",
+    "source_package_count": 7,
+    "source_packages": [
+      {
+        "asset_package": "whisper_a1_gelu_feed_forward_exact_gelu_fp16_v1_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "209e3330279f682c216aa34366351d703bbb4fac33b5d0d47649b5a431355378",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "gelu_feed_forward",
+          "input_id": "exact_gelu",
+          "manifest_sha256": "a290bfed814863112339b537b8e67fb8961fdd0e13ea46016e0f29d9faaceb38",
+          "package_id": "whisper_a1_gelu_feed_forward_exact_gelu_fp16_v1_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "A1:Whisper-large-v3:gelu_feed_forward:exact_gelu",
+          "states_file_sha256": null,
+          "weights_file_sha256": "bade65f04de69670993a23eb5474713731f3c80d4f743f4ebe0acdf5a2a73631"
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "04b4c7516e63d77dac327eafe2608cc08e247ca0e829a8525d100a24566e97de",
+          "status": "PASS"
+        },
+        "package_id": "whisper_a1_gelu_feed_forward_exact_gelu_fp16_v1_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": true
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": null,
+            "execution_rank": 63,
+            "model_layer_index": 31,
+            "module_path": "model.model.decoder.layers.31",
+            "stack": "decoder"
+          },
+          "middle": {
+            "axis_geometry": null,
+            "execution_rank": 32,
+            "model_layer_index": 0,
+            "module_path": "model.model.decoder.layers.0",
+            "stack": "decoder"
+          },
+          "shallow": {
+            "axis_geometry": null,
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "model.model.encoder.layers.0",
+            "stack": "encoder"
+          }
+        },
+        "source_id": "A1:Whisper-large-v3:gelu_feed_forward:exact_gelu"
+      },
+      {
+        "asset_package": "dnabert_b1_gelu_feed_forward_exact_gelu_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "8e356195586368c8ab69223dd97afac0dad347740c04d7e92a1ddebbd8dac0c4",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "gelu_feed_forward",
+          "input_id": "exact_gelu",
+          "manifest_sha256": "6060f87ae4f574c42372bf67af9f5fedc4593b8171bed519e1aef3761ecf9610",
+          "package_id": "dnabert_b1_gelu_feed_forward_exact_gelu_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "B1:DNA_bert_3:gelu_feed_forward:exact_gelu",
+          "states_file_sha256": null,
+          "weights_file_sha256": "cade9363deaddf531b0aa8350dedf502ed83c87bfbfe14be51ae07eb3bc8d9c1"
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "74c42429356ef3764463d912ca1f191b389f32f32fa1a7a17d5efb156728e7ec",
+          "status": "PASS"
+        },
+        "package_id": "dnabert_b1_gelu_feed_forward_exact_gelu_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": true
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": null,
+            "execution_rank": 11,
+            "model_layer_index": 11,
+            "module_path": "bert.encoder.layer.11",
+            "stack": null
+          },
+          "middle": {
+            "axis_geometry": null,
+            "execution_rank": 6,
+            "model_layer_index": 6,
+            "module_path": "bert.encoder.layer.6",
+            "stack": null
+          },
+          "shallow": {
+            "axis_geometry": null,
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "bert.encoder.layer.0",
+            "stack": null
+          }
+        },
+        "source_id": "B1:DNA_bert_3:gelu_feed_forward:exact_gelu"
+      },
+      {
+        "asset_package": "graphormer_c1_gelu_feed_forward_exact_fp32_v1_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "ab7f716531b7e441685aadf5fbe960ffb867af96a5d8e48ef219ac09e682b3fc",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "gelu_feed_forward",
+          "input_id": "exact_gelu",
+          "manifest_sha256": "650c52c5ae09cb125f96ef104f8940c4c00b7acc8af46f00730813ebde4d1cb5",
+          "package_id": "graphormer_c1_gelu_feed_forward_exact_fp32_v1_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "C1:Graphormer:gelu_feed_forward:exact_gelu",
+          "states_file_sha256": null,
+          "weights_file_sha256": "08fbce1b909edf54b30b2c3f69be30e03df761d061979aecdf8de9f7a1cd75bd"
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "f14a3169f35c827d96c757cb7981669b7d39a2b03acf5f3b070d6305855a76bd",
+          "status": "PASS"
+        },
+        "package_id": "graphormer_c1_gelu_feed_forward_exact_fp32_v1_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": true
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": null,
+            "execution_rank": 11,
+            "model_layer_index": 11,
+            "module_path": "encoder.graph_encoder.layers[11].feed_forward",
+            "stack": "encoder"
+          },
+          "middle": {
+            "axis_geometry": null,
+            "execution_rank": 6,
+            "model_layer_index": 6,
+            "module_path": "encoder.graph_encoder.layers[6].feed_forward",
+            "stack": "encoder"
+          },
+          "shallow": {
+            "axis_geometry": null,
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "encoder.graph_encoder.layers[0].feed_forward",
+            "stack": "encoder"
+          }
+        },
+        "source_id": "C1:Graphormer:gelu_feed_forward:exact_gelu"
+      },
+      {
+        "asset_package": "prithvi_wxc_e1_gelu_feed_forward_exact_gelu_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "3861337e4080a9eba80f72009c86beeaf4ab3b09de97f736d4f95ce08361dde9",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "gelu_feed_forward",
+          "input_id": "exact_gelu",
+          "manifest_sha256": "60782a9cc3c21be123971250dd9233f030ad67df8470c35d1e78df671335e2fa",
+          "package_id": "prithvi_wxc_e1_gelu_feed_forward_exact_gelu_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "E1:Prithvi-WxC:gelu_feed_forward:exact_gelu",
+          "states_file_sha256": null,
+          "weights_file_sha256": "c0877d08fe6faee542b53a351d3fb0f3740b17e74a2d3206f6f530a4de0e30ff"
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "479bbc2cd49b639273fe18cbd4b91e2e022673685e71d1432a0106cf91dcc56e",
+          "scope": "TENSOR_PAYLOAD_AND_EXECUTION_BEFORE_METADATA_ONLY_AMENDMENT",
+          "status": "PASS",
+          "validated_manifest_sha256": "6ea7b29aa8c8c68073f91f25e917dda408646da834f8ef6c5a08c7fbd0d17902"
+        },
+        "package_id": "prithvi_wxc_e1_gelu_feed_forward_exact_gelu_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": true
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": "local",
+            "execution_rank": 29,
+            "model_layer_index": 4,
+            "module_path": "model.decoder.lgl_block.transformers[4].ff[1]",
+            "stack": "decoder"
+          },
+          "middle": {
+            "axis_geometry": "global",
+            "execution_rank": 15,
+            "model_layer_index": 15,
+            "module_path": "model.encoder.lgl_block.transformers[15].ff[1]",
+            "stack": "encoder"
+          },
+          "shallow": {
+            "axis_geometry": "local",
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "model.encoder.lgl_block.transformers[0].ff[1]",
+            "stack": "encoder"
+          }
+        },
+        "source_id": "E1:Prithvi-WxC:gelu_feed_forward:exact_gelu"
+      },
+      {
+        "asset_package": "exaone_path_h1_gelu_feed_forward_exact_gelu_fp32_v1_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "536cd331918f8c4f82dffab8ec657982b207655b4ce5621044b6dfec85a17a8a",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "gelu_feed_forward",
+          "input_id": "exact_gelu",
+          "manifest_sha256": "9f71cdfad5646651ba318728d9c4a91ac6056346380066143fe6106a8a437804",
+          "package_id": "exaone_path_h1_gelu_feed_forward_exact_gelu_fp32_v1_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "H1:EXAONE-Path-2.0:gelu_feed_forward:exact_gelu",
+          "states_file_sha256": null,
+          "weights_file_sha256": "35c11a4ff4871f540454eee0c0e686bfcb48cb97cad7c20a8778f4bf6e2fd92c"
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "23e0d4ff91c79ac859812f4de36b39c526a01fc8c8a0c1b6f85ab91a0fad7b96",
+          "status": "PASS"
+        },
+        "package_id": "exaone_path_h1_gelu_feed_forward_exact_gelu_fp32_v1_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": true
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": null,
+            "execution_rank": 11,
+            "model_layer_index": 11,
+            "module_path": "model_first_stg.blocks.11.mlp",
+            "stack": null
+          },
+          "middle": {
+            "axis_geometry": null,
+            "execution_rank": 6,
+            "model_layer_index": 6,
+            "module_path": "model_first_stg.blocks.6.mlp",
+            "stack": null
+          },
+          "shallow": {
+            "axis_geometry": null,
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "model_first_stg.blocks.0.mlp",
+            "stack": null
+          }
+        },
+        "source_id": "H1:EXAONE-Path-2.0:gelu_feed_forward:exact_gelu"
+      },
+      {
+        "asset_package": "bge_t6_gelu_feed_forward_exact_gelu_fp32_v1_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "94d75b5e77450fe1947ec6f3e9825fda451a4303059fdc575ffae167f472f24c",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "gelu_feed_forward",
+          "input_id": "exact_gelu",
+          "manifest_sha256": "493c675ab40126939dad45fda145040b6bc26c77e25a06c6697224571bfb88b5",
+          "package_id": "bge_t6_gelu_feed_forward_exact_gelu_fp32_v1_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "T6:BGE-reranker-large:gelu_feed_forward:exact_gelu",
+          "states_file_sha256": null,
+          "weights_file_sha256": "d76a9635b0085ff5d386aacd9df00e49d682c02450f6858d649963ae1278a136"
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "bb38bc7f2f0e5b0f38bc2f12969c6f9db17f6eab225138982075842373e60359",
+          "status": "PASS"
+        },
+        "package_id": "bge_t6_gelu_feed_forward_exact_gelu_fp32_v1_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": true
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": null,
+            "execution_rank": 23,
+            "model_layer_index": 23,
+            "module_path": "roberta.encoder.layer.23",
+            "stack": null
+          },
+          "middle": {
+            "axis_geometry": null,
+            "execution_rank": 12,
+            "model_layer_index": 12,
+            "module_path": "roberta.encoder.layer.12",
+            "stack": null
+          },
+          "shallow": {
+            "axis_geometry": null,
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "roberta.encoder.layer.0",
+            "stack": null
+          }
+        },
+        "source_id": "T6:BGE-reranker-large:gelu_feed_forward:exact_gelu"
+      },
+      {
+        "asset_package": "internimage_v3_gelu_feed_forward_exact_gelu_fp32_v1_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "9a849254d218c4cc42fc94c3cb0df88f02c89b06e7243dea92051f7ab02471d1",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "gelu_feed_forward",
+          "input_id": "exact_gelu",
+          "manifest_sha256": "38900674b1903c01bcea3073dac18ab6961f9a47cbe5d7a279264f1301c83867",
+          "package_id": "internimage_v3_gelu_feed_forward_exact_gelu_fp32_v1_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "V3:InternImage-T:gelu_feed_forward:exact_gelu",
+          "states_file_sha256": null,
+          "weights_file_sha256": "6e80541b9c7f0a485c5fd1de5ad9823fab92de0b4a2e9a223e43cd12025233d9"
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "7da0074ed767271bbb37d825f585f4ae149994bc7cfee26d8fb0aefe70b13691",
+          "status": "PASS"
+        },
+        "package_id": "internimage_v3_gelu_feed_forward_exact_gelu_fp32_v1_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": true
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": null,
+            "execution_rank": 29,
+            "model_layer_index": 29,
+            "module_path": "backbone.levels.3.blocks.3.mlp",
+            "stack": "encoder"
+          },
+          "middle": {
+            "axis_geometry": null,
+            "execution_rank": 15,
+            "model_layer_index": 15,
+            "module_path": "backbone.levels.2.blocks.7.mlp",
+            "stack": "encoder"
+          },
+          "shallow": {
+            "axis_geometry": null,
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "backbone.levels.0.blocks.0.mlp",
+            "stack": "encoder"
+          }
+        },
+        "source_id": "V3:InternImage-T:gelu_feed_forward:exact_gelu"
+      }
+    ]
+  },
+  "formal_input_status": "MATERIALIZED",
+  "formal_source_slots": [
+    "B1",
+    "V3",
+    "T6",
+    "A1",
+    "C1",
+    "H1",
+    "E1"
+  ],
+  "generator": "frozen_positionwise",
+  "case_id": "exact_gelu",
+  "input_kind": "real_slice",
+  "level": "l2",
+  "operation": "gelu_feed_forward",
+  "parameters": {
+    "activation_variant": "exact",
+    "operation": "gelu_feed_forward"
+  },
+  "public_proxy_only": true,
+  "recipe": {
+    "compatibility_instance": {
+      "observation_index": 0,
+      "package_id": "dnabert_b1_gelu_feed_forward_exact_gelu_layer0_fp32_v1",
+      "source_id": "B1:DNA_bert_3:gelu_feed_forward:exact_gelu"
+    },
+    "expected_observation_indices": [
+      0,
+      1,
+      2
+    ],
+    "fixture_role": "materialized_observation_bundle_v3",
+    "manifest": "manifest.json",
+    "operation": "gelu_feed_forward",
+    "public_proxy": {
+      "dtype": "bfloat16",
+      "formal_scoring_allowed": false,
+      "generator": "frozen_positionwise",
+      "parameters": {
+        "activation_variant": "exact",
+        "batch_size": 2,
+        "hidden_size": 64,
+        "intermediate_size": 256,
+        "operation": "gelu_feed_forward",
+        "out_features": 64,
+        "seq_len": 32
+      },
+      "purpose": "ABI-only debug input; never used for formal baseline or scoring"
+    },
+    "source_packages": [
+      {
+        "asset_package": "dnabert_b1_gelu_feed_forward_exact_gelu_layer0_fp32_v1",
+        "eligible_layer_rank": 0,
+        "hook_boundary": "first post-LayerNorm hidden states through biased 768-to-3072 projection, exact torch GELU and biased 3072-to-768 projection; output before dropout, residual addition and the second post-LayerNorm",
+        "model_layer_index": 0,
+        "module_path": "bert.encoder.layer.0",
+        "package_id": "dnabert_b1_gelu_feed_forward_exact_gelu_layer0_fp32_v1",
+        "source_id": "B1:DNA_bert_3:gelu_feed_forward:exact_gelu"
+      },
+      {
+        "asset_package": "dnabert_b1_gelu_feed_forward_exact_gelu_layer6_fp32_v1",
+        "eligible_layer_rank": 6,
+        "hook_boundary": "first post-LayerNorm hidden states through biased 768-to-3072 projection, exact torch GELU and biased 3072-to-768 projection; output before dropout, residual addition and the second post-LayerNorm",
+        "model_layer_index": 6,
+        "module_path": "bert.encoder.layer.6",
+        "package_id": "dnabert_b1_gelu_feed_forward_exact_gelu_layer6_fp32_v1",
+        "source_id": "B1:DNA_bert_3:gelu_feed_forward:exact_gelu"
+      },
+      {
+        "asset_package": "dnabert_b1_gelu_feed_forward_exact_gelu_layer11_fp32_v1",
+        "eligible_layer_rank": 11,
+        "hook_boundary": "first post-LayerNorm hidden states through biased 768-to-3072 projection, exact torch GELU and biased 3072-to-768 projection; output before dropout, residual addition and the second post-LayerNorm",
+        "model_layer_index": 11,
+        "module_path": "bert.encoder.layer.11",
+        "package_id": "dnabert_b1_gelu_feed_forward_exact_gelu_layer11_fp32_v1",
+        "source_id": "B1:DNA_bert_3:gelu_feed_forward:exact_gelu"
+      },
+      {
+        "asset_package": "graphormer_c1_gelu_feed_forward_exact_layer0_fp32_v1",
+        "eligible_layer_rank": 0,
+        "hook_boundary": "post-attention post-LayerNorm hidden states through one Graphormer encoder-layer feed-forward: biased fc1 768->768, exact (non-tanh) GELU and biased fc2 768->768; output is the FFN branch immediately before the second residual addition and final_layer_norm (both excluded)",
+        "model_layer_index": 0,
+        "module_path": "encoder.graph_encoder.layers[0].feed_forward",
+        "package_id": "graphormer_c1_gelu_feed_forward_exact_layer0_fp32_v1",
+        "source_id": "C1:Graphormer:gelu_feed_forward:exact_gelu"
+      },
+      {
+        "asset_package": "graphormer_c1_gelu_feed_forward_exact_layer6_fp32_v1",
+        "eligible_layer_rank": 6,
+        "hook_boundary": "post-attention post-LayerNorm hidden states through one Graphormer encoder-layer feed-forward: biased fc1 768->768, exact (non-tanh) GELU and biased fc2 768->768; output is the FFN branch immediately before the second residual addition and final_layer_norm (both excluded)",
+        "model_layer_index": 6,
+        "module_path": "encoder.graph_encoder.layers[6].feed_forward",
+        "package_id": "graphormer_c1_gelu_feed_forward_exact_layer6_fp32_v1",
+        "source_id": "C1:Graphormer:gelu_feed_forward:exact_gelu"
+      },
+      {
+        "asset_package": "graphormer_c1_gelu_feed_forward_exact_layer11_fp32_v1",
+        "eligible_layer_rank": 11,
+        "hook_boundary": "post-attention post-LayerNorm hidden states through one Graphormer encoder-layer feed-forward: biased fc1 768->768, exact (non-tanh) GELU and biased fc2 768->768; output is the FFN branch immediately before the second residual addition and final_layer_norm (both excluded)",
+        "model_layer_index": 11,
+        "module_path": "encoder.graph_encoder.layers[11].feed_forward",
+        "package_id": "graphormer_c1_gelu_feed_forward_exact_layer11_fp32_v1",
+        "source_id": "C1:Graphormer:gelu_feed_forward:exact_gelu"
+      },
+      {
+        "asset_package": "prithvi_wxc_e1_gelu_feed_forward_exact_encoder_block0_fp32_v1",
+        "eligible_layer_rank": 0,
+        "hook_boundary": "post-FFN-LayerNorm weather tokens through biased fc1 2560->10240, exact (non-tanh) GELU and biased fc2 10240->2560; output is the FFN branch immediately before the residual add",
+        "model_layer_index": 0,
+        "module_path": "model.encoder.lgl_block.transformers[0].ff[1]",
+        "package_id": "prithvi_wxc_e1_gelu_feed_forward_exact_encoder_block0_fp32_v1",
+        "source_id": "E1:Prithvi-WxC:gelu_feed_forward:exact_gelu"
+      },
+      {
+        "asset_package": "prithvi_wxc_e1_gelu_feed_forward_exact_encoder_block12_fp32_v1",
+        "eligible_layer_rank": 6,
+        "hook_boundary": "post-FFN-LayerNorm weather tokens through biased fc1 2560->10240, exact (non-tanh) GELU and biased fc2 10240->2560; output is the FFN branch immediately before the residual add",
+        "model_layer_index": 12,
+        "module_path": "model.encoder.lgl_block.transformers[12].ff[1]",
+        "package_id": "prithvi_wxc_e1_gelu_feed_forward_exact_encoder_block12_fp32_v1",
+        "source_id": "E1:Prithvi-WxC:gelu_feed_forward:exact_gelu"
+      },
+      {
+        "asset_package": "prithvi_wxc_e1_gelu_feed_forward_exact_encoder_block24_fp32_v1",
+        "eligible_layer_rank": 12,
+        "hook_boundary": "post-FFN-LayerNorm weather tokens through biased fc1 2560->10240, exact (non-tanh) GELU and biased fc2 10240->2560; output is the FFN branch immediately before the residual add",
+        "model_layer_index": 24,
+        "module_path": "model.encoder.lgl_block.transformers[24].ff[1]",
+        "package_id": "prithvi_wxc_e1_gelu_feed_forward_exact_encoder_block24_fp32_v1",
+        "source_id": "E1:Prithvi-WxC:gelu_feed_forward:exact_gelu"
+      },
+      {
+        "asset_package": "prithvi_wxc_e1_gelu_feed_forward_exact_decoder_block0_fp32_v1",
+        "eligible_layer_rank": 0,
+        "hook_boundary": "post-FFN-LayerNorm weather tokens through biased fc1 2560->10240, exact (non-tanh) GELU and biased fc2 10240->2560; output is the FFN branch immediately before the residual add",
+        "model_layer_index": 0,
+        "module_path": "model.decoder.lgl_block.transformers[0].ff[1]",
+        "package_id": "prithvi_wxc_e1_gelu_feed_forward_exact_decoder_block0_fp32_v1",
+        "source_id": "E1:Prithvi-WxC:gelu_feed_forward:exact_gelu"
+      },
+      {
+        "asset_package": "prithvi_wxc_e1_gelu_feed_forward_exact_decoder_block2_fp32_v1",
+        "eligible_layer_rank": 1,
+        "hook_boundary": "post-FFN-LayerNorm weather tokens through biased fc1 2560->10240, exact (non-tanh) GELU and biased fc2 10240->2560; output is the FFN branch immediately before the residual add",
+        "model_layer_index": 2,
+        "module_path": "model.decoder.lgl_block.transformers[2].ff[1]",
+        "package_id": "prithvi_wxc_e1_gelu_feed_forward_exact_decoder_block2_fp32_v1",
+        "source_id": "E1:Prithvi-WxC:gelu_feed_forward:exact_gelu"
+      },
+      {
+        "asset_package": "prithvi_wxc_e1_gelu_feed_forward_exact_decoder_block4_fp32_v1",
+        "eligible_layer_rank": 2,
+        "hook_boundary": "post-FFN-LayerNorm weather tokens through biased fc1 2560->10240, exact (non-tanh) GELU and biased fc2 10240->2560; output is the FFN branch immediately before the residual add",
+        "model_layer_index": 4,
+        "module_path": "model.decoder.lgl_block.transformers[4].ff[1]",
+        "package_id": "prithvi_wxc_e1_gelu_feed_forward_exact_decoder_block4_fp32_v1",
+        "source_id": "E1:Prithvi-WxC:gelu_feed_forward:exact_gelu"
+      },
+      {
+        "asset_package": "prithvi_wxc_e1_gelu_feed_forward_exact_encoder_block1_fp32_v1",
+        "eligible_layer_rank": 0,
+        "hook_boundary": "post-FFN-LayerNorm weather tokens through biased fc1 2560->10240, exact (non-tanh) GELU and biased fc2 10240->2560; output is the FFN branch immediately before the residual add",
+        "model_layer_index": 1,
+        "module_path": "model.encoder.lgl_block.transformers[1].ff[1]",
+        "package_id": "prithvi_wxc_e1_gelu_feed_forward_exact_encoder_block1_fp32_v1",
+        "source_id": "E1:Prithvi-WxC:gelu_feed_forward:exact_gelu"
+      },
+      {
+        "asset_package": "prithvi_wxc_e1_gelu_feed_forward_exact_encoder_block13_fp32_v1",
+        "eligible_layer_rank": 6,
+        "hook_boundary": "post-FFN-LayerNorm weather tokens through biased fc1 2560->10240, exact (non-tanh) GELU and biased fc2 10240->2560; output is the FFN branch immediately before the residual add",
+        "model_layer_index": 13,
+        "module_path": "model.encoder.lgl_block.transformers[13].ff[1]",
+        "package_id": "prithvi_wxc_e1_gelu_feed_forward_exact_encoder_block13_fp32_v1",
+        "source_id": "E1:Prithvi-WxC:gelu_feed_forward:exact_gelu"
+      },
+      {
+        "asset_package": "prithvi_wxc_e1_gelu_feed_forward_exact_encoder_block23_fp32_v1",
+        "eligible_layer_rank": 11,
+        "hook_boundary": "post-FFN-LayerNorm weather tokens through biased fc1 2560->10240, exact (non-tanh) GELU and biased fc2 10240->2560; output is the FFN branch immediately before the residual add",
+        "model_layer_index": 23,
+        "module_path": "model.encoder.lgl_block.transformers[23].ff[1]",
+        "package_id": "prithvi_wxc_e1_gelu_feed_forward_exact_encoder_block23_fp32_v1",
+        "source_id": "E1:Prithvi-WxC:gelu_feed_forward:exact_gelu"
+      },
+      {
+        "asset_package": "prithvi_wxc_e1_gelu_feed_forward_exact_decoder_block1_fp32_v1",
+        "eligible_layer_rank": 0,
+        "hook_boundary": "post-FFN-LayerNorm weather tokens through biased fc1 2560->10240, exact (non-tanh) GELU and biased fc2 10240->2560; output is the FFN branch immediately before the residual add",
+        "model_layer_index": 1,
+        "module_path": "model.decoder.lgl_block.transformers[1].ff[1]",
+        "package_id": "prithvi_wxc_e1_gelu_feed_forward_exact_decoder_block1_fp32_v1",
+        "source_id": "E1:Prithvi-WxC:gelu_feed_forward:exact_gelu"
+      },
+      {
+        "asset_package": "prithvi_wxc_e1_gelu_feed_forward_exact_decoder_block3_fp32_v1",
+        "eligible_layer_rank": 1,
+        "hook_boundary": "post-FFN-LayerNorm weather tokens through biased fc1 2560->10240, exact (non-tanh) GELU and biased fc2 10240->2560; output is the FFN branch immediately before the residual add",
+        "model_layer_index": 3,
+        "module_path": "model.decoder.lgl_block.transformers[3].ff[1]",
+        "package_id": "prithvi_wxc_e1_gelu_feed_forward_exact_decoder_block3_fp32_v1",
+        "source_id": "E1:Prithvi-WxC:gelu_feed_forward:exact_gelu"
+      },
+      {
+        "asset_package": "exaone_path_h1_gelu_feed_forward_exact_gelu_layer0_fp32_v1",
+        "eligible_layer_rank": 0,
+        "hook_boundary": "post-norm2 hidden through biased fc1, exact torch GELU and biased fc2; output is the FFN branch update before the residual add",
+        "model_layer_index": 0,
+        "module_path": "model.model_first_stg.blocks[0]",
+        "package_id": "exaone_path_h1_gelu_feed_forward_exact_gelu_layer0_fp32_v1",
+        "source_id": "H1:EXAONE-Path-2.0:gelu_feed_forward:exact_gelu"
+      },
+      {
+        "asset_package": "exaone_path_h1_gelu_feed_forward_exact_gelu_layer6_fp32_v1",
+        "eligible_layer_rank": 6,
+        "hook_boundary": "post-norm2 hidden through biased fc1, exact torch GELU and biased fc2; output is the FFN branch update before the residual add",
+        "model_layer_index": 6,
+        "module_path": "model.model_first_stg.blocks[6]",
+        "package_id": "exaone_path_h1_gelu_feed_forward_exact_gelu_layer6_fp32_v1",
+        "source_id": "H1:EXAONE-Path-2.0:gelu_feed_forward:exact_gelu"
+      },
+      {
+        "asset_package": "exaone_path_h1_gelu_feed_forward_exact_gelu_layer11_fp32_v1",
+        "eligible_layer_rank": 11,
+        "hook_boundary": "post-norm2 hidden through biased fc1, exact torch GELU and biased fc2; output is the FFN branch update before the residual add",
+        "model_layer_index": 11,
+        "module_path": "model.model_first_stg.blocks[11]",
+        "package_id": "exaone_path_h1_gelu_feed_forward_exact_gelu_layer11_fp32_v1",
+        "source_id": "H1:EXAONE-Path-2.0:gelu_feed_forward:exact_gelu"
+      },
+      {
+        "asset_package": "bge_t6_gelu_feed_forward_exact_gelu_layer0_fp32_v1",
+        "eligible_layer_rank": 0,
+        "hook_boundary": "first post-LayerNorm hidden states through biased 1024-to-4096 projection, exact torch GELU and biased 4096-to-1024 projection; output before dropout, residual and the second post-LayerNorm",
+        "model_layer_index": 0,
+        "module_path": "roberta.encoder.layer.0",
+        "package_id": "bge_t6_gelu_feed_forward_exact_gelu_layer0_fp32_v1",
+        "source_id": "T6:BGE-reranker-large:gelu_feed_forward:exact_gelu"
+      },
+      {
+        "asset_package": "bge_t6_gelu_feed_forward_exact_gelu_layer12_fp32_v1",
+        "eligible_layer_rank": 12,
+        "hook_boundary": "first post-LayerNorm hidden states through biased 1024-to-4096 projection, exact torch GELU and biased 4096-to-1024 projection; output before dropout, residual and the second post-LayerNorm",
+        "model_layer_index": 12,
+        "module_path": "roberta.encoder.layer.12",
+        "package_id": "bge_t6_gelu_feed_forward_exact_gelu_layer12_fp32_v1",
+        "source_id": "T6:BGE-reranker-large:gelu_feed_forward:exact_gelu"
+      },
+      {
+        "asset_package": "bge_t6_gelu_feed_forward_exact_gelu_layer23_fp32_v1",
+        "eligible_layer_rank": 23,
+        "hook_boundary": "first post-LayerNorm hidden states through biased 1024-to-4096 projection, exact torch GELU and biased 4096-to-1024 projection; output before dropout, residual and the second post-LayerNorm",
+        "model_layer_index": 23,
+        "module_path": "roberta.encoder.layer.23",
+        "package_id": "bge_t6_gelu_feed_forward_exact_gelu_layer23_fp32_v1",
+        "source_id": "T6:BGE-reranker-large:gelu_feed_forward:exact_gelu"
+      }
+    ]
+  },
+  "reference_dtype": "bf16",
+  "runner": "frozen_positionwise_reference",
+  "score_weight": 1.0,
+  "source": "declared formal source packages use frozen L3 phase precision and real forward observations; the public proxy is ABI-only",
+  "track": ""
+}

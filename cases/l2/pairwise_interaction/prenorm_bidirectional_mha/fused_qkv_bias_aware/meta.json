@@ -1,0 +1,168 @@
+{
+  "aggregation": "weighted_geometric_mean_required_inputs",
+  "problem_id": "prenorm_bidirectional_mha",
+  "failure_score": 0.0,
+  "family": "pairwise_interaction",
+  "formal_input_panel": {
+    "aggregation_policy": "EQUAL_WEIGHT_DEPTH_THEN_EQUAL_WEIGHT_SOURCE",
+    "depth_selection_policy": "EXPLICIT_SHALLOW_MIDDLE_DEEP_FIRST_MIDDLE_LAST_NO_DUPLICATION",
+    "internal_depth_scoring_input_count": 3,
+    "materialized_source_slots": [
+      "H1"
+    ],
+    "panel_schema": "kaco_l2_formal_input_panel_v1",
+    "payload_contract": {
+      "activations.pt": "REQUIRED",
+      "states.pt": "REQUIRED_IFF_BOUNDARY_HAS_STATE",
+      "weights.pt": "REQUIRED_IFF_BOUNDARY_HAS_CHECKPOINT_PARAMETERS"
+    },
+    "schema": "kaco_l2_formal_input_panel_case_declaration_v1",
+    "selected_source_slots": [
+      "H1"
+    ],
+    "source_coverage_status": "MATERIALIZED",
+    "source_package_count": 1,
+    "source_packages": [
+      {
+        "asset_package": "exaone_path_h1_prenorm_fused_qkv_mha_fp32_v1_panel_v1",
+        "available_depth_roles": [
+          "shallow",
+          "middle",
+          "deep"
+        ],
+        "depth_scoring_input_count": 3,
+        "fingerprint": {
+          "activations_file_sha256": "15893643092ecce1c41b4610a97345bce3ca94e8efd29b82f48052efd78da6ed",
+          "available_depth_roles": [
+            "shallow",
+            "middle",
+            "deep"
+          ],
+          "case_id": "prenorm_bidirectional_mha",
+          "input_id": "fused_qkv_bias_aware",
+          "manifest_sha256": "08ac8f504ad20eea8a242a42941548e7033f27ff87fb75553d1f1ab1da5b2feb",
+          "package_id": "exaone_path_h1_prenorm_fused_qkv_mha_fp32_v1_panel_v1",
+          "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+          "source_id": "H1:EXAONE-Path-2.0:prenorm_bidirectional_mha:fused_qkv_bias_aware",
+          "states_file_sha256": null,
+          "weights_file_sha256": "7f24e78d634928c560b47c19015310d459c343149058f5b8ab53c7ab24ed53e6"
+        },
+        "full_chain_validation": {
+          "validation_receipt_sha256": "c4ef71bcc7a7a7cc52596ae35b9500b76d320cecb0db436f027c7c10f2a76352",
+          "status": "PASS"
+        },
+        "package_id": "exaone_path_h1_prenorm_fused_qkv_mha_fp32_v1_panel_v1",
+        "payload_presence": {
+          "activations.pt": true,
+          "states.pt": false,
+          "weights.pt": true
+        },
+        "selected_modules": {
+          "deep": {
+            "axis_geometry": null,
+            "execution_rank": 11,
+            "model_layer_index": 11,
+            "module_path": "model_first_stg.blocks.11.attn",
+            "stack": null
+          },
+          "middle": {
+            "axis_geometry": null,
+            "execution_rank": 6,
+            "model_layer_index": 6,
+            "module_path": "model_first_stg.blocks.6.attn",
+            "stack": null
+          },
+          "shallow": {
+            "axis_geometry": null,
+            "execution_rank": 0,
+            "model_layer_index": 0,
+            "module_path": "model_first_stg.blocks.0.attn",
+            "stack": null
+          }
+        },
+        "source_id": "H1:EXAONE-Path-2.0:prenorm_bidirectional_mha:fused_qkv_bias_aware"
+      }
+    ]
+  },
+  "formal_input_status": "MATERIALIZED",
+  "formal_source_slots": [
+    "H1"
+  ],
+  "generator": "frozen_pairwise",
+  "case_id": "fused_qkv_bias_aware",
+  "input_kind": "real_slice",
+  "level": "l2",
+  "operation": "prenorm_bidirectional_mha_fused_qkv_bias_aware",
+  "parameters": {
+    "attention_mask_profile": "global",
+    "norm_eps": 1e-05,
+    "operation": "prenorm_bidirectional_mha_fused_qkv_bias_aware"
+  },
+  "public_proxy_only": true,
+  "recipe": {
+    "compatibility_instance": {
+      "observation_index": 0,
+      "package_id": "exaone_path_h1_prenorm_fused_qkv_mha_layer0_fp32_v1",
+      "source_id": "H1:EXAONE-Path-2.0:prenorm_bidirectional_mha:fused_qkv_bias_aware"
+    },
+    "expected_observation_indices": [
+      0,
+      1,
+      2
+    ],
+    "fixture_role": "materialized_observation_bundle_v3",
+    "manifest": "manifest.json",
+    "operation": "prenorm_bidirectional_mha_fused_qkv_bias_aware",
+    "public_proxy": {
+      "dtype": "bfloat16",
+      "formal_scoring_allowed": false,
+      "generator": "frozen_pairwise",
+      "parameters": {
+        "attention_mask_profile": "global",
+        "batch_size": 2,
+        "head_dim": 16,
+        "heads": 4,
+        "hidden_size": 64,
+        "intermediate_size": 128,
+        "norm_eps": 1e-05,
+        "operation": "prenorm_bidirectional_mha_fused_qkv_bias_aware",
+        "seq_len": 16
+      },
+      "purpose": "ABI-only debug input; never used for formal baseline or scoring"
+    },
+    "source_packages": [
+      {
+        "asset_package": "exaone_path_h1_prenorm_fused_qkv_mha_layer0_fp32_v1",
+        "eligible_layer_rank": 0,
+        "hook_boundary": "stage-1 hidden through biased LayerNorm (norm1), one fused biased QKV projection, global bidirectional scaled dot-product attention and the biased output projection; output is the branch update before the residual add",
+        "model_layer_index": 0,
+        "module_path": "model.model_first_stg.blocks[0]",
+        "package_id": "exaone_path_h1_prenorm_fused_qkv_mha_layer0_fp32_v1",
+        "source_id": "H1:EXAONE-Path-2.0:prenorm_bidirectional_mha:fused_qkv_bias_aware"
+      },
+      {
+        "asset_package": "exaone_path_h1_prenorm_fused_qkv_mha_layer6_fp32_v1",
+        "eligible_layer_rank": 6,
+        "hook_boundary": "stage-1 hidden through biased LayerNorm (norm1), one fused biased QKV projection, global bidirectional scaled dot-product attention and the biased output projection; output is the branch update before the residual add",
+        "model_layer_index": 6,
+        "module_path": "model.model_first_stg.blocks[6]",
+        "package_id": "exaone_path_h1_prenorm_fused_qkv_mha_layer6_fp32_v1",
+        "source_id": "H1:EXAONE-Path-2.0:prenorm_bidirectional_mha:fused_qkv_bias_aware"
+      },
+      {
+        "asset_package": "exaone_path_h1_prenorm_fused_qkv_mha_layer11_fp32_v1",
+        "eligible_layer_rank": 11,
+        "hook_boundary": "stage-1 hidden through biased LayerNorm (norm1), one fused biased QKV projection, global bidirectional scaled dot-product attention and the biased output projection; output is the branch update before the residual add",
+        "model_layer_index": 11,
+        "module_path": "model.model_first_stg.blocks[11]",
+        "package_id": "exaone_path_h1_prenorm_fused_qkv_mha_layer11_fp32_v1",
+        "source_id": "H1:EXAONE-Path-2.0:prenorm_bidirectional_mha:fused_qkv_bias_aware"
+      }
+    ]
+  },
+  "reference_dtype": "bf16",
+  "runner": "frozen_pairwise_reference",
+  "score_weight": 1.0,
+  "source": "declared formal source packages use frozen L3 phase precision and real forward observations; the public proxy is ABI-only",
+  "track": ""
+}

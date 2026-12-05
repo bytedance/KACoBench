@@ -1,0 +1,26 @@
+{
+  "case_id": "projected_nope_gqa_decode",
+  "family": "pairwise_interaction",
+  "input_id": "single_token_custom_scale",
+  "internal_depth_scoring_input_count": 3,
+  "packages": [
+    {
+      "activations_file_sha256": "6a42c93a96f8c3a8c218c60b3ea33b5ad53d62e8a91ea8156a8170709544abcc",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "projected_nope_gqa_decode",
+      "input_id": "single_token_custom_scale",
+      "manifest_sha256": "788fc9747b6b2ba8e685e310674f9a32675c23b57e6c410696f166e4847ca8c4",
+      "package_id": "granite4_projected_nope_gqa_decode_bf16_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "T2-1:ibm-granite-4.0-h-350m:projected_nope_gqa_decode",
+      "states_file_sha256": "eb83ab9052abd175a61dfec801f34a6b3196141557cd5f3e75119338379f3b9f",
+      "weights_file_sha256": "05b8f1ca21a79fa9fd5051f3ff7965ea956acd758a312696c1d17358b4beca1f"
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 1
+}

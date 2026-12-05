@@ -1,0 +1,26 @@
+{
+  "case_id": "prenorm_bidirectional_mha",
+  "family": "pairwise_interaction",
+  "input_id": "fused_qkv_bias_aware",
+  "internal_depth_scoring_input_count": 3,
+  "packages": [
+    {
+      "activations_file_sha256": "15893643092ecce1c41b4610a97345bce3ca94e8efd29b82f48052efd78da6ed",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "prenorm_bidirectional_mha",
+      "input_id": "fused_qkv_bias_aware",
+      "manifest_sha256": "08ac8f504ad20eea8a242a42941548e7033f27ff87fb75553d1f1ab1da5b2feb",
+      "package_id": "exaone_path_h1_prenorm_fused_qkv_mha_fp32_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "H1:EXAONE-Path-2.0:prenorm_bidirectional_mha:fused_qkv_bias_aware",
+      "states_file_sha256": null,
+      "weights_file_sha256": "7f24e78d634928c560b47c19015310d459c343149058f5b8ab53c7ab24ed53e6"
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 1
+}

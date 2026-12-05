@@ -1,0 +1,25 @@
+{
+  "case_id": "strided_conv_glu_branch",
+  "family": "regular_neighborhood_mixing",
+  "input_id": "gated_conv_path",
+  "internal_depth_scoring_input_count": 2,
+  "packages": [
+    {
+      "activations_file_sha256": "0319e0e29400092989da65379602ac43955e5280afd6724a0557c9a65823809e",
+      "available_depth_roles": [
+        "shallow",
+        "deep"
+      ],
+      "case_id": "strided_conv_glu_branch",
+      "input_id": "gated_conv_path",
+      "manifest_sha256": "1df9f7ff298544bfb72f7faf7a8086c3880b5adc68839f9e3b0814ddbecefc41",
+      "package_id": "seamless_a3_strided_conv_glu_branch_gated_conv_path_fp32_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "A3:seamless-m4t-v2-large:strided_conv_glu_branch:gated_conv_path",
+      "states_file_sha256": null,
+      "weights_file_sha256": "a5b963f4289f1db259aadbf4ffef8634729eca44fcee36ffdda61ec69045c2d3"
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 1
+}

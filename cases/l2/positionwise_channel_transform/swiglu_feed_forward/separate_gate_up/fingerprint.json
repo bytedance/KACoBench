@@ -1,0 +1,58 @@
+{
+  "case_id": "swiglu_feed_forward",
+  "family": "positionwise_channel_transform",
+  "input_id": "separate_gate_up",
+  "internal_depth_scoring_input_count": 9,
+  "packages": [
+    {
+      "activations_file_sha256": "e23c5541ccf9f9c6fb6518bdba05c5096b61e8ef6230b8c79f92a58925ad9863",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "swiglu_feed_forward",
+      "input_id": "separate_gate_up",
+      "manifest_sha256": "b8c8a5b757daf5aa8b028ec898a532dcc382b09249070c2db5bb8fae0a3e112f",
+      "package_id": "voxtral_a2_swiglu_feed_forward_separate_gate_up_bf16_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "A2:mistralai-Voxtral-Mini-3B-2507:swiglu_feed_forward:separate_gate_up",
+      "states_file_sha256": null,
+      "weights_file_sha256": "2da56b095302bf09582addf85d7ef4a1ba995072a0e2e0e03c0d4c7b115dec33"
+    },
+    {
+      "activations_file_sha256": "6d124be589a421e178a0f6011ad176e73f2c2aad821fcb241fb967c3a1293567",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "swiglu_feed_forward",
+      "input_id": "separate_gate_up",
+      "manifest_sha256": "bcf4169e9fbd277cdf9bfd322127bb8e71ad92e4b1039d365b4351df8b6b6502",
+      "package_id": "qwen18_t3_2_swiglu_feed_forward_separate_gate_up_bf16_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "T3-2:Qwen-Qwen-1_8B:swiglu_feed_forward:separate_gate_up",
+      "states_file_sha256": null,
+      "weights_file_sha256": "7376543f7422234eab8700bd51d5e3d41b9d8e49d681d3659ae88b5a013f54d7"
+    },
+    {
+      "activations_file_sha256": "536109f8f38a5879ee90e60ef2aa38b38e4e47a625aba1fca58233579bc09acd",
+      "available_depth_roles": [
+        "shallow",
+        "middle",
+        "deep"
+      ],
+      "case_id": "swiglu_feed_forward",
+      "input_id": "separate_gate_up",
+      "manifest_sha256": "2ffd6371376a8bc417e65d1dfe437d484ccc30ab791fdc002834042d553a3f73",
+      "package_id": "longvila_vd1_swiglu_feed_forward_separate_gate_up_fp16_v1_panel_v1",
+      "schema": "kaco_l2_formal_input_panel_fingerprint_v1",
+      "source_id": "VD1:LongVILA-1.5B-256f:swiglu_feed_forward:separate_gate_up",
+      "states_file_sha256": null,
+      "weights_file_sha256": "a21454a464131967a88883647ada1b2b8bdab562be652d4c8b975a19c4b921f4"
+    }
+  ],
+  "schema": "kaco_l2_formal_input_panel_case_fingerprint_v1",
+  "source_package_count": 3
+}
