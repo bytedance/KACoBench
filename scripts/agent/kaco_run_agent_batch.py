@@ -341,10 +341,12 @@ def run_one(
         # --device cuda, while its baked-in lock path is unique to the physical GPU assignment.
         env["CUDA_VISIBLE_DEVICES"] = gpu
         env["KACO_GPU_LOCK"] = _gpu_lock_path(gpu)
+    # A driver may exit during startup before clearing its previous report.
+    rep = out / "report.json"
+    rep.unlink(missing_ok=True)
     p = _run_driver(cmd, env=env)
     status = "?"
     details = {}
-    rep = out / "report.json"
     if rep.exists():
         try:
             d = json.load(open(rep))

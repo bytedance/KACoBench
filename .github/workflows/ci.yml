@@ -40,6 +40,9 @@ jobs:
           ruff check .
           ruff format --check .
 
+      - name: Batch report lifecycle
+        run: python -m unittest discover -s tests -p test_batch_report.py
+
       - name: Formal L1 identity smoke check
         run: make smoke RUN=python
 
