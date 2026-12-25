@@ -43,6 +43,9 @@ jobs:
       - name: Formal L1 identity smoke check
         run: make smoke RUN=python
 
+      - name: Suite JSON reporting
+        run: python -m unittest discover -s tests -p test_suite_json.py
+
       - name: No trailing whitespace / conflict markers
         # A clean checkout has no working-tree diff, so check every tracked file against the
         # empty tree (works under the default shallow checkout).

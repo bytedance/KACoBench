@@ -506,27 +506,32 @@ def main() -> int:
             file=sys.stderr,
         )
 
+    # Keep the machine-readable report separate from human-readable diagnostics.
+    diagnostics = sys.stderr if args.json else sys.stdout
     if broken:
-        print("\n" + "!" * 72)
+        print("\n" + "!" * 72, file=diagnostics)
         print(
-            f"  SUITE FAILED: {len(broken)} broken row(s) (case could not be evaluated):"
+            f"  SUITE FAILED: {len(broken)} broken row(s) (case could not be evaluated):",
+            file=diagnostics,
         )
         for r in broken:
             print(
                 f"    {r.get('status', '?'):18s} {r.get('path', '')}"
-                + (f"  -> {r['error']}" if r.get("error") else "")
+                + (f"  -> {r['error']}" if r.get("error") else ""),
+                file=diagnostics,
             )
-        print("!" * 72)
+        print("!" * 72, file=diagnostics)
         return 1
 
     if args.identity:
-        print("\n" + "=" * 72)
-        print("  WIRE CHECK OK — score 1 expected")
+        print("\n" + "=" * 72, file=diagnostics)
+        print("  WIRE CHECK OK — score 1 expected", file=diagnostics)
         print(
             f"  (identity mode grades nothing; final_score="
-            f"{result['final_score']:.6g} is the success signal, not a leaderboard score)"
+            f"{result['final_score']:.6g} is the success signal, not a leaderboard score)",
+            file=diagnostics,
         )
-        print("=" * 72)
+        print("=" * 72, file=diagnostics)
         return 0
 
     return 0
